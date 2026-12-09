@@ -37,15 +37,7 @@
                         </p>
                     </div>
                     <div class="lg:col-span-5">
-                        <div class="rounded-2xl border border-surface-border bg-surface-card p-6 space-y-4">
-                            <h2 class="text-lg font-bold text-ink">Kurumsal Bilgiler</h2>
-                            <div class="text-sm space-y-2 text-ink-secondary">
-                                <p><strong class="text-ink">Unvan:</strong> {{ $company['legal_name'] }}</p>
-                                <p><strong class="text-ink">Adres:</strong> {{ $company['address'] }}</p>
-                                <p class="tabular-nums"><strong class="text-ink">Telefon:</strong> <a href="{{ $company['phone_href'] }}" class="text-atia-400 font-semibold hover:text-atia-300">{{ $company['phone_display'] }}</a></p>
-                                <p><strong class="text-ink">E-Posta:</strong> <a href="mailto:{{ $company['email'] }}" class="text-atia-400 font-semibold hover:text-atia-300">{{ $company['email'] }}</a></p>
-                            </div>
-                        </div>
+                        <x-contact-panel title="Kurumsal Bilgiler" badge="2003'ten Bugüne" :show-legal-name="true" />
                     </div>
                 </div>
 
@@ -72,24 +64,34 @@
                         </ul>
                     </div>
                     <div class="lg:col-span-6">
-                        <div class="rounded-2xl border border-surface-border bg-surface-card p-6 sm:p-8">
-                            <h3 class="text-lg font-bold text-ink">Bayilik Başvurusu</h3>
-                            <p class="mt-2 text-sm text-ink-secondary">Doğrudan <a href="{{ $company['phone_href'] }}" class="font-semibold text-atia-400 hover:text-atia-300 tabular-nums">{{ $company['phone_display'] }}</a> numaralı hattımızdan veya iletişim formumuzdan bayilik görüşmesi talep edebilirsiniz.</p>
-                            <a href="{{ route('page.iletisim') }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-5 py-3 text-sm font-semibold text-white hover:bg-atia-700 transition-colors">
-                                Başvuru Formuna Git
-                            </a>
+                        <div class="atia-panel overflow-hidden">
+                            <div class="flex items-center justify-between border-b border-surface-border px-6 py-4">
+                                <h3 class="text-lg font-bold text-ink">Bayilik Başvurusu</h3>
+                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">Çözüm Ortağı</span>
+                            </div>
+                            <div class="p-6 sm:p-7">
+                                <p class="text-sm text-ink-secondary leading-relaxed">Doğrudan <a href="{{ $company['phone_href'] }}" class="font-semibold text-atia-300 hover:text-ink tabular-nums">{{ $company['phone_display'] }}</a> numaralı hattımızdan veya iletişim formumuzdan bayilik görüşmesi talep edebilirsiniz.</p>
+                                <a href="{{ route('page.iletisim') }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-6 py-3 text-sm font-semibold text-white hover:bg-atia-700 transition-colors">
+                                    Başvuru Formuna Git
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
             @elseif($slug === 'banka-hesaplarimiz')
                 <div class="max-w-3xl space-y-6">
-                    <div class="rounded-2xl border border-surface-border bg-surface-card p-6 sm:p-8">
-                        <h2 class="text-lg font-bold text-ink">Resmi Hesap Sahibi Unvanı</h2>
-                        <p class="mt-2 text-base font-semibold text-atia-400">{{ $company['legal_name'] }}</p>
-                        <p class="mt-4 text-sm text-ink-secondary leading-relaxed">
-                            Havale ve EFT işlemlerinizde açıklama kısmına firma unvanınızı ve fatura numaranızı yazmanızı rica ederiz. Güncel IBAN paylaşımı ve ödeme teyidi için <a href="{{ $company['phone_href'] }}" class="font-semibold text-ink tabular-nums">{{ $company['phone_display'] }}</a> veya <a href="mailto:{{ $company['email'] }}" class="font-semibold text-ink">{{ $company['email'] }}</a> üzerinden finans ekibimizle iletişime geçebilirsiniz.
-                        </p>
+                    <div class="atia-panel overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-surface-border px-6 py-4">
+                            <h2 class="text-lg font-bold text-ink">Resmi Hesap Sahibi Unvanı</h2>
+                            <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">Havale / EFT</span>
+                        </div>
+                        <div class="p-6 sm:p-7">
+                            <p class="text-base font-semibold text-atia-300">{{ $company['legal_name'] }}</p>
+                            <p class="mt-3 text-sm text-ink-secondary leading-relaxed">
+                                Havale ve EFT işlemlerinizde açıklama kısmına firma unvanınızı ve fatura numaranızı yazmanızı rica ederiz. Güncel IBAN paylaşımı ve ödeme teyidi için <a href="{{ $company['phone_href'] }}" class="font-semibold text-ink hover:text-atia-300 tabular-nums">{{ $company['phone_display'] }}</a> veya <a href="mailto:{{ $company['email'] }}" class="font-semibold text-ink hover:text-atia-300">{{ $company['email'] }}</a> üzerinden finans ekibimizle iletişime geçebilirsiniz.
+                            </p>
+                        </div>
                     </div>
                 </div>
 
@@ -119,9 +121,9 @@
                         <p class="mt-2 text-sm text-ink-secondary">Perakende, restoran ve üretim işletmelerine ürün demosu sunacak ve donanım kurulumlarını gerçekleştirecek adaylar.</p>
                     </div>
                 </div>
-                <div class="mt-8 rounded-2xl border border-surface-border bg-surface-soft p-6">
+                <div class="mt-8 atia-panel p-6">
                     <p class="text-sm sm:text-base text-ink">
-                        Özgeçmişinizi <a href="mailto:{{ $company['email'] }}" class="font-bold text-atia-400 hover:text-atia-300">{{ $company['email'] }}</a> adresine konu başlığında pozisyon belirterek gönderebilirsiniz.
+                        Özgeçmişinizi <a href="mailto:{{ $company['email'] }}" class="font-bold text-atia-300 hover:text-ink transition-colors">{{ $company['email'] }}</a> adresine konu başlığında pozisyon belirterek gönderebilirsiniz.
                     </p>
                 </div>
 
@@ -136,12 +138,12 @@
                         ];
                     @endphp
                     @foreach($faqs as $idx => $faq)
-                        <div class="rounded-2xl border border-surface-border bg-surface-card overflow-hidden">
-                            <button type="button" data-faq-btn="faq-{{ $idx }}" aria-expanded="false" class="touch-target flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-ink hover:bg-atia-100/60 cursor-pointer">
+                        <div class="atia-panel overflow-hidden">
+                            <button type="button" data-faq-btn="faq-{{ $idx }}" aria-expanded="false" class="atia-panel-row touch-target flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-ink cursor-pointer">
                                 <span>{{ $faq['q'] }}</span>
-                                <span data-faq-icon class="text-xl font-normal text-atia-400 transition-transform shrink-0">+</span>
+                                <span data-faq-icon class="text-xl font-normal text-atia-300 transition-transform shrink-0">+</span>
                             </button>
-                            <div id="faq-{{ $idx }}" class="hidden border-t border-surface-border px-5 py-4 text-sm text-ink-secondary leading-relaxed">
+                            <div id="faq-{{ $idx }}" class="hidden border-t border-surface-border px-6 py-4 text-sm text-ink-secondary leading-relaxed">
                                 {{ $faq['a'] }}
                             </div>
                         </div>
@@ -181,28 +183,12 @@
 
             @elseif($slug === 'iletisim')
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                    <div class="lg:col-span-5 space-y-5">
-                        <div class="rounded-2xl border border-surface-border bg-surface-card p-6 space-y-4">
-                            <h2 class="text-lg font-bold text-ink">İletişim Kanalları</h2>
-                            <div class="space-y-3 text-sm">
-                                <div>
-                                    <div class="text-xs font-semibold text-ink-secondary">Telefon</div>
-                                    <a href="{{ $company['phone_href'] }}" class="mt-1 inline-block text-lg font-bold text-atia-400 hover:text-atia-300 tabular-nums">{{ $company['phone_display'] }}</a>
-                                </div>
-                                <div>
-                                    <div class="text-xs font-semibold text-ink-secondary">E-Posta</div>
-                                    <a href="mailto:{{ $company['email'] }}" class="mt-1 inline-block font-semibold text-ink hover:text-atia-300">{{ $company['email'] }}</a>
-                                </div>
-                                <div>
-                                    <div class="text-xs font-semibold text-ink-secondary">Adres</div>
-                                    <p class="mt-1 text-ink-secondary">{{ $company['address'] }}</p>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="lg:col-span-5">
+                        <x-contact-panel title="İletişim Kanalları" badge="Hızlı Ulaşım" />
                     </div>
 
                     <div class="lg:col-span-7">
-                        <div class="rounded-3xl border border-surface-border bg-surface-card p-6 sm:p-8 shadow-xl shadow-black/40">
+                        <div class="atia-panel p-6 sm:p-8">
                             @if(session('contact_success'))
                                 <div class="mb-6 rounded-xl border border-atia-400/50 bg-atia-100 p-4 text-sm font-medium text-ink" role="status">
                                     {{ session('contact_success') }}
