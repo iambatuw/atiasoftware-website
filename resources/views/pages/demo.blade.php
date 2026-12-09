@@ -62,13 +62,13 @@
                                 <div>
                                     <label for="full_name" class="block text-sm font-semibold text-ink">Ad Soyad *</label>
                                     <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/60 focus:border-atia-400 focus:outline-none"
+                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none"
                                         placeholder="Örn. Ahmet Yılmaz">
                                 </div>
                                 <div>
                                     <label for="company" class="block text-sm font-semibold text-ink">Firma Adı</label>
                                     <input type="text" id="company" name="company" value="{{ old('company') }}"
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/60 focus:border-atia-400 focus:outline-none"
+                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none"
                                         placeholder="Örn. Yılmaz Ticaret Ltd.">
                                 </div>
                             </div>
@@ -77,13 +77,13 @@
                                 <div>
                                     <label for="phone" class="block text-sm font-semibold text-ink">Telefon Numarası *</label>
                                     <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/60 focus:border-atia-400 focus:outline-none tabular-nums"
+                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none tabular-nums"
                                         placeholder="05XX XXX XX XX">
                                 </div>
                                 <div>
                                     <label for="email" class="block text-sm font-semibold text-ink">E-Posta</label>
                                     <input type="email" id="email" name="email" value="{{ old('email') }}"
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/60 focus:border-atia-400 focus:outline-none"
+                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none"
                                         placeholder="adiniz@firma.com">
                                 </div>
                             </div>
@@ -115,7 +115,7 @@
                             <div>
                                 <label for="notes" class="block text-sm font-semibold text-ink">Notunuz</label>
                                 <textarea id="notes" name="notes" rows="4"
-                                    class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/60 focus:border-atia-400 focus:outline-none"
+                                    class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none"
                                     placeholder="Kullanıcı sayısı, şube durumu veya özel ihtiyaçlarınızı kısaca paylaşabilirsiniz.">{{ old('notes') }}</textarea>
                             </div>
 
