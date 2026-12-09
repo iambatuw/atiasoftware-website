@@ -158,7 +158,7 @@
                     <span>{{ $company['phone_display'] }}</span>
                 </a>
 
-                <a href="{{ route('demo') }}" class="touch-target inline-flex items-center justify-center rounded-xl bg-atia-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-atia-600 active:scale-[0.99] transition-all">
+                <a href="{{ route('demo') }}" class="touch-target inline-flex items-center justify-center rounded-xl bg-atia-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-atia-700 active:scale-[0.99] transition-all">
                     Demo Talep Et
                 </a>
 
@@ -255,7 +255,7 @@
                 <a href="{{ $company['phone_href'] }}" class="touch-target flex w-full items-center justify-center gap-2 rounded-xl border border-atia-200 bg-atia-50 px-4 py-3 text-base font-bold text-atia-700 tabular-nums">
                     {{ $company['phone_display'] }}
                 </a>
-                <a href="{{ route('demo') }}" class="touch-target flex w-full items-center justify-center rounded-xl bg-atia-500 px-4 py-3 text-base font-semibold text-white">
+                <a href="{{ route('demo') }}" class="touch-target flex w-full items-center justify-center rounded-xl bg-atia-600 px-4 py-3 text-base font-semibold text-white">
                     Ücretsiz Demo Talep Et
                 </a>
             </div>
