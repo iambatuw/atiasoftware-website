@@ -94,7 +94,7 @@
                                 </div>
                                 <div class="px-6 py-5">
                                     <div class="text-xs font-semibold text-ink-secondary">Ödeme Açıklaması ve IBAN Teyidi</div>
-                                    <p class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
+                                    <p class="mt-1.5 max-w-[62ch] text-sm text-ink-secondary leading-relaxed">
                                         Havale ve EFT işlemlerinizde açıklama bölümüne firma unvanınızı ve fatura numaranızı belirtmeniz muhasebe eşleştirmesini hızlandırır. Güncel banka IBAN paylaşımı ve ödeme teyidi için sağdaki finans iletişim kanallarımızdan ekibimize ulaşabilirsiniz.
                                     </p>
                                 </div>
@@ -115,7 +115,9 @@
                                 <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">2026 Güncel Sürüm</span>
                             </div>
                             <div class="p-6 text-sm text-ink-secondary leading-relaxed">
-                                İşbu aydınlatma metni, <strong class="text-ink">ATİA Yazılım</strong> tarafından 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ ile Kanun'un 2024–2026 güncel değişiklikleri çerçevesinde ilgili kişileri bilgilendirmek amacıyla hazırlanmıştır.
+                                <p class="max-w-[60ch]">
+                                    İşbu aydınlatma metni, <strong class="text-ink">ATİA Yazılım</strong> tarafından 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ ile Kanun'un 2024–2026 güncel değişiklikleri çerçevesinde ilgili kişileri bilgilendirmek amacıyla hazırlanmıştır.
+                                </p>
                             </div>
                         </div>
 
@@ -194,7 +196,7 @@
 
             @elseif($slug === 'dokumantasyon')
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                    <div class="lg:col-span-7 space-y-3">
+                    <div class="lg:col-span-7">
                         @php
                             $faqs = [
                                 ['q' => 'ATİA Ön Muhasebe verilerim E-Fatura ile nasıl eşleşir?', 'a' => 'Gelen ve giden faturalarınız vergi numarası ve stok koduna göre otomatik eşleştirilir. Tek onayla cari ve stok kartlarınıza işlenir.'],
@@ -203,17 +205,19 @@
                                 ['q' => 'Kurulum ve kullanıcı eğitimi nasıl sağlanıyor?', 'a' => 'Lisans aktivasyonu sonrasında uzak bağlantı veya yerinde kurulum ile veritabanı ayarlarınız yapılır ve ekibinize kullanım eğitimi verilir.'],
                             ];
                         @endphp
-                        @foreach($faqs as $idx => $faq)
-                            <div class="atia-panel overflow-hidden">
-                                <button type="button" data-faq-btn="faq-{{ $idx }}" aria-expanded="false" class="atia-panel-row touch-target flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-ink cursor-pointer">
-                                    <span>{{ $faq['q'] }}</span>
-                                    <span data-faq-icon class="text-xl font-normal text-atia-300 transition-transform shrink-0">+</span>
-                                </button>
-                                <div id="faq-{{ $idx }}" class="hidden border-t border-surface-border px-6 py-4 text-sm text-ink-secondary leading-relaxed">
-                                    {{ $faq['a'] }}
+                        <div class="atia-panel overflow-hidden divide-y divide-surface-border">
+                            @foreach($faqs as $idx => $faq)
+                                <div>
+                                    <button type="button" data-faq-btn="faq-{{ $idx }}" aria-expanded="false" class="atia-panel-row touch-target flex w-full items-center justify-between gap-4 px-6 py-4.5 text-left text-base font-semibold text-ink cursor-pointer">
+                                        <span>{{ $faq['q'] }}</span>
+                                        <span data-faq-icon class="text-xl font-normal text-atia-300 transition-transform shrink-0">+</span>
+                                    </button>
+                                    <div id="faq-{{ $idx }}" class="hidden border-t border-surface-border/60 bg-surface-canvas/40 px-6 py-4 text-sm text-ink-secondary leading-relaxed">
+                                        {{ $faq['a'] }}
+                                    </div>
                                 </div>
-                            </div>
-                        @endforeach
+                            @endforeach
+                        </div>
                     </div>
                     <div class="lg:col-span-5">
                         <x-contact-panel title="Teknik Destek Hattı" badge="Uzaktan Destek" />
