@@ -145,7 +145,7 @@ function initModuleSwitcher() {
                 tabs.forEach((t) => {
                     const active = t === tab;
                     t.setAttribute('aria-selected', String(active));
-                    t.classList.toggle('bg-atia-500', active);
+                    t.classList.toggle('bg-atia-600', active);
                     t.classList.toggle('text-white', active);
                     t.classList.toggle('shadow-xs', active);
                     t.classList.toggle('text-ink-secondary', !active);
