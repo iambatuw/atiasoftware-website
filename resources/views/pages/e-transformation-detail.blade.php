@@ -6,7 +6,7 @@
 @section('content')
     @php $company = \App\Data\Catalog::COMPANY; @endphp
 
-    <section class="bg-gradient-to-b from-atia-50/75 to-white pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-surface-border">
+    <section class="bg-gradient-to-b from-atia-100/70 to-surface-canvas pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <nav class="mb-6 flex items-center gap-2 text-xs font-medium text-ink-secondary" aria-label="Sayfa Yolu">
                 <a href="{{ route('home') }}" class="hover:text-atia-600 transition-colors">Ana Sayfa</a>
@@ -26,17 +26,17 @@
                         {{ $item['summary'] }}
                     </p>
                     <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                        <a href="{{ route('demo') }}?urun={{ $item['slug'] }}" class="touch-target inline-flex items-center justify-center rounded-xl bg-atia-500 px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-atia-600 transition-colors">
+                        <a href="{{ route('demo') }}?urun={{ $item['slug'] }}" class="touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-6 py-3.5 text-base font-semibold text-white hover:bg-atia-700 transition-colors">
                             {{ $item['name'] }} Başvurusu Yap
                         </a>
-                        <a href="{{ $company['phone_href'] }}" class="touch-target inline-flex items-center justify-center rounded-xl border border-surface-border bg-white px-6 py-3.5 text-base font-semibold text-ink hover:bg-atia-50 transition-colors tabular-nums">
+                        <a href="{{ $company['phone_href'] }}" class="touch-target inline-flex items-center justify-center rounded-full border border-surface-border bg-surface-card px-6 py-3.5 text-base font-semibold text-ink hover:border-atia-400 transition-colors tabular-nums">
                             {{ $company['phone_display'] }}
                         </a>
                     </div>
                 </div>
 
                 <div class="lg:col-span-5">
-                    <div class="rounded-2xl border border-surface-border bg-white p-6 sm:p-7 shadow-lg shadow-atia-900/5">
+                    <div class="rounded-3xl border border-surface-border bg-surface-card p-6 sm:p-7 shadow-lg shadow-atia-900/5">
                         <h2 class="text-lg font-bold text-ink">Sağladığı Avantajlar</h2>
                         <ul class="mt-4 space-y-3">
                             @foreach($item['benefits'] as $benefit)
