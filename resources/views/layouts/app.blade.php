@@ -19,10 +19,10 @@
 
     {{-- Yüzen Buzlu Cam Hap Gezinme Çubuğu --}}
     <header id="site-header" class="sticky top-3 z-40 px-4 sm:px-6">
-        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-surface-border/90 nav-pill-glass px-4 sm:px-6 h-14 sm:h-16 shadow-lg shadow-atia-900/5">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-surface-border/90 nav-pill-glass px-4 sm:px-6 h-14 sm:h-16 shadow-lg shadow-black/25">
             {{-- Marka Logosu --}}
             <a href="{{ route('home') }}" class="flex items-center shrink-0 py-1" aria-label="ATİA Yazılım Ana Sayfa">
-                <img src="{{ asset('images/atia-logo.png') }}" alt="ATİA Yazılım" class="h-7 sm:h-8 w-auto">
+                <img src="{{ asset('images/atia-logo.png') }}" alt="ATİA Yazılım" class="atia-brand-mark h-7 sm:h-8 w-auto">
             </a>
 
             {{-- Masaüstü Menü --}}
@@ -38,11 +38,11 @@
                             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
                         </svg>
                     </button>
-                    <div id="menu-urunler" class="hidden absolute left-0 top-full mt-3 w-[520px] rounded-2xl border border-surface-border bg-surface-card p-4 shadow-xl shadow-atia-900/10">
+                    <div id="menu-urunler" class="hidden absolute left-0 top-full mt-3 w-[520px] rounded-2xl border border-surface-border bg-surface-card p-4 shadow-xl shadow-black/40">
                         <div class="grid grid-cols-2 gap-1.5">
                             @foreach($navProducts as $p)
                                 <a href="{{ route('product.show', $p['slug']) }}" class="group rounded-xl p-3 hover:bg-atia-100/70 transition-colors">
-                                    <div class="text-sm font-semibold text-ink group-hover:text-atia-600">{{ $p['name'] }}</div>
+                                    <div class="text-sm font-semibold text-ink group-hover:text-atia-300">{{ $p['name'] }}</div>
                                     <div class="mt-0.5 text-xs text-ink-secondary line-clamp-2">{{ $p['headline'] }}</div>
                                 </a>
                             @endforeach
@@ -61,14 +61,14 @@
                             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
                         </svg>
                     </button>
-                    <div id="menu-edonusum" class="hidden absolute left-0 top-full mt-3 w-[580px] rounded-2xl border border-surface-border bg-surface-card p-4 shadow-xl shadow-atia-900/10">
+                    <div id="menu-edonusum" class="hidden absolute left-0 top-full mt-3 w-[580px] rounded-2xl border border-surface-border bg-surface-card p-4 shadow-xl shadow-black/40">
                         <div class="mb-2 flex items-center justify-between border-b border-surface-border pb-2 px-2">
-                            <span class="text-xs font-semibold text-atia-600">GİB Uyumlu E-Dönüşüm Hizmetleri</span>
-                            <a href="{{ route('edonusum.index') }}" class="text-xs font-semibold text-atia-600 hover:text-atia-700">Tümünü Gör</a>
+                            <span class="text-xs font-semibold text-atia-300">GİB Uyumlu E-Dönüşüm Hizmetleri</span>
+                            <a href="{{ route('edonusum.index') }}" class="text-xs font-semibold text-atia-400 hover:text-atia-300">Tümünü Gör</a>
                         </div>
                         <div class="grid grid-cols-3 gap-1">
                             @foreach($navETransform as $e)
-                                <a href="{{ route('edonusum.show', $e['slug']) }}" class="rounded-lg px-2.5 py-2 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600 transition-colors">
+                                <a href="{{ route('edonusum.show', $e['slug']) }}" class="rounded-lg px-2.5 py-2 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-300 transition-colors">
                                     {{ $e['name'] }}
                                 </a>
                             @endforeach
@@ -87,7 +87,7 @@
                             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
                         </svg>
                     </button>
-                    <div id="menu-cozumler" class="hidden absolute left-0 top-full mt-3 w-80 rounded-2xl border border-surface-border bg-surface-card p-3 shadow-xl shadow-atia-900/10">
+                    <div id="menu-cozumler" class="hidden absolute left-0 top-full mt-3 w-80 rounded-2xl border border-surface-border bg-surface-card p-3 shadow-xl shadow-black/40">
                         @foreach($navSolutions as $s)
                             <a href="{{ route('solution.show', $s['slug']) }}" class="block rounded-xl p-2.5 hover:bg-atia-100/70 transition-colors">
                                 <div class="text-sm font-semibold text-ink">{{ $s['name'] }}</div>
@@ -108,12 +108,12 @@
                             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
                         </svg>
                     </button>
-                    <div id="menu-kurumsal" class="hidden absolute left-0 top-full mt-3 w-64 rounded-2xl border border-surface-border bg-surface-card p-2 shadow-xl shadow-atia-900/10">
-                        <a href="{{ route('page.hakkimizda') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">Hakkımızda</a>
-                        <a href="{{ route('page.atia-bayisi-olun') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">ATİA Bayisi Olun</a>
-                        <a href="{{ route('page.banka-hesaplarimiz') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">Banka Hesaplarımız</a>
-                        <a href="{{ route('page.aydinlatma-metni') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">Aydınlatma Metni</a>
-                        <a href="{{ route('page.kariyer') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">İnsan Kaynakları</a>
+                    <div id="menu-kurumsal" class="hidden absolute left-0 top-full mt-3 w-64 rounded-2xl border border-surface-border bg-surface-card p-2 shadow-xl shadow-black/40">
+                        <a href="{{ route('page.hakkimizda') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-300">Hakkımızda</a>
+                        <a href="{{ route('page.atia-bayisi-olun') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-300">ATİA Bayisi Olun</a>
+                        <a href="{{ route('page.banka-hesaplarimiz') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-300">Banka Hesaplarımız</a>
+                        <a href="{{ route('page.aydinlatma-metni') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-300">Aydınlatma Metni</a>
+                        <a href="{{ route('page.kariyer') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-300">İnsan Kaynakları</a>
                     </div>
                 </div>
 
@@ -128,10 +128,10 @@
                             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
                         </svg>
                     </button>
-                    <div id="menu-destek" class="hidden absolute right-0 top-full mt-3 w-60 rounded-2xl border border-surface-border bg-surface-card p-2 shadow-xl shadow-atia-900/10">
-                        <a href="{{ route('page.dokumantasyon') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">Dokümantasyon</a>
-                        <a href="{{ route('page.indirmeler') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">İndirmeler ve Uzak Destek</a>
-                        <a href="{{ route('page.iletisim') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">İletişim</a>
+                    <div id="menu-destek" class="hidden absolute right-0 top-full mt-3 w-60 rounded-2xl border border-surface-border bg-surface-card p-2 shadow-xl shadow-black/40">
+                        <a href="{{ route('page.dokumantasyon') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-300">Dokümantasyon</a>
+                        <a href="{{ route('page.indirmeler') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-300">İndirmeler ve Uzak Destek</a>
+                        <a href="{{ route('page.iletisim') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-300">İletişim</a>
                     </div>
                 </div>
             </nav>
@@ -157,10 +157,10 @@
     </header>
 
     {{-- Mobil Tam Ekran Çekmece Menü --}}
-    <div id="mobile-drawer" class="hidden fixed inset-0 z-50 bg-surface-bright/95 backdrop-blur-lg lg:hidden overflow-y-auto" role="dialog" aria-modal="true" aria-label="Mobil Menü">
+    <div id="mobile-drawer" class="hidden fixed inset-0 z-50 bg-surface-canvas/95 backdrop-blur-lg lg:hidden overflow-y-auto" role="dialog" aria-modal="true" aria-label="Mobil Menü">
         <div class="flex items-center justify-between border-b border-surface-border px-4 h-16">
             <a href="{{ route('home') }}" class="flex items-center gap-2">
-                <img src="{{ asset('images/atia-logo.png') }}" alt="ATİA Yazılım" class="h-8 w-auto">
+                <img src="{{ asset('images/atia-logo.png') }}" alt="ATİA Yazılım" class="atia-brand-mark h-8 w-auto">
             </a>
             <button type="button" id="mobile-menu-close" class="touch-target inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-surface-card px-3.5 py-2 text-sm font-semibold text-ink cursor-pointer">
                 <span>Kapat</span>
@@ -228,7 +228,7 @@
             </div>
 
             <div class="pt-4 space-y-3">
-                <a href="{{ $company['phone_href'] }}" class="touch-target flex w-full items-center justify-center gap-2 rounded-full border border-surface-border bg-surface-card px-4 py-3 text-base font-bold text-atia-600 tabular-nums">
+                <a href="{{ $company['phone_href'] }}" class="touch-target flex w-full items-center justify-center gap-2 rounded-full border border-surface-border bg-surface-card px-4 py-3 text-base font-bold text-atia-400 tabular-nums">
                     {{ $company['phone_display'] }}
                 </a>
                 <a href="{{ route('demo') }}" class="touch-target flex w-full items-center justify-center rounded-full bg-atia-600 px-4 py-3 text-base font-semibold text-white">
@@ -248,16 +248,16 @@
             <div class="flex flex-col lg:flex-row justify-between gap-10">
                 <div class="space-y-3 max-w-sm">
                     <a href="{{ route('home') }}" class="inline-block">
-                        <img src="{{ asset('images/atia-logo.png') }}" alt="ATİA Yazılım" class="h-8 w-auto">
+                        <img src="{{ asset('images/atia-logo.png') }}" alt="ATİA Yazılım" class="atia-brand-mark h-8 w-auto">
                     </a>
                     <p class="text-sm text-ink-secondary leading-relaxed">
                         Ön muhasebe, hızlı satış, adisyon, üretim, teknik servis, tekstil ve GİB uyumlu e-dönüşüm yazılımları.
                     </p>
-                    <p class="text-sm font-bold text-atia-600 tabular-nums">
-                        <a href="{{ $company['phone_href'] }}" class="hover:text-atia-700 transition-colors">{{ $company['phone_display'] }}</a>
+                    <p class="text-sm font-bold text-atia-400 tabular-nums">
+                        <a href="{{ $company['phone_href'] }}" class="hover:text-atia-300 transition-colors">{{ $company['phone_display'] }}</a>
                     </p>
                     <p class="text-xs text-ink-secondary">
-                        {{ $company['address'] }} • <a href="mailto:{{ $company['email'] }}" class="hover:text-atia-600">{{ $company['email'] }}</a>
+                        {{ $company['address'] }} • <a href="mailto:{{ $company['email'] }}" class="hover:text-atia-300">{{ $company['email'] }}</a>
                     </p>
                 </div>
 
@@ -266,28 +266,28 @@
                         <h3 class="text-xs font-bold text-ink">Yazılımlar</h3>
                         <ul class="mt-3 space-y-2 text-ink-secondary">
                             @foreach($navProducts as $p)
-                                <li><a href="{{ route('product.show', $p['slug']) }}" class="hover:text-atia-600 transition-colors">{{ $p['name'] }}</a></li>
+                                <li><a href="{{ route('product.show', $p['slug']) }}" class="hover:text-atia-300 transition-colors">{{ $p['name'] }}</a></li>
                             @endforeach
                         </ul>
                     </div>
                     <div>
                         <h3 class="text-xs font-bold text-ink">Çözümler</h3>
                         <ul class="mt-3 space-y-2 text-ink-secondary">
-                            <li><a href="{{ route('edonusum.index') }}" class="hover:text-atia-600 transition-colors">E-Dönüşüm</a></li>
+                            <li><a href="{{ route('edonusum.index') }}" class="hover:text-atia-300 transition-colors">E-Dönüşüm</a></li>
                             @foreach($navSolutions as $s)
-                                <li><a href="{{ route('solution.show', $s['slug']) }}" class="hover:text-atia-600 transition-colors">{{ $s['name'] }}</a></li>
+                                <li><a href="{{ route('solution.show', $s['slug']) }}" class="hover:text-atia-300 transition-colors">{{ $s['name'] }}</a></li>
                             @endforeach
                         </ul>
                     </div>
                     <div>
                         <h3 class="text-xs font-bold text-ink">Kurumsal</h3>
                         <ul class="mt-3 space-y-2 text-ink-secondary">
-                            <li><a href="{{ route('demo') }}" class="font-semibold text-atia-600 hover:text-atia-700 transition-colors">Demo Talep Et</a></li>
-                            <li><a href="{{ route('page.hakkimizda') }}" class="hover:text-atia-600 transition-colors">Hakkımızda</a></li>
-                            <li><a href="{{ route('page.atia-bayisi-olun') }}" class="hover:text-atia-600 transition-colors">Bayimiz Olun</a></li>
-                            <li><a href="{{ route('page.banka-hesaplarimiz') }}" class="hover:text-atia-600 transition-colors">Banka Hesaplarımız</a></li>
-                            <li><a href="{{ route('page.dokumantasyon') }}" class="hover:text-atia-600 transition-colors">Dokümantasyon</a></li>
-                            <li><a href="{{ route('page.aydinlatma-metni') }}" class="hover:text-atia-600 transition-colors">KVKK Aydınlatma Metni</a></li>
+                            <li><a href="{{ route('demo') }}" class="font-semibold text-atia-400 hover:text-atia-300 transition-colors">Demo Talep Et</a></li>
+                            <li><a href="{{ route('page.hakkimizda') }}" class="hover:text-atia-300 transition-colors">Hakkımızda</a></li>
+                            <li><a href="{{ route('page.atia-bayisi-olun') }}" class="hover:text-atia-300 transition-colors">Bayimiz Olun</a></li>
+                            <li><a href="{{ route('page.banka-hesaplarimiz') }}" class="hover:text-atia-300 transition-colors">Banka Hesaplarımız</a></li>
+                            <li><a href="{{ route('page.dokumantasyon') }}" class="hover:text-atia-300 transition-colors">Dokümantasyon</a></li>
+                            <li><a href="{{ route('page.aydinlatma-metni') }}" class="hover:text-atia-300 transition-colors">KVKK Aydınlatma Metni</a></li>
                         </ul>
                     </div>
                 </div>
