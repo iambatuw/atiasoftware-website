@@ -50,7 +50,7 @@
                                 <img src="{{ asset('images/atia-icon.png') }}" alt="" class="h-4 w-4">
                                 <span class="text-xs font-bold text-ink">ATİA Ticari Yazılım Paketi</span>
                             </div>
-                            <span class="text-[11px] font-semibold text-atia-700">Canlı Modül Önizlemesi</span>
+                            <span class="text-xs font-semibold text-atia-700">Canlı Modül Önizlemesi</span>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-12 min-h-[380px]">
@@ -62,45 +62,45 @@
                                         role="tab"
                                         aria-selected="{{ $isFirst ? 'true' : 'false' }}"
                                         data-switch-tab="{{ $key }}"
-                                        class="touch-target shrink-0 text-left rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all cursor-pointer {{ $isFirst ? 'bg-atia-500 text-white shadow-xs' : 'text-ink-secondary hover:bg-atia-100/70 hover:text-ink' }}">
+                                        class="touch-target shrink-0 text-left rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-all cursor-pointer {{ $isFirst ? 'bg-atia-600 text-white shadow-xs' : 'text-ink-secondary hover:bg-atia-100/70 hover:text-ink' }}">
                                         {{ $product['name'] }}
                                     </button>
                                 @endforeach
                             </div>
 
-                            {{-- Sağ Çalışma Ekranı --}}
-                            <div class="md:col-span-8 p-4 sm:p-5 bg-surface-card">
+                            {{-- Sağ Çalışma Ekranı (İç İçe Kart Olmadan Düzleştirilmiş Yapı) --}}
+                            <div class="md:col-span-8 p-4 sm:p-6 bg-surface-card">
                                 @foreach($products as $key => $product)
                                     @php $isFirst = $key === $firstProductKey; @endphp
-                                    <div data-switch-panel="{{ $key }}" class="{{ $isFirst ? '' : 'hidden' }} space-y-4">
+                                    <div data-switch-panel="{{ $key }}" class="{{ $isFirst ? '' : 'hidden' }} space-y-5">
                                         <div class="flex items-start justify-between gap-3">
                                             <div>
                                                 <h2 class="text-lg font-bold text-ink">{{ $product['name'] }}</h2>
                                                 <p class="text-xs text-ink-secondary mt-0.5">{{ $product['headline'] }}</p>
                                             </div>
-                                            <a href="{{ route('product.show', $product['slug']) }}" class="shrink-0 rounded-lg bg-atia-50 px-3 py-1.5 text-xs font-bold text-atia-700 hover:bg-atia-100 transition-colors">
+                                            <a href="{{ route('product.show', $product['slug']) }}" class="shrink-0 rounded-lg bg-atia-100 px-3 py-1.5 text-xs font-bold text-atia-800 hover:bg-atia-200 transition-colors">
                                                 Detay
                                             </a>
                                         </div>
 
-                                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-surface-border py-3.5">
                                             @foreach($product['preview']['kpis'] as $kpi)
-                                                <div class="rounded-xl border border-surface-border bg-surface-soft/50 p-3">
-                                                    <div class="text-[11px] font-medium text-ink-secondary">{{ $kpi['label'] }}</div>
+                                                <div>
+                                                    <div class="text-xs font-medium text-ink-secondary">{{ $kpi['label'] }}</div>
                                                     <div class="mt-0.5 text-base font-bold text-ink tabular-nums">{{ $kpi['value'] }}</div>
                                                 </div>
                                             @endforeach
                                         </div>
 
-                                        <div class="rounded-xl border border-surface-border bg-surface-canvas/70 divide-y divide-surface-border">
+                                        <div class="divide-y divide-surface-border">
                                             @foreach($product['preview']['rows'] as $row)
-                                                <div class="flex items-center justify-between gap-3 px-3.5 py-2.5">
+                                                <div class="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
                                                     <div class="min-w-0">
                                                         <div class="flex items-center gap-2">
-                                                            <span class="rounded bg-atia-100 px-1.5 py-0.5 text-[10px] font-bold text-atia-800 tabular-nums">{{ $row['code'] }}</span>
+                                                            <span class="rounded bg-atia-100 px-2 py-0.5 text-xs font-bold text-atia-800 tabular-nums">{{ $row['code'] }}</span>
                                                             <span class="truncate text-xs sm:text-sm font-semibold text-ink">{{ $row['title'] }}</span>
                                                         </div>
-                                                        <div class="mt-0.5 text-[11px] text-ink-secondary">{{ $row['meta'] }}</div>
+                                                        <div class="mt-0.5 text-xs text-ink-secondary">{{ $row['meta'] }}</div>
                                                     </div>
                                                     <div class="text-xs sm:text-sm font-bold text-atia-700 tabular-nums shrink-0">{{ $row['amount'] }}</div>
                                                 </div>
@@ -121,53 +121,53 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="max-w-2xl reveal">
                 <h2 class="display-section text-white">Kasa önünde ve salonda sıfır bekleme.</h2>
-                <p class="mt-3 text-base sm:text-lg text-atia-200 leading-relaxed">
-                    Perakende mağazalar için barkodlu hızlı satış, kafe ve restoranlar için masa-mutfak adisyon akışı doğrudan sahadaki donanımla konuşur.
+                <p class="mt-3 text-base sm:text-lg text-atia-100 leading-relaxed">
+                    Perakende mağazalar için barkodlu hızlı satış, kafe ve restoranlar için masa ve mutfak adisyon akışı doğrudan sahadaki donanımla konuşur.
                 </p>
             </div>
 
             <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {{-- Hızlı Satış Bloğu --}}
-                <div class="rounded-2xl border border-atia-700/70 bg-atia-800/45 p-6 sm:p-8 flex flex-col justify-between reveal">
+                <div class="rounded-2xl border border-atia-700/70 bg-atia-800/55 p-6 sm:p-8 flex flex-col justify-between reveal">
                     <div>
                         <h3 class="text-2xl font-bold text-white">Hızlı Satış</h3>
                         <p class="mt-2 text-sm sm:text-base text-atia-100 leading-relaxed">
                             Dokunmatik ekran, barkodlu terazi ve yeni nesil yazarkasa POS cihazlarıyla saniyeler içinde fiş kesin. İnternet kesilse bile satış durmaz.
                         </p>
-                        <ul class="mt-5 space-y-2 text-sm text-atia-100">
+                        <ul class="mt-5 space-y-2 text-sm text-atia-50">
                             <li>• CAS, Digi ve Bizerba terazi protokolleriyle tam uyum</li>
                             <li>• Parçalı tahsilat (nakit + kart), veresiye ve sepet bekletme</li>
                             <li>• Vardiya sonu kasa sayımı ve kasiyer yetki kontrolü</li>
                         </ul>
                     </div>
                     <div class="mt-7 pt-5 border-t border-atia-700/60 flex items-center justify-between">
-                        <a href="{{ route('product.show', 'hizli-satis') }}" class="touch-target inline-flex items-center font-semibold text-atia-300 hover:text-white transition-colors">
+                        <a href="{{ route('product.show', 'hizli-satis') }}" class="touch-target inline-flex items-center font-semibold text-atia-200 hover:text-white transition-colors">
                             Hızlı Satış Sayfasına Git
                         </a>
-                        <a href="{{ route('demo') }}?urun=hizli-satis" class="touch-target inline-flex items-center rounded-xl bg-atia-500 px-4 py-2 text-sm font-semibold text-white hover:bg-atia-400 transition-colors">
+                        <a href="{{ route('demo') }}?urun=hizli-satis" class="touch-target inline-flex items-center rounded-xl bg-atia-600 px-4 py-2 text-sm font-semibold text-white hover:bg-atia-500 transition-colors">
                             Demo İste
                         </a>
                     </div>
                 </div>
 
                 {{-- Adisyon Takip Bloğu --}}
-                <div class="rounded-2xl border border-atia-700/70 bg-atia-800/45 p-6 sm:p-8 flex flex-col justify-between reveal reveal-delay-1">
+                <div class="rounded-2xl border border-atia-700/70 bg-atia-800/55 p-6 sm:p-8 flex flex-col justify-between reveal reveal-delay-1">
                     <div>
                         <h3 class="text-2xl font-bold text-white">Adisyon Takip</h3>
                         <p class="mt-2 text-sm sm:text-base text-atia-100 leading-relaxed">
-                            Kat ve bahçe krokisi, garson el terminali, mutfak/bar yazıcı yönlendirmesi ve Caller ID paket servis takibi bir arada.
+                            Kat ve bahçe krokisi, garson el terminali, mutfak-bar yazıcı yönlendirmesi ve Caller ID paket servis takibi bir arada.
                         </p>
-                        <ul class="mt-5 space-y-2 text-sm text-atia-100">
+                        <ul class="mt-5 space-y-2 text-sm text-atia-50">
                             <li>• Tek dokunuşla masa taşıma, birleştirme ve hesap bölme</li>
                             <li>• Telefon çaldığında kayıtlı müşteri adresini ekrana getirme</li>
                             <li>• Porsiyon reçetesiyle otomatik hammadde maliyet düşümü</li>
                         </ul>
                     </div>
                     <div class="mt-7 pt-5 border-t border-atia-700/60 flex items-center justify-between">
-                        <a href="{{ route('product.show', 'adisyon-takip') }}" class="touch-target inline-flex items-center font-semibold text-atia-300 hover:text-white transition-colors">
+                        <a href="{{ route('product.show', 'adisyon-takip') }}" class="touch-target inline-flex items-center font-semibold text-atia-200 hover:text-white transition-colors">
                             Adisyon Takip Sayfasına Git
                         </a>
-                        <a href="{{ route('demo') }}?urun=adisyon-takip" class="touch-target inline-flex items-center rounded-xl bg-atia-500 px-4 py-2 text-sm font-semibold text-white hover:bg-atia-400 transition-colors">
+                        <a href="{{ route('demo') }}?urun=adisyon-takip" class="touch-target inline-flex items-center rounded-xl bg-atia-600 px-4 py-2 text-sm font-semibold text-white hover:bg-atia-500 transition-colors">
                             Demo İste
                         </a>
                     </div>
@@ -195,22 +195,22 @@
                         </a>
                     </div>
                 </div>
-                <div class="lg:col-span-5 grid grid-cols-2 gap-3">
-                    <div class="rounded-xl border border-surface-border bg-surface-soft/70 p-4">
-                        <div class="text-sm font-bold text-ink">Cari & Risk</div>
-                        <div class="mt-1 text-xs text-ink-secondary">Vade uyarısı, plasiyer ciro ve tek tıkla ekstre paylaşımı.</div>
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 border-t lg:border-t-0 lg:border-l border-surface-border pt-6 lg:pt-0 lg:pl-8">
+                    <div>
+                        <div class="text-sm font-bold text-ink">Cari ve Risk</div>
+                        <div class="mt-1 text-xs text-ink-secondary leading-relaxed">Vade uyarısı, plasiyer ciro ve tek tıkla ekstre paylaşımı.</div>
                     </div>
-                    <div class="rounded-xl border border-surface-border bg-surface-soft/70 p-4">
-                        <div class="text-sm font-bold text-ink">Stok & Depo</div>
-                        <div class="mt-1 text-xs text-ink-secondary">Çoklu depo transferi, kritik stok bildirimi ve barkod sayımı.</div>
+                    <div>
+                        <div class="text-sm font-bold text-ink">Stok ve Depo</div>
+                        <div class="mt-1 text-xs text-ink-secondary leading-relaxed">Çoklu depo transferi, kritik stok bildirimi ve barkod sayımı.</div>
                     </div>
-                    <div class="rounded-xl border border-surface-border bg-surface-soft/70 p-4">
-                        <div class="text-sm font-bold text-ink">Kasa & Banka</div>
-                        <div class="mt-1 text-xs text-ink-secondary">Döviz kasaları, POS komisyonları ve çek/senet portföyü.</div>
+                    <div>
+                        <div class="text-sm font-bold text-ink">Kasa ve Banka</div>
+                        <div class="mt-1 text-xs text-ink-secondary leading-relaxed">Döviz kasaları, POS komisyonları ve çek/senet portföyü.</div>
                     </div>
-                    <div class="rounded-xl border border-surface-border bg-surface-soft/70 p-4">
+                    <div>
                         <div class="text-sm font-bold text-ink">E-Fatura</div>
-                        <div class="mt-1 text-xs text-ink-secondary">Gelen faturadan otomatik alış faturası ve stok girişi.</div>
+                        <div class="mt-1 text-xs text-ink-secondary leading-relaxed">Gelen faturadan otomatik alış faturası ve stok girişi.</div>
                     </div>
                 </div>
             </div>
@@ -234,20 +234,20 @@
         </div>
     </section>
 
-    {{-- 4. Bölüm: Doygun ATİA Mavisi E-Dönüşüm Alanı --}}
-    <section class="bg-gradient-to-br from-atia-700 via-atia-600 to-atia-500 text-white py-16 sm:py-24">
+    {{-- 4. Bölüm: Doygun ATİA Mavisi E-Dönüşüm Alanı (Yüksek Kontrastlı) --}}
+    <section class="bg-gradient-to-br from-atia-800 via-atia-700 to-atia-700 text-white py-16 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 <div class="lg:col-span-5 reveal">
                     <h2 class="display-section text-white">GİB uyumlu eksiksiz e-dönüşüm altyapısı.</h2>
-                    <p class="mt-4 text-base text-atia-100 leading-relaxed">
+                    <p class="mt-4 text-base text-atia-50 leading-relaxed">
                         E-Fatura, E-Arşiv, E-İrsaliye ve E-Defter işlemleriniz için ayrı portallarla vakit kaybetmeyin. Kestiğiniz her belge doğrudan muhasebe ve stok kayıtlarınıza işlenir.
                     </p>
                     <div class="mt-7 flex flex-wrap gap-3">
-                        <a href="{{ route('edonusum.index') }}" class="touch-target inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-bold text-atia-800 hover:bg-atia-50 transition-colors">
+                        <a href="{{ route('edonusum.index') }}" class="touch-target inline-flex items-center justify-center rounded-xl bg-white px-5 py-3 text-sm font-bold text-atia-900 hover:bg-atia-50 transition-colors">
                             Tüm E-Dönüşüm Hizmetleri
                         </a>
-                        <a href="{{ route('edonusum.show', 'e-fatura') }}" class="touch-target inline-flex items-center justify-center rounded-xl border border-white/35 bg-atia-800/40 px-5 py-3 text-sm font-semibold text-white hover:bg-atia-800/70 transition-colors">
+                        <a href="{{ route('edonusum.show', 'e-fatura') }}" class="touch-target inline-flex items-center justify-center rounded-xl border border-white/40 bg-atia-900/35 px-5 py-3 text-sm font-semibold text-white hover:bg-atia-900/60 transition-colors">
                             E-Fatura Detayları
                         </a>
                     </div>
@@ -255,9 +255,9 @@
 
                 <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3 reveal reveal-delay-1">
                     @foreach($eTransformation as $e)
-                        <a href="{{ route('edonusum.show', $e['slug']) }}" class="rounded-xl border border-white/20 bg-atia-900/25 p-4 hover:bg-atia-900/45 transition-colors flex flex-col justify-between">
+                        <a href="{{ route('edonusum.show', $e['slug']) }}" class="rounded-xl border border-white/25 bg-atia-900/35 p-4 hover:bg-atia-900/60 transition-colors flex flex-col justify-between">
                             <span class="text-sm font-bold text-white">{{ $e['name'] }}</span>
-                            <span class="mt-2 text-xs text-atia-200 font-medium">İncele</span>
+                            <span class="mt-2 text-xs text-white/90 font-medium">İncele</span>
                         </a>
                     @endforeach
                 </div>
