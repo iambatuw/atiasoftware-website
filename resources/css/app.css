@@ -8,29 +8,30 @@
 @theme {
     --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-    /* Google Stitch + ATİA Buz Mavisi ve Derin Lacivert Renk Tokenları */
-    --color-atia-50: #f5faff;
-    --color-atia-100: #eef4fa;
-    --color-atia-200: #cce5ff;
-    --color-atia-300: #92ccff;
-    --color-atia-400: #3fa2df;
-    --color-atia-500: #007bb8;
-    --color-atia-600: #006193;
-    --color-atia-700: #004b73;
-    --color-atia-800: #072847;
-    --color-atia-900: #071c32;
+    /* ATİA Gece Mavisi ve Derin Lacivert Koyu Tema Tokenları */
+    --color-atia-50: #071524;
+    --color-atia-100: #153352;
+    --color-atia-200: #1e466e;
+    --color-atia-300: #7cc4f8;
+    --color-atia-400: #4fb2ee;
+    --color-atia-500: #1b85c4;
+    --color-atia-600: #0d6da8;
+    --color-atia-700: #0a588a;
+    --color-atia-800: #0b2239;
+    --color-atia-900: #05111e;
 
-    --color-ink: #161c21;
-    --color-ink-secondary: #404850;
-    --color-surface-canvas: #eef4fa;
-    --color-surface-soft: #e3e9ef;
-    --color-surface-bright: #f5faff;
-    --color-surface-card: #fcfeff;
-    --color-surface-border: #c9d5e2;
+    --color-ink: #ebf3fc;
+    --color-ink-secondary: #9db6d1;
+    --color-surface-canvas: #08192c;
+    --color-surface-soft: #0d2238;
+    --color-surface-bright: #0c2035;
+    --color-surface-card: #112a45;
+    --color-surface-border: #1e4066;
 }
 
 @layer base {
     html {
+        color-scheme: dark;
         scroll-behavior: smooth;
         overflow-x: clip;
         -webkit-font-smoothing: antialiased;
@@ -55,12 +56,12 @@
     }
 
     ::selection {
-        background-color: #cce5ff;
-        color: #001e31;
+        background-color: #1e466e;
+        color: #ebf3fc;
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-atia-600);
+        outline: 2px solid var(--color-atia-400);
         outline-offset: 3px;
         border-radius: 6px;
     }
@@ -68,7 +69,7 @@
     input,
     textarea,
     select {
-        caret-color: var(--color-atia-600);
+        caret-color: var(--color-atia-400);
     }
 
     .tabular-nums {
@@ -90,11 +91,16 @@
     font-weight: 700;
 }
 
-/* Yüzen cam hap gezinme çubuğu */
+/* Yüzen koyu cam hap gezinme çubuğu */
 .nav-pill-glass {
-    background-color: rgba(245, 250, 255, 0.82);
+    background-color: rgba(11, 31, 52, 0.84);
     backdrop-filter: saturate(170%) blur(18px);
     -webkit-backdrop-filter: saturate(170%) blur(18px);
+}
+
+/* Koyu gece mavisi zeminde ATİA logosunun parlaklığını dengeler */
+.atia-brand-mark {
+    filter: brightness(1.32) saturate(1.08);
 }
 
 .rail-scroll {
@@ -140,8 +146,8 @@
 }
 
 .atia-card:hover {
-    border-color: #92ccff;
-    box-shadow: 0 20px 44px -12px rgba(13, 34, 56, 0.14);
+    border-color: #4fb2ee;
+    box-shadow: 0 20px 44px -12px rgba(2, 10, 20, 0.55);
     transform: translateY(-2px);
 }
 
