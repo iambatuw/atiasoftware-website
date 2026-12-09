@@ -1,33 +1,60 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
 document.addEventListener('DOMContentLoaded', () => {
-    initScrollReveal();
+    initMotion();
     initNavigation();
     initModuleSwitcher();
     initProductRail();
     initFaqAccordions();
 });
 
-function initScrollReveal() {
-    const elements = document.querySelectorAll('.reveal');
-    if (!elements.length) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
-        elements.forEach((el) => el.classList.add('is-visible'));
+function initMotion() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
     }
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
-    );
+    const heroItems = document.querySelectorAll('.hero-stagger');
+    if (heroItems.length) {
+        gsap.from(heroItems, {
+            opacity: 0,
+            y: 18,
+            duration: 0.72,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+        });
+    }
 
-    elements.forEach((el) => observer.observe(el));
+    const stage = document.querySelector('.hero-stage-motion');
+    if (stage) {
+        gsap.from(stage, {
+            opacity: 0,
+            y: 26,
+            scale: 0.985,
+            duration: 0.85,
+            delay: 0.16,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+        });
+    }
+
+    document.querySelectorAll('.gsap-reveal').forEach((el) => {
+        gsap.from(el, {
+            opacity: 0,
+            y: 22,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+                trigger: el,
+                start: 'top 86%',
+                once: true,
+            },
+        });
+    });
 }
 
 function initNavigation() {
@@ -39,7 +66,7 @@ function initNavigation() {
 
     if (header) {
         const onScroll = () => {
-            if (window.scrollY > 12) {
+            if (window.scrollY > 10) {
                 header.classList.add('border-surface-border', 'shadow-xs');
                 header.classList.remove('border-transparent');
             } else {
@@ -150,8 +177,8 @@ function initModuleSwitcher() {
                     t.classList.toggle('text-white', active);
                     t.classList.toggle('shadow-xs', active);
                     t.classList.toggle('text-ink-secondary', !active);
-                    t.classList.toggle('hover:bg-atia-200/60', !active);
                     t.classList.toggle('hover:text-ink', !active);
+                    t.classList.toggle('hover:bg-atia-100/80', !active);
                 });
 
                 panels.forEach((p) => {
