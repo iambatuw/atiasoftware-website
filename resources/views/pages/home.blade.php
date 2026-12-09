@@ -225,7 +225,7 @@
                                 </a>
                             </div>
 
-                            <div class="mt-6 rounded-xl border border-surface-border bg-surface-card p-3.5">
+                            <div class="mt-6 pt-4 border-t border-surface-border">
                                 <div class="text-xs text-ink-secondary">E-Fatura Altyapısı</div>
                                 <div class="mt-1 flex items-center gap-2 text-sm font-semibold text-ink">
                                     <span class="h-2 w-2 rounded-full bg-atia-600"></span>
@@ -246,9 +246,9 @@
                                 </a>
                             </div>
 
-                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 border-t border-surface-border pt-6">
                                 {{-- Haftalık Hacim Grafiği (Örnek Görsel) --}}
-                                <div class="lg:col-span-2 rounded-xl border border-surface-border bg-surface-card p-5">
+                                <div class="lg:col-span-2 lg:pr-6 lg:border-r border-surface-border">
                                     <div class="flex items-center justify-between mb-4">
                                         <span class="text-sm font-semibold text-ink">Haftalık Tahsilat Akışı (Örnek)</span>
                                         <span class="rounded-full bg-atia-100 px-2.5 py-0.5 text-xs font-semibold text-atia-700">7 Günlük</span>
@@ -268,7 +268,7 @@
                                 </div>
 
                                 {{-- Örnek İşlem Akışı --}}
-                                <div class="rounded-xl border border-surface-border bg-surface-card p-5 flex flex-col justify-between">
+                                <div class="flex flex-col justify-between">
                                     <div>
                                         <div class="text-sm font-semibold text-ink mb-4">Örnek Hareketler</div>
                                         <div class="space-y-3">
@@ -391,22 +391,22 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-6 rounded-2xl border border-surface-border bg-surface-canvas p-6 space-y-4">
+                        <div class="lg:col-span-6 lg:border-l border-surface-border lg:pl-10 space-y-5">
                             <div class="flex items-center justify-between">
                                 <span class="text-sm font-bold text-ink">{{ $mod['name'] }} Özeti</span>
-                                <span class="rounded-full border border-surface-border bg-surface-card px-3 py-1 text-xs font-semibold text-atia-600">Aktif Modül</span>
+                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-700">Aktif Modül</span>
                             </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div class="rounded-xl border border-surface-border bg-surface-card p-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 border-y border-surface-border py-5">
+                                <div>
                                     <div class="text-xs text-ink-secondary">{{ $mod['metric_1_label'] }}</div>
                                     <div class="mt-1 text-base font-bold text-ink">{{ $mod['metric_1_val'] }}</div>
                                 </div>
-                                <div class="rounded-xl border border-surface-border bg-surface-card p-4">
+                                <div>
                                     <div class="text-xs text-ink-secondary">{{ $mod['metric_2_label'] }}</div>
                                     <div class="mt-1 text-base font-bold text-atia-600">{{ $mod['metric_2_val'] }}</div>
                                 </div>
                             </div>
-                            <div class="rounded-xl border border-surface-border bg-surface-card p-4 text-sm font-medium text-ink">
+                            <div class="text-sm font-medium text-ink-secondary">
                                 {{ $mod['status_text'] }}
                             </div>
                         </div>
