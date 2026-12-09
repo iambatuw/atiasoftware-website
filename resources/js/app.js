@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollReveal();
     initNavigation();
     initModuleSwitcher();
+    initProductRail();
     initFaqAccordions();
 });
 
@@ -149,7 +150,7 @@ function initModuleSwitcher() {
                     t.classList.toggle('text-white', active);
                     t.classList.toggle('shadow-xs', active);
                     t.classList.toggle('text-ink-secondary', !active);
-                    t.classList.toggle('hover:bg-atia-100/70', !active);
+                    t.classList.toggle('hover:bg-atia-200/60', !active);
                     t.classList.toggle('hover:text-ink', !active);
                 });
 
@@ -166,6 +167,23 @@ function initModuleSwitcher() {
                 });
             });
         });
+    });
+}
+
+function initProductRail() {
+    const rail = document.getElementById('product-rail');
+    const prevBtn = document.getElementById('rail-prev');
+    const nextBtn = document.getElementById('rail-next');
+    if (!rail || !prevBtn || !nextBtn) return;
+
+    const scrollStep = () => Math.min(rail.clientWidth * 0.8, 420);
+
+    prevBtn.addEventListener('click', () => {
+        rail.scrollBy({ left: -scrollStep(), behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+        rail.scrollBy({ left: scrollStep(), behavior: 'smooth' });
     });
 }
 
