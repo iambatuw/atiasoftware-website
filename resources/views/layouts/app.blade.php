@@ -15,10 +15,10 @@
     <link rel="icon" type="image/png" href="{{ asset('images/atia-icon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-white text-ink antialiased selection:bg-atia-200 selection:text-ink">
+<body class="bg-surface-canvas text-ink antialiased selection:bg-atia-200 selection:text-ink">
 
     {{-- Top Contact Bar (Desktop) --}}
-    <div class="hidden md:block border-b border-surface-border bg-surface-soft text-xs text-ink-secondary">
+    <div class="hidden md:block border-b border-surface-border bg-atia-100/65 text-xs text-ink-secondary">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
             <p class="truncate">Ticari Yazılım, E-Dönüşüm ve Donanım Çözümleri</p>
             <div class="flex items-center gap-6 tabular-nums">
