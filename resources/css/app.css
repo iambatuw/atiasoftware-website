@@ -96,6 +96,23 @@
     background-color: rgba(11, 31, 52, 0.84);
     backdrop-filter: saturate(170%) blur(18px);
     -webkit-backdrop-filter: saturate(170%) blur(18px);
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 260ms ease;
+}
+
+.nav-pill-glass.nav-pill-scrolled {
+    background-color: rgba(7, 21, 36, 0.94);
+    border-color: rgba(79, 178, 238, 0.32);
+    box-shadow: 0 18px 40px -12px rgba(2, 10, 20, 0.65);
+}
+
+.hero-stage-motion,
+.float-pos,
+.float-mobile,
+.hero-bar {
+    will-change: transform;
 }
 
 /* Koyu gece mavisi zeminde ATİA logosunun parlaklığını dengeler */
