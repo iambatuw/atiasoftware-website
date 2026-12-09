@@ -133,7 +133,7 @@
 
 .hero-stage-motion,
 .float-pos,
-.float-mobile,
+.float-companion,
 .hero-bar {
     will-change: transform;
 }
