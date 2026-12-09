@@ -256,17 +256,17 @@ function initWorkflowStory() {
                 const active = s === step;
                 s.setAttribute('aria-selected', String(active));
                 s.classList.toggle('bg-surface-card', active);
-                s.classList.toggle('shadow-md', active);
-                s.classList.toggle('border-atia-300', active);
-                s.classList.toggle('bg-atia-50/70', !active);
+                s.classList.toggle('shadow-lg', active);
+                s.classList.toggle('border-atia-400/60', active);
+                s.classList.toggle('bg-surface-soft', !active);
                 s.classList.toggle('border-surface-border', !active);
 
                 const badge = s.querySelector('[data-step-badge]');
                 if (badge) {
                     badge.classList.toggle('bg-atia-600', active);
                     badge.classList.toggle('text-white', active);
-                    badge.classList.toggle('bg-surface-soft', !active);
-                    badge.classList.toggle('text-ink', !active);
+                    badge.classList.toggle('bg-surface-canvas', !active);
+                    badge.classList.toggle('text-ink-secondary', !active);
                 }
             });
 
