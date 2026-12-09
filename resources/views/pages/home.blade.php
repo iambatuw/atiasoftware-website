@@ -317,19 +317,21 @@
                         </div>
                     </div>
 
-                    {{-- Mobil Takip Kartı --}}
-                    <div class="float-mobile flex-1 atia-panel p-5 flex flex-col justify-between">
+                    {{-- GİB E-Dönüşüm Kartı --}}
+                    <div class="float-companion flex-1 atia-panel p-5 flex flex-col justify-between">
                         <div class="flex items-center justify-between pb-3 border-b border-surface-border">
-                            <span class="text-sm font-bold text-ink">ATİA Mobil Takip</span>
+                            <span class="text-sm font-bold text-ink">GİB E-Dönüşüm</span>
                             <span class="h-2 w-2 rounded-full bg-atia-400"></span>
                         </div>
                         <div class="py-4">
-                            <div class="text-xs text-ink-secondary">Günlük Kasa Bakiyesi</div>
-                            <div class="mt-1 text-2xl font-bold text-ink tabular-nums">384.920 ₺</div>
+                            <div class="text-xs text-ink-secondary">Dijital Belge Altyapısı</div>
+                            <div class="mt-1 text-xl font-bold text-ink">E-Fatura • E-Arşiv</div>
                         </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-surface-border text-xs font-semibold text-atia-300">
-                            <span>E-Arşiv Senkron</span>
-                            <span>Aktif</span>
+                        <div class="flex items-center justify-between pt-3 border-t border-surface-border text-xs">
+                            <span class="text-ink-secondary">10 Yıl Yasal Arşiv</span>
+                            <a href="{{ route('edonusum.index') }}" class="font-semibold text-atia-300 hover:text-ink transition-colors">
+                                Hizmetleri Gör →
+                            </a>
                         </div>
                     </div>
                 </div>
