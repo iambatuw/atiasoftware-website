@@ -225,31 +225,31 @@
                                     <div>
                                         <label for="c_name" class="block text-sm font-semibold text-ink">Ad Soyad *</label>
                                         <input type="text" id="c_name" name="full_name" value="{{ old('full_name') }}" required
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/60 focus:border-atia-400 focus:outline-none">
+                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none">
                                     </div>
                                     <div>
                                         <label for="c_phone" class="block text-sm font-semibold text-ink">Telefon *</label>
                                         <input type="tel" id="c_phone" name="phone" value="{{ old('phone') }}" required
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/60 focus:border-atia-400 focus:outline-none tabular-nums">
+                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none tabular-nums">
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="c_email" class="block text-sm font-semibold text-ink">E-Posta</label>
                                         <input type="email" id="c_email" name="email" value="{{ old('email') }}"
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/60 focus:border-atia-400 focus:outline-none">
+                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none">
                                     </div>
                                     <div>
                                         <label for="c_subject" class="block text-sm font-semibold text-ink">Konu *</label>
                                         <input type="text" id="c_subject" name="subject" value="{{ old('subject') }}" required
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/60 focus:border-atia-400 focus:outline-none"
+                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none"
                                             placeholder="Satış, destek, bayilik...">
                                     </div>
                                 </div>
                                 <div>
                                     <label for="c_message" class="block text-sm font-semibold text-ink">Mesajınız *</label>
                                     <textarea id="c_message" name="message" rows="4" required
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/60 focus:border-atia-400 focus:outline-none">{{ old('message') }}</textarea>
+                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none">{{ old('message') }}</textarea>
                                 </div>
                                 <button type="submit" class="touch-target w-full rounded-full bg-atia-600 px-6 py-3.5 text-base font-semibold text-white hover:bg-atia-700 transition-colors cursor-pointer">
                                     Mesajı Gönder
