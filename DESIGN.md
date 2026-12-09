@@ -1,12 +1,13 @@
 # ATİA Yazılım Tasarım Sistemi
 
-## Renk Paleti (Buz Mavisi Katmanlar ve Derin Lacivert Vurgu)
-- **Ana Zemin:** `#EEF4FA` (göz almayan yumuşak buz mavisi).
-- **İkincil Yüzey:** `#E3E9EF` ve `#F5FAFF` (tonal katmanlama için açık ve parlak buz yüzeyleri).
-- **Yükseltilmiş Panel Yüzeyi:** `#FCFEFF` (saten kırık yüzey, sert `#FFFFFF` kullanılmaz).
-- **Marka Mavisi:** `#006193` (birincil aksiyon), `#007BB8` (ikincil açık mavi vurgu), `#1B85C4` (logo mavisi), `#CCE5FF` (açık mavi vurgu zemini).
-- **Derin Vurgu Sahnesi:** `#071C32` (vizyon ve saha odak alanı).
-- **Metin Mürekkebi:** `#161C21` (ana metin), `#404850` (ikincil metin).
+## Renk Paleti (Gece Mavisi ve Derin Lacivert Koyu Tema)
+- **Ana Zemin:** `#08192C` (göz yormayan derin gece mavisi).
+- **İkincil Yüzeyler:** `#0D2238` ve `#0C2035` (tonal derinlik için çelik lacivert bölüm zeminleri).
+- **Yükseltilmiş Kart ve Form Yüzeyi:** `#112A45` (çelik mavisi kartlar, açılır menüler ve etkileşim panelleri; sıfır beyaz parlama).
+- **Kenarlık ve Ayraçlar:** `#1E4066` (koyu yüzeyler üzerinde ince çelik mavisi ayraç çizgileri).
+- **Marka ve Açık Mavi Vurgular:** `#0D6DA8` (birincil aksiyon düğmesi), `#0A588A` (üzerine gelme rengi), `#4FB2EE` ve `#7CC4F8` (koyu zeminde yüksek kontrastlı açık mavi metin vurguları).
+- **Derin Odak Sahnesi:** `#05111E` (vizyon ve kaydırma tabanlı slogan açılış alanı).
+- **Metin Mürekkebi:** `#EBF3FC` (yumuşak buz beyazı ana metin), `#9DB6D1` (ikincil çelik gri-mavi metin).
 
 ## Tipografi
 - **Yazı Tipi:** `Manrope` (yerel Vite derlemesi üzerinden sunulur).
