@@ -408,13 +408,6 @@ class Catalog
                 'summary' => 'Dokunmatik POS bilgisayarları, barkod okuyucular, fiş/etiket yazıcılar, el terminalleri ve barkodlu terazilerde kurulum dahil anahtar teslim tedarik.',
                 'features' => ['Endüstriyel dokunmatik POS terminalleri', '1D/2D kablolu ve kablosuz barkod okuyucular', 'Termal fiş ve barkod etiket yazıcılar', 'Kurulum, sürücü ayarı ve yerinde teknik destek'],
             ],
-            'e-ticaret' => [
-                'slug' => 'e-ticaret',
-                'name' => 'Platin Market E-Ticaret',
-                'headline' => 'Fiziki mağaza stoğunuzu online satışla eşzamanlı yönetin.',
-                'summary' => 'ATİA Ön Muhasebe ve Stok altyapınızla entegre çalışan e-ticaret çözümü sayesinde ürün, fiyat ve siparişleri çift taraflı senkronize edin.',
-                'features' => ['Otomatik stok ve fiyat güncellemesi', 'Gelen web siparişlerinin anında faturalanması', 'Pazaryeri ve kargo entegrasyon desteği', 'Mobil uyumlu modern mağaza vitrini'],
-            ],
             'bulut-yedekleme' => [
                 'slug' => 'bulut-yedekleme',
                 'name' => 'Bulut Yedekleme',
