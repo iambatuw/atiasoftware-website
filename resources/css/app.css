@@ -8,29 +8,31 @@
 @theme {
     --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-    /* ATİA Yazılım Göz Almayan İnci Beyazı & Açık Mavi Paleti */
-    --color-atia-50: #f0f7fd;
-    --color-atia-100: #dfeefb;
-    --color-atia-200: #c0dff6;
-    --color-atia-300: #87c3ee;
+    /* Google Stitch + ATİA Buz Mavisi ve Derin Lacivert Renk Tokenları */
+    --color-atia-50: #f5faff;
+    --color-atia-100: #eef4fa;
+    --color-atia-200: #cce5ff;
+    --color-atia-300: #92ccff;
     --color-atia-400: #3fa2df;
-    --color-atia-500: #1b85c4;
-    --color-atia-600: #0f6299;
-    --color-atia-700: #0c4d7a;
-    --color-atia-800: #0a3c60;
-    --color-atia-900: #09263e;
+    --color-atia-500: #007bb8;
+    --color-atia-600: #006193;
+    --color-atia-700: #004b73;
+    --color-atia-800: #072847;
+    --color-atia-900: #071c32;
 
-    --color-ink: #1d1d1f;
-    --color-ink-secondary: #51565e;
-    --color-surface-canvas: #f5f5f7;
-    --color-surface-soft: #eaeff5;
-    --color-surface-card: #fcfdff;
-    --color-surface-border: #dce3ec;
+    --color-ink: #161c21;
+    --color-ink-secondary: #404850;
+    --color-surface-canvas: #eef4fa;
+    --color-surface-soft: #e3e9ef;
+    --color-surface-bright: #f5faff;
+    --color-surface-card: #fcfeff;
+    --color-surface-border: #c9d5e2;
 }
 
 @layer base {
     html {
         scroll-behavior: smooth;
+        overflow-x: clip;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         text-rendering: optimizeLegibility;
@@ -53,8 +55,8 @@
     }
 
     ::selection {
-        background-color: #c0dff6;
-        color: #1d1d1f;
+        background-color: #cce5ff;
+        color: #001e31;
     }
 
     :focus-visible {
@@ -75,24 +77,24 @@
 }
 
 .display-hero {
-    font-size: clamp(2.35rem, 5vw, 4.2rem);
-    line-height: 1.05;
-    letter-spacing: -0.032em;
-    font-weight: 800;
-}
-
-.display-section {
-    font-size: clamp(1.85rem, 3.3vw, 2.85rem);
-    line-height: 1.1;
-    letter-spacing: -0.028em;
+    font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     font-weight: 700;
 }
 
-/* Apple tarzı tek satır buzlu üst gezinme çubuğu */
-.nav-frosted {
-    background-color: rgba(245, 245, 247, 0.84);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
+.display-section {
+    font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+    font-weight: 700;
+}
+
+/* Yüzen cam hap gezinme çubuğu */
+.nav-pill-glass {
+    background-color: rgba(245, 250, 255, 0.82);
+    backdrop-filter: saturate(170%) blur(18px);
+    -webkit-backdrop-filter: saturate(170%) blur(18px);
 }
 
 .rail-scroll {
@@ -104,20 +106,19 @@
     display: none;
 }
 
-/* Etkileşimli sahne geçişi */
 @media (prefers-reduced-motion: no-preference) {
     .panel-swap {
-        animation: panelEnter 400ms cubic-bezier(0.16, 1, 0.3, 1);
+        animation: panelEnter 420ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes panelEnter {
         from {
             opacity: 0;
-            transform: translateY(8px) scale(0.994);
+            transform: translateY(8px);
         }
         to {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
         }
     }
 }
@@ -131,16 +132,16 @@
 .atia-card {
     background-color: var(--color-surface-card);
     border: 1px solid var(--color-surface-border);
-    border-radius: 18px;
+    border-radius: 16px;
     transition:
         border-color 220ms ease,
-        box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .atia-card:hover {
-    border-color: #87c3ee;
-    box-shadow: 0 18px 36px -16px rgba(15, 98, 153, 0.14);
+    border-color: #92ccff;
+    box-shadow: 0 20px 44px -12px rgba(13, 34, 56, 0.14);
     transform: translateY(-2px);
 }
 
