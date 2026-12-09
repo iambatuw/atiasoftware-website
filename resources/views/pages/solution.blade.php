@@ -59,7 +59,7 @@
     <section class="py-14 sm:py-16 bg-surface-soft">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <h2 class="text-xl font-bold text-ink">Diğer Çözümlerimiz</h2>
-            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 @foreach($allSolutions as $other)
                     @if($other['slug'] !== $solution['slug'])
                         <a href="{{ route('solution.show', $other['slug']) }}" class="atia-card p-4">
