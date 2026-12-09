@@ -27,7 +27,7 @@ Bu depo, **ATİA Yazılım** kurumsal web sitesinin sıfırdan geliştirilen Lar
 | **Ana Sayfa** | `/` | Ürün vitrini, 7 modüllü etkileşimli geçiş, vizyon alanı ve iş akışı |
 | **Ticari Yazılımlar** | `/urunler/{slug}` ve doğrudan kısa yollar (`/on-muhasebe`, `/hizli-satis`, `/adisyon-takip`, `/uretim`, `/teknik-servis`, `/tekstil-yonetimi`) | Her ürün için süreç, modül kırılımı ve temel yetenek özeti |
 | **E-Dönüşüm** | `/e-donusum`, `/e-donusum/{slug}` ve doğrudan kısa yollar (`/e-fatura`, `/e-arsiv-fatura`, `/e-irsaliye` vb.) | 15 GİB uyumlu dijital belge hizmeti |
-| **Çözümler** | `/cozumler/{slug}` (`/donanim-satisi`, `/e-ticaret`, `/bulut-yedekleme`, `/internet-guvenligi`, `/paygo-odeme-sistemleri`) | Donanım, e-ticaret, yedekleme ve ödeme sistemleri |
+| **Çözümler** | `/cozumler/{slug}` (`/donanim-satisi`, `/bulut-yedekleme`, `/internet-guvenligi`, `/paygo-odeme-sistemleri`) | Donanım, yedekleme, ağ güvenliği ve ödeme sistemleri |
 | **Demo & İletişim** | `/demo` (`GET`/`POST`), `/iletisim` (`GET`/`POST`) | Doğrulamalı form gönderimi ve bildirim akışı |
 | **Kurumsal & Destek** | `/hakkimizda`, `/atia-bayisi-olun`, `/banka-hesaplarimiz`, `/aydinlatma-metni`, `/kariyer`, `/dokumantasyon`, `/indirmeler` | 2026 güncel KVKK aydınlatma metni, SSS ve kurumsal sayfalar |
 
