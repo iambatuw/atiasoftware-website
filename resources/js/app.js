@@ -91,24 +91,12 @@ function initMotion() {
                     floatPos,
                     {
                         autoAlpha: 0,
-                        x: -22,
-                        y: 16,
-                        duration: 0.6,
+                        x: 20,
+                        duration: 0.55,
                         clearProps: 'opacity,visibility',
                     },
                     '<0.1'
                 );
-
-                gsap.to(floatPos, {
-                    y: -18,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: '.hero-stage-motion',
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: 0.6,
-                    },
-                });
             }
 
             if (floatMobile) {
@@ -116,27 +104,15 @@ function initMotion() {
                     floatMobile,
                     {
                         autoAlpha: 0,
-                        x: 22,
-                        y: 16,
-                        duration: 0.6,
+                        x: 20,
+                        duration: 0.55,
                         clearProps: 'opacity,visibility',
                     },
-                    '<'
+                    '<0.08'
                 );
-
-                gsap.to(floatMobile, {
-                    y: 16,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: '.hero-stage-motion',
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: 0.6,
-                    },
-                });
             }
 
-            // İnce işaretçi takibi ile kartlara hafif derinlik verir
+            // İnce işaretçi takibi ile eşlikçi kartlara hafif derinlik verir
             if (stage && window.matchMedia('(hover: hover) and (pointer: fine)').matches && (floatPos || floatMobile)) {
                 const posX = floatPos ? gsap.quickTo(floatPos, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
                 const mobX = floatMobile ? gsap.quickTo(floatMobile, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
@@ -144,8 +120,8 @@ function initMotion() {
                 stage.addEventListener('pointermove', (e) => {
                     const rect = stage.getBoundingClientRect();
                     const nx = (e.clientX - rect.left) / rect.width - 0.5;
-                    if (posX) posX(nx * -14);
-                    if (mobX) mobX(nx * 14);
+                    if (posX) posX(nx * 8);
+                    if (mobX) mobX(nx * 5);
                 });
 
                 stage.addEventListener('pointerleave', () => {
