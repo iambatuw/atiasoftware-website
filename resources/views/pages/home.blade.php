@@ -235,7 +235,7 @@
                         </div>
 
                         {{-- Ana Çalışma Alanı --}}
-                        <div class="col-span-12 md:col-span-9 p-5 sm:p-8">
+                        <div class="col-span-12 md:col-span-9 p-5 sm:p-8 lg:pb-16">
                             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                                 <div>
                                     <div class="text-xs font-semibold text-atia-600">Örnek Finansal Görünüm</div>
@@ -302,7 +302,7 @@
                 </div>
 
                 {{-- Sol Alt Katmanlı POS Terminali Kartı --}}
-                <div class="hidden lg:block float-pos absolute -bottom-8 -left-6 w-72 rounded-2xl border border-atia-700/50 bg-atia-900 p-5 text-white shadow-2xl">
+                <div class="hidden lg:block float-pos absolute -bottom-12 -left-6 w-72 rounded-2xl border border-atia-700/50 bg-atia-900 p-5 text-white shadow-2xl">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-sm font-bold">Hızlı Satış POS</span>
                         <span class="h-2 w-2 rounded-full bg-atia-300"></span>
@@ -320,7 +320,7 @@
                 </div>
 
                 {{-- Sağ Alt Katmanlı Mobil Eşlikçi Kartı --}}
-                <div class="hidden lg:block float-mobile absolute -bottom-8 -right-6 w-64 rounded-2xl border border-surface-border bg-surface-card p-4 shadow-2xl">
+                <div class="hidden lg:block float-mobile absolute -bottom-12 -right-6 w-64 rounded-2xl border border-surface-border bg-surface-card p-4 shadow-2xl">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-sm font-bold text-ink">ATİA Mobil Takip</span>
                         <span class="text-xs font-semibold text-atia-600">Örnek</span>
