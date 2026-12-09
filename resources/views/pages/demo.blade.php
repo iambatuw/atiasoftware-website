@@ -9,7 +9,7 @@
         $selectedProduct = old('product', request('urun', 'on-muhasebe'));
     @endphp
 
-    <section class="bg-gradient-to-b from-atia-50/75 to-white py-12 sm:py-20">
+    <section class="bg-gradient-to-b from-atia-100/70 to-surface-canvas py-12 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 <div class="lg:col-span-5">
@@ -18,7 +18,7 @@
                         Formu doldurun, uzman ekibimiz işletmenizin çalışma düzenine uygun modülleri canlı bağlantı veya yerinde sunum ile göstersin.
                     </p>
 
-                    <div class="mt-8 rounded-2xl border border-surface-border bg-white p-6 space-y-4">
+                    <div class="mt-8 rounded-2xl border border-surface-border bg-surface-card p-6 space-y-4">
                         <div>
                             <div class="text-xs font-semibold uppercase tracking-wider text-ink-secondary">Doğrudan Telefon</div>
                             <a href="{{ $company['phone_href'] }}" class="mt-1 inline-block text-xl font-bold text-atia-700 hover:text-atia-600 tabular-nums">
@@ -39,7 +39,7 @@
                 </div>
 
                 <div class="lg:col-span-7">
-                    <div class="rounded-2xl border border-surface-border bg-white p-6 sm:p-8 shadow-xl shadow-atia-900/5">
+                    <div class="rounded-3xl border border-surface-border bg-surface-card p-6 sm:p-8 shadow-xl shadow-atia-900/5">
                         @if(session('demo_success'))
                             <div class="mb-6 rounded-xl border border-atia-300 bg-atia-50 p-4 text-sm font-medium text-atia-900" role="status">
                                 {{ session('demo_success') }}
@@ -119,7 +119,7 @@
                                     placeholder="Kullanıcı sayısı, şube durumu veya özel ihtiyaçlarınızı kısaca paylaşabilirsiniz.">{{ old('notes') }}</textarea>
                             </div>
 
-                            <button type="submit" class="touch-target w-full rounded-xl bg-atia-500 px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-atia-600 active:scale-[0.99] transition-all cursor-pointer">
+                            <button type="submit" class="touch-target w-full rounded-full bg-atia-600 px-6 py-3.5 text-base font-semibold text-white hover:bg-atia-700 active:scale-[0.99] transition-all cursor-pointer">
                                 Demo Talebini Gönder
                             </button>
                         </form>
