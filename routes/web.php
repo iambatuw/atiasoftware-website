@@ -1,7 +1,42 @@
 <?php
 
+use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [PageController::class, 'home'])->name('home');
+
+// Ürünler (both /urunler/{slug} and direct clean URLs matching atiasoft.net)
+Route::get('/urunler/{slug}', [PageController::class, 'product'])->name('product.show');
+foreach (['on-muhasebe', 'hizli-satis', 'adisyon-takip', 'uretim', 'teknik-servis', 'tekstil-yonetimi'] as $productSlug) {
+    Route::get('/' . $productSlug, fn () => app(PageController::class)->product($productSlug))->name('legacy.' . $productSlug);
+}
+
+// E-Dönüşüm
+Route::get('/e-donusum', [PageController::class, 'eTransformationIndex'])->name('edonusum.index');
+Route::get('/e-donusum/{slug}', [PageController::class, 'eTransformation'])->name('edonusum.show');
+foreach ([
+    'e-fatura', 'e-arsiv-fatura', 'e-irsaliye', 'e-defter', 'e-mustahsil',
+    'e-bilet', 'e-doviz', 'e-smm', 'e-mutabakat', 'kep', 'e-imza',
+    'e-bordro', 'e-belge-yonetim-sistemi-ebys', 'e-beyanname', 'personel-tesvik-sistemi',
+] as $eSlug) {
+    Route::get('/' . $eSlug, fn () => app(PageController::class)->eTransformation($eSlug))->name('legacy.' . $eSlug);
+}
+
+// Çözümler
+Route::get('/cozumler/{slug}', [PageController::class, 'solution'])->name('solution.show');
+foreach (['donanim-satisi', 'e-ticaret', 'bulut-yedekleme', 'internet-guvenligi', 'paygo-odeme-sistemleri'] as $solSlug) {
+    Route::get('/' . $solSlug, fn () => app(PageController::class)->solution($solSlug))->name('legacy.' . $solSlug);
+}
+
+// Demo & İletişim
+Route::get('/demo', [PageController::class, 'demo'])->name('demo');
+Route::post('/demo', [PageController::class, 'submitDemo'])->name('demo.submit');
+Route::post('/iletisim', [PageController::class, 'submitContact'])->name('contact.submit');
+
+// Kurumsal ve Destek
+foreach ([
+    'hakkimizda', 'atia-bayisi-olun', 'banka-hesaplarimiz', 'aydinlatma-metni',
+    'kariyer', 'dokumantasyon', 'indirmeler', 'iletisim',
+] as $corpSlug) {
+    Route::get('/' . $corpSlug, fn () => app(PageController::class)->corporate($corpSlug))->name('page.' . $corpSlug);
+}
