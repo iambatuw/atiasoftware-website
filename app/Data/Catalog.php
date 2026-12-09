@@ -11,8 +11,18 @@ class Catalog
         'phone_href' => 'tel:+902129094956',
         'email' => 'info@atiasoft.net',
         'address' => 'Hacı Salih Sk. No:6, 59850 Çorlu / Tekirdağ',
-        'years' => '2003 - 2026',
+        'founded_year' => 2003,
     ];
+
+    /**
+     * Kuruluş yılından güncel yıla kadar dinamik telif hakkı yıl aralığını döndürür.
+     */
+    public static function copyrightYears(): string
+    {
+        $founded = (int) self::COMPANY['founded_year'];
+
+        return $founded . ' - ' . max($founded, (int) now()->year);
+    }
 
     /**
      * Ana yazılım ürünleri.
