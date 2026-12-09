@@ -170,7 +170,8 @@
 
     {{-- 1. Bölüm: Hero ve Katmanlı Çoklu Cihaz Ürün Vitrini --}}
     <section class="relative overflow-hidden pt-12 pb-24 sm:pt-20 sm:pb-32">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+        <div class="pointer-events-none absolute inset-x-0 -top-24 h-[520px] bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,rgba(27,133,196,0.20),transparent_70%)]" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
             <div class="mx-auto max-w-3xl text-center">
                 <h1 class="display-hero text-ink hero-stagger">
                     İşletmenizin tüm ritmi tek bir platformda.
@@ -179,7 +180,7 @@
                     ATİA Yazılım; Ön Muhasebe, Hızlı Satış, Adisyon, Üretim ve E-Dönüşüm süreçlerinizi tek sade ekosistemde birleştirir.
                 </p>
                 <div class="mt-8 flex justify-center hero-stagger">
-                    <a href="{{ route('demo') }}" class="touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-8 py-4 text-base font-semibold text-white shadow-md shadow-atia-900/10 hover:bg-atia-700 hover:-translate-y-0.5 active:scale-[0.98] transition-all">
+                    <a href="{{ route('demo') }}" class="touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-black/30 hover:bg-atia-700 hover:-translate-y-0.5 active:scale-[0.98] transition-all">
                         Ücretsiz Demo Talep Et
                     </a>
                 </div>
@@ -188,7 +189,7 @@
             {{-- Katmanlı Çoklu Cihaz Ürün Vitrini (Örnek Arayüz Gösterimi) --}}
             <div class="mt-14 sm:mt-20 relative max-w-6xl mx-auto hero-stage-motion">
                 {{-- Ana Masaüstü Yazılım Çerçevesi --}}
-                <div class="rounded-2xl border border-surface-border bg-surface-card shadow-2xl shadow-atia-900/10 overflow-hidden">
+                <div class="rounded-2xl border border-surface-border bg-surface-card shadow-2xl shadow-black/50 overflow-hidden">
                     <div class="flex items-center justify-between border-b border-surface-border bg-surface-canvas px-4 sm:px-5 py-3">
                         <div class="flex items-center gap-2" aria-hidden="true">
                             <span class="h-2.5 w-2.5 rounded-full bg-surface-border"></span>
@@ -198,7 +199,7 @@
                         <div class="rounded-full border border-surface-border bg-surface-card px-4 py-1 text-xs font-semibold text-ink-secondary">
                             ATİA Ticari Suite • Örnek Ekran
                         </div>
-                        <span class="hidden sm:inline-block rounded-full bg-atia-200 px-3 py-0.5 text-xs font-semibold text-atia-700">
+                        <span class="hidden sm:inline-block rounded-full bg-atia-200/80 border border-atia-300/20 px-3 py-0.5 text-xs font-semibold text-atia-300">
                             GİB Uyumlu
                         </span>
                     </div>
@@ -208,7 +209,7 @@
                         <div class="hidden md:flex col-span-3 flex-col justify-between border-r border-surface-border bg-surface-canvas p-5">
                             <div class="space-y-1.5">
                                 <div class="px-3 pb-2 text-xs font-bold text-ink-secondary">Modüller</div>
-                                <a href="{{ route('product.show', 'on-muhasebe') }}" class="flex items-center gap-2.5 rounded-xl bg-atia-200/75 px-3 py-2.5 text-sm font-semibold text-atia-700">
+                                <a href="{{ route('product.show', 'on-muhasebe') }}" class="flex items-center gap-2.5 rounded-xl bg-atia-200/75 px-3 py-2.5 text-sm font-semibold text-atia-300">
                                     <span>Ön Muhasebe</span>
                                 </a>
                                 <a href="{{ route('product.show', 'hizli-satis') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
@@ -228,7 +229,7 @@
                             <div class="mt-6 pt-4 border-t border-surface-border">
                                 <div class="text-xs text-ink-secondary">E-Fatura Altyapısı</div>
                                 <div class="mt-1 flex items-center gap-2 text-sm font-semibold text-ink">
-                                    <span class="h-2 w-2 rounded-full bg-atia-600"></span>
+                                    <span class="h-2 w-2 rounded-full bg-atia-400"></span>
                                     <span>Doğrudan GİB</span>
                                 </div>
                             </div>
@@ -238,7 +239,7 @@
                         <div class="col-span-12 md:col-span-9 p-5 sm:p-8 lg:pb-16">
                             <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                                 <div>
-                                    <div class="text-xs font-semibold text-atia-600">Örnek Finansal Görünüm</div>
+                                    <div class="text-xs font-semibold text-atia-400">Örnek Finansal Görünüm</div>
                                     <div class="text-lg sm:text-xl font-bold text-ink mt-0.5">Nakit Akışı ve E-Fatura Özeti</div>
                                 </div>
                                 <a href="{{ route('demo') }}" class="rounded-full bg-atia-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-atia-700 transition-colors">
@@ -251,16 +252,16 @@
                                 <div class="lg:col-span-2 lg:pr-6 lg:border-r border-surface-border">
                                     <div class="flex items-center justify-between mb-4">
                                         <span class="text-sm font-semibold text-ink">Haftalık Tahsilat Akışı (Örnek)</span>
-                                        <span class="rounded-full bg-atia-100 px-2.5 py-0.5 text-xs font-semibold text-atia-700">7 Günlük</span>
+                                        <span class="rounded-full bg-atia-100 px-2.5 py-0.5 text-xs font-semibold text-atia-300">7 Günlük</span>
                                     </div>
                                     <div class="h-36 flex items-end justify-between gap-2 pt-3" aria-hidden="true">
-                                        <div class="w-full rounded-t-lg bg-surface-soft h-[44%]"></div>
-                                        <div class="w-full rounded-t-lg bg-surface-soft h-[62%]"></div>
+                                        <div class="w-full rounded-t-lg bg-surface-border/70 h-[44%]"></div>
+                                        <div class="w-full rounded-t-lg bg-surface-border/90 h-[62%]"></div>
                                         <div class="w-full rounded-t-lg bg-atia-200 h-[54%]"></div>
                                         <div class="w-full rounded-t-lg bg-atia-200 h-[76%]"></div>
-                                        <div class="w-full rounded-t-lg bg-atia-600 h-[92%]"></div>
-                                        <div class="w-full rounded-t-lg bg-atia-500 h-[82%]"></div>
-                                        <div class="w-full rounded-t-lg bg-atia-600 h-[98%]"></div>
+                                        <div class="w-full rounded-t-lg bg-atia-500 h-[92%]"></div>
+                                        <div class="w-full rounded-t-lg bg-atia-400 h-[82%]"></div>
+                                        <div class="w-full rounded-t-lg bg-atia-300 h-[98%]"></div>
                                     </div>
                                     <div class="mt-2.5 flex justify-between text-xs font-semibold text-ink-secondary">
                                         <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
@@ -277,7 +278,7 @@
                                                     <div class="text-xs font-bold text-ink">E-Fatura #4821</div>
                                                     <div class="text-xs text-ink-secondary">Onaylandı</div>
                                                 </div>
-                                                <span class="text-xs font-bold text-atia-600 tabular-nums">42.800 ₺</span>
+                                                <span class="text-xs font-bold text-atia-400 tabular-nums">42.800 ₺</span>
                                             </div>
                                             <div class="flex items-center justify-between pb-2.5 border-b border-surface-border">
                                                 <div>
@@ -302,35 +303,35 @@
                 </div>
 
                 {{-- Sol Alt Katmanlı POS Terminali Kartı --}}
-                <div class="hidden lg:block float-pos absolute -bottom-12 -left-6 w-72 rounded-2xl border border-atia-700/50 bg-atia-900 p-5 text-white shadow-2xl">
+                <div class="hidden lg:block float-pos absolute -bottom-12 -left-6 w-72 rounded-2xl border border-atia-400/35 bg-atia-900 p-5 text-ink shadow-2xl shadow-black/60">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-sm font-bold">Hızlı Satış POS</span>
+                        <span class="text-sm font-bold text-ink">Hızlı Satış POS</span>
                         <span class="h-2 w-2 rounded-full bg-atia-300"></span>
                     </div>
-                    <div class="rounded-xl bg-white/10 p-3.5 mb-3">
-                        <div class="text-xs text-atia-200">Örnek Sepet</div>
-                        <div class="mt-0.5 text-2xl font-bold tabular-nums">1.480,00 ₺</div>
+                    <div class="rounded-xl bg-atia-100/80 border border-surface-border p-3.5 mb-3">
+                        <div class="text-xs text-ink-secondary">Örnek Sepet</div>
+                        <div class="mt-0.5 text-2xl font-bold text-ink tabular-nums">1.480,00 ₺</div>
                     </div>
-                    <div class="flex items-center justify-between text-xs text-atia-200">
+                    <div class="flex items-center justify-between text-xs text-ink-secondary">
                         <span>ÖKC / Temassız</span>
-                        <a href="{{ route('product.show', 'hizli-satis') }}" class="rounded-full bg-atia-600 px-3 py-1 font-semibold text-white hover:bg-atia-500 transition-colors">
+                        <a href="{{ route('product.show', 'hizli-satis') }}" class="rounded-full bg-atia-600 px-3 py-1 font-semibold text-white hover:bg-atia-700 transition-colors">
                             İncele
                         </a>
                     </div>
                 </div>
 
                 {{-- Sağ Alt Katmanlı Mobil Eşlikçi Kartı --}}
-                <div class="hidden lg:block float-mobile absolute -bottom-12 -right-6 w-64 rounded-2xl border border-surface-border bg-surface-card p-4 shadow-2xl">
+                <div class="hidden lg:block float-mobile absolute -bottom-12 -right-6 w-64 rounded-2xl border border-atia-400/30 bg-surface-card p-4 shadow-2xl shadow-black/60">
                     <div class="flex items-center justify-between mb-3">
                         <span class="text-sm font-bold text-ink">ATİA Mobil Takip</span>
-                        <span class="text-xs font-semibold text-atia-600">Örnek</span>
+                        <span class="text-xs font-semibold text-atia-400">Örnek</span>
                     </div>
                     <div class="space-y-2.5">
-                        <div class="rounded-xl bg-surface-canvas p-3">
+                        <div class="rounded-xl bg-surface-canvas border border-surface-border p-3">
                             <div class="text-xs text-ink-secondary">Kasa Bakiyesi</div>
                             <div class="mt-0.5 text-lg font-bold text-ink tabular-nums">384.920 ₺</div>
                         </div>
-                        <div class="flex items-center justify-between rounded-xl bg-atia-200/60 px-3 py-2 text-xs font-semibold text-atia-700">
+                        <div class="flex items-center justify-between rounded-xl bg-atia-200/80 px-3 py-2 text-xs font-semibold text-atia-300">
                             <span>E-Arşiv Senkron</span>
                             <span>Hazır</span>
                         </div>
@@ -367,7 +368,7 @@
             </div>
 
             {{-- Aktif Modül Detay Sahnesi --}}
-            <div class="rounded-2xl border border-surface-border bg-surface-card p-6 sm:p-10 shadow-lg shadow-atia-900/5">
+            <div class="rounded-2xl border border-surface-border bg-surface-card p-6 sm:p-10 shadow-xl shadow-black/30">
                 @foreach($modules as $key => $mod)
                     @php $isFirst = $key === 'on-muhasebe'; @endphp
                     <div data-switch-panel="{{ $key }}" class="{{ $isFirst ? '' : 'hidden' }} grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -377,7 +378,7 @@
                             <ul class="space-y-2.5 pt-1">
                                 @foreach($mod['bullets'] as $b)
                                     <li class="flex items-start gap-2.5 text-sm text-ink">
-                                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-atia-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-atia-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                             <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
                                         </svg>
                                         <span>{{ $b }}</span>
@@ -394,7 +395,7 @@
                         <div class="lg:col-span-6 lg:border-l border-surface-border lg:pl-10 space-y-5">
                             <div class="flex items-center justify-between">
                                 <span class="text-sm font-bold text-ink">{{ $mod['name'] }} Özeti</span>
-                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-700">Aktif Modül</span>
+                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">Aktif Modül</span>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 border-y border-surface-border py-5">
                                 <div>
@@ -403,7 +404,7 @@
                                 </div>
                                 <div>
                                     <div class="text-xs text-ink-secondary">{{ $mod['metric_2_label'] }}</div>
-                                    <div class="mt-1 text-base font-bold text-atia-600">{{ $mod['metric_2_val'] }}</div>
+                                    <div class="mt-1 text-base font-bold text-atia-400">{{ $mod['metric_2_val'] }}</div>
                                 </div>
                             </div>
                             <div class="text-sm font-medium text-ink-secondary">
@@ -416,12 +417,12 @@
         </div>
     </section>
 
-    {{-- 3. Bölüm: Kelime Bazlı Slogan Açılışı (Derin Lacivert Sahne) --}}
-    <section class="bg-atia-900 text-white py-24 sm:py-36">
+    {{-- 3. Bölüm: Kelime Bazlı Slogan Açılışı (Derin Obsidiyen Lacivert Sahne) --}}
+    <section class="bg-atia-900 text-ink py-24 sm:py-36 border-y border-surface-border">
         <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center">
             <p id="tagline-reveal" class="display-hero leading-tight tracking-tight">
                 @foreach($taglineWords as $w)
-                    <span class="tagline-word inline-block mr-2 {{ $w['accent'] ? 'text-atia-300' : 'text-white' }}">{{ $w['text'] }}</span>
+                    <span class="tagline-word inline-block mr-2 {{ $w['accent'] ? 'text-atia-300' : 'text-ink' }}">{{ $w['text'] }}</span>
                 @endforeach
             </p>
         </div>
@@ -443,12 +444,12 @@
                         <button type="button"
                             data-story-step="{{ $idx }}"
                             aria-selected="{{ $isFirst ? 'true' : 'false' }}"
-                            class="w-full text-left cursor-pointer rounded-2xl border p-6 transition-all {{ $isFirst ? 'bg-surface-card shadow-md border-atia-300' : 'bg-atia-50/70 border-surface-border hover:bg-surface-card' }}">
+                            class="w-full text-left cursor-pointer rounded-2xl border p-6 transition-all {{ $isFirst ? 'bg-surface-card shadow-lg border-atia-400/60' : 'bg-surface-soft border-surface-border hover:bg-surface-card' }}">
                             <div class="flex items-center gap-3 mb-2.5">
-                                <span data-step-badge class="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold {{ $isFirst ? 'bg-atia-600 text-white' : 'bg-surface-soft text-ink' }}">
+                                <span data-step-badge class="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold {{ $isFirst ? 'bg-atia-600 text-white' : 'bg-surface-canvas text-ink-secondary' }}">
                                     {{ $idx + 1 }}
                                 </span>
-                                <span class="text-xs font-bold text-atia-600">{{ $step['time'] }}</span>
+                                <span class="text-xs font-bold text-atia-400">{{ $step['time'] }}</span>
                             </div>
                             <h3 class="text-lg font-bold text-ink">{{ $step['title'] }}</h3>
                             <p class="mt-2 text-sm text-ink-secondary leading-relaxed">{{ $step['desc'] }}</p>
@@ -457,17 +458,17 @@
                 </div>
 
                 <div class="lg:col-span-6 lg:sticky lg:top-24">
-                    <div class="rounded-2xl border border-surface-border bg-surface-card p-6 sm:p-8 shadow-xl shadow-atia-900/5">
+                    <div class="rounded-2xl border border-surface-border bg-surface-card p-6 sm:p-8 shadow-xl shadow-black/35">
                         @foreach($storySteps as $idx => $step)
                             @php $isFirst = $idx === 0; @endphp
                             <div data-story-panel="{{ $idx }}" class="{{ $isFirst ? '' : 'hidden' }}">
                                 <div class="pb-5 border-b border-surface-border">
-                                    <div class="text-xs font-bold text-atia-600">{{ $step['time'] }}</div>
+                                    <div class="text-xs font-bold text-atia-400">{{ $step['time'] }}</div>
                                     <div class="mt-1 text-xl font-bold text-ink">{{ $step['panel_title'] }}</div>
                                 </div>
                                 <div class="py-6 space-y-3">
                                     @foreach($step['rows'] as $row)
-                                        <div class="flex items-center justify-between rounded-xl bg-surface-canvas px-4 py-3.5">
+                                        <div class="flex items-center justify-between rounded-xl bg-surface-canvas px-4 py-3.5 border border-surface-border/60">
                                             <span class="text-sm text-ink-secondary">{{ $row['label'] }}</span>
                                             <span class="text-sm font-bold text-ink">{{ $row['value'] }}</span>
                                         </div>
@@ -475,7 +476,7 @@
                                 </div>
                                 <div class="pt-4 border-t border-surface-border flex items-center justify-between text-sm">
                                     <span class="text-ink-secondary">Tüm şubelerle uyumlu</span>
-                                    <a href="{{ route('demo') }}" class="font-bold text-atia-600 hover:underline">Canlı İncele ›</a>
+                                    <a href="{{ route('demo') }}" class="font-bold text-atia-400 hover:text-atia-300 hover:underline">Canlı İncele ›</a>
                                 </div>
                             </div>
                         @endforeach
@@ -495,7 +496,7 @@
                 Uzman ekibimiz, işletmenizin ihtiyaçlarına özel canlı demo sunumu için hazır.
             </p>
             <div class="mt-8">
-                <a href="{{ route('demo') }}" class="touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-8 py-4 text-base font-semibold text-white shadow-md hover:bg-atia-700 transition-all">
+                <a href="{{ route('demo') }}" class="touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-8 py-4 text-base font-semibold text-white shadow-lg shadow-black/30 hover:bg-atia-700 transition-all">
                     Ücretsiz Demo Talep Et
                 </a>
             </div>
