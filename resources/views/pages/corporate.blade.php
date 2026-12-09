@@ -9,7 +9,7 @@
         $slug = $page['slug'];
     @endphp
 
-    <section class="bg-gradient-to-b from-atia-50/75 to-white pt-10 pb-12 sm:pt-16 sm:pb-16 border-b border-surface-border">
+    <section class="bg-gradient-to-b from-atia-100/70 to-surface-canvas pt-10 pb-12 sm:pt-16 sm:pb-16 border-b border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <nav class="mb-5 flex items-center gap-2 text-xs font-medium text-ink-secondary" aria-label="Sayfa Yolu">
                 <a href="{{ route('home') }}" class="hover:text-atia-600 transition-colors">Ana Sayfa</a>
@@ -21,7 +21,7 @@
         </div>
     </section>
 
-    <section class="py-12 sm:py-16 bg-white">
+    <section class="py-12 sm:py-16 bg-surface-canvas">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             @if($slug === 'hakkimizda')
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -75,7 +75,7 @@
                         <div class="rounded-2xl border border-surface-border bg-surface-soft/50 p-6 sm:p-8">
                             <h3 class="text-lg font-bold text-ink">Bayilik Başvurusu</h3>
                             <p class="mt-2 text-sm text-ink-secondary">Doğrudan <a href="{{ $company['phone_href'] }}" class="font-semibold text-atia-700 tabular-nums">{{ $company['phone_display'] }}</a> numaralı hattımızdan veya iletişim formumuzdan bayilik görüşmesi talep edebilirsiniz.</p>
-                            <a href="{{ route('page.iletisim') }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-xl bg-atia-500 px-5 py-3 text-sm font-semibold text-white hover:bg-atia-600 transition-colors">
+                            <a href="{{ route('page.iletisim') }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-5 py-3 text-sm font-semibold text-white hover:bg-atia-700 transition-colors">
                                 Başvuru Formuna Git
                             </a>
                         </div>
@@ -136,7 +136,7 @@
                         ];
                     @endphp
                     @foreach($faqs as $idx => $faq)
-                        <div class="rounded-2xl border border-surface-border bg-white overflow-hidden">
+                        <div class="rounded-2xl border border-surface-border bg-surface-card overflow-hidden">
                             <button type="button" data-faq-btn="faq-{{ $idx }}" aria-expanded="false" class="touch-target flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-ink hover:bg-atia-50/50 cursor-pointer">
                                 <span>{{ $faq['q'] }}</span>
                                 <span data-faq-icon class="text-xl font-normal text-atia-600 transition-transform shrink-0">+</span>
@@ -202,7 +202,7 @@
                     </div>
 
                     <div class="lg:col-span-7">
-                        <div class="rounded-2xl border border-surface-border bg-white p-6 sm:p-8 shadow-lg shadow-atia-900/5">
+                        <div class="rounded-3xl border border-surface-border bg-surface-card p-6 sm:p-8 shadow-lg shadow-atia-900/5">
                             @if(session('contact_success'))
                                 <div class="mb-6 rounded-xl border border-atia-300 bg-atia-50 p-4 text-sm font-medium text-atia-900" role="status">
                                     {{ session('contact_success') }}
@@ -251,7 +251,7 @@
                                     <textarea id="c_message" name="message" rows="4" required
                                         class="mt-1.5 block w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-ink focus:border-atia-500 focus:outline-none">{{ old('message') }}</textarea>
                                 </div>
-                                <button type="submit" class="touch-target w-full rounded-xl bg-atia-500 px-6 py-3.5 text-base font-semibold text-white hover:bg-atia-600 transition-colors cursor-pointer">
+                                <button type="submit" class="touch-target w-full rounded-full bg-atia-600 px-6 py-3.5 text-base font-semibold text-white hover:bg-atia-700 transition-colors cursor-pointer">
                                     Mesajı Gönder
                                 </button>
                             </form>
