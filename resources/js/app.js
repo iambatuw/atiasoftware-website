@@ -80,11 +80,11 @@ function initMotion() {
             );
         }
 
-        // Katmanlı POS ve Mobil kartları masaüstünde sahneyle senkronize açılır ve kaydırmayla derinlik kazanır
+        // Katmanlı POS ve E-Dönüşüm kartları masaüstünde sahneyle senkronize açılır
         const desktopMm = gsap.matchMedia();
         desktopMm.add('(min-width: 1024px)', () => {
             const floatPos = document.querySelector('.float-pos');
-            const floatMobile = document.querySelector('.float-mobile');
+            const floatCompanion = document.querySelector('.float-companion');
 
             if (floatPos) {
                 heroTl.from(
@@ -99,9 +99,9 @@ function initMotion() {
                 );
             }
 
-            if (floatMobile) {
+            if (floatCompanion) {
                 heroTl.from(
-                    floatMobile,
+                    floatCompanion,
                     {
                         autoAlpha: 0,
                         x: 20,
@@ -113,20 +113,20 @@ function initMotion() {
             }
 
             // İnce işaretçi takibi ile eşlikçi kartlara hafif derinlik verir
-            if (stage && window.matchMedia('(hover: hover) and (pointer: fine)').matches && (floatPos || floatMobile)) {
+            if (stage && window.matchMedia('(hover: hover) and (pointer: fine)').matches && (floatPos || floatCompanion)) {
                 const posX = floatPos ? gsap.quickTo(floatPos, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
-                const mobX = floatMobile ? gsap.quickTo(floatMobile, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
+                const companionX = floatCompanion ? gsap.quickTo(floatCompanion, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
 
                 stage.addEventListener('pointermove', (e) => {
                     const rect = stage.getBoundingClientRect();
                     const nx = (e.clientX - rect.left) / rect.width - 0.5;
                     if (posX) posX(nx * 8);
-                    if (mobX) mobX(nx * 5);
+                    if (companionX) companionX(nx * 5);
                 });
 
                 stage.addEventListener('pointerleave', () => {
                     if (posX) posX(0);
-                    if (mobX) mobX(0);
+                    if (companionX) companionX(0);
                 });
             }
         });
