@@ -18,28 +18,13 @@
                         Formu doldurun, uzman ekibimiz işletmenizin çalışma düzenine uygun modülleri canlı bağlantı veya yerinde sunum ile göstersin.
                     </p>
 
-                    <div class="mt-8 rounded-2xl border border-surface-border bg-surface-card p-6 space-y-4">
-                        <div>
-                            <div class="text-xs font-semibold text-ink-secondary">Doğrudan Telefon</div>
-                            <a href="{{ $company['phone_href'] }}" class="mt-1 inline-block text-xl font-bold text-atia-400 hover:text-atia-300 tabular-nums">
-                                {{ $company['phone_display'] }}
-                            </a>
-                        </div>
-                        <div class="border-t border-surface-border pt-4">
-                            <div class="text-xs font-semibold text-ink-secondary">E-Posta</div>
-                            <a href="mailto:{{ $company['email'] }}" class="mt-1 inline-block text-sm font-semibold text-ink hover:text-atia-300">
-                                {{ $company['email'] }}
-                            </a>
-                        </div>
-                        <div class="border-t border-surface-border pt-4">
-                            <div class="text-xs font-semibold text-ink-secondary">Merkez Ofis</div>
-                            <p class="mt-1 text-sm text-ink-secondary">{{ $company['address'] }}</p>
-                        </div>
+                    <div class="mt-8">
+                        <x-contact-panel title="Doğrudan İletişim" badge="Canlı Sunum" />
                     </div>
                 </div>
 
                 <div class="lg:col-span-7">
-                    <div class="rounded-3xl border border-surface-border bg-surface-card p-6 sm:p-8 shadow-2xl shadow-black/40">
+                    <div class="atia-panel p-6 sm:p-8">
                         @if(session('demo_success'))
                             <div class="mb-6 rounded-xl border border-atia-400/50 bg-atia-100 p-4 text-sm font-medium text-ink" role="status">
                                 {{ session('demo_success') }}
