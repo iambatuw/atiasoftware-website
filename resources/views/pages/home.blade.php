@@ -255,13 +255,13 @@
                                         <span class="rounded-full bg-atia-100 px-2.5 py-0.5 text-xs font-semibold text-atia-300">7 Günlük</span>
                                     </div>
                                     <div class="h-36 flex items-end justify-between gap-2 pt-3" aria-hidden="true">
-                                        <div class="w-full rounded-t-lg bg-surface-border/70 h-[44%]"></div>
-                                        <div class="w-full rounded-t-lg bg-surface-border/90 h-[62%]"></div>
-                                        <div class="w-full rounded-t-lg bg-atia-200 h-[54%]"></div>
-                                        <div class="w-full rounded-t-lg bg-atia-200 h-[76%]"></div>
-                                        <div class="w-full rounded-t-lg bg-atia-500 h-[92%]"></div>
-                                        <div class="w-full rounded-t-lg bg-atia-400 h-[82%]"></div>
-                                        <div class="w-full rounded-t-lg bg-atia-300 h-[98%]"></div>
+                                        <div class="hero-bar origin-bottom w-full rounded-t-lg bg-surface-border/70 h-[44%]"></div>
+                                        <div class="hero-bar origin-bottom w-full rounded-t-lg bg-surface-border/90 h-[62%]"></div>
+                                        <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-200 h-[54%]"></div>
+                                        <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-200 h-[76%]"></div>
+                                        <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-500 h-[92%]"></div>
+                                        <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-400 h-[82%]"></div>
+                                        <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-300 h-[98%]"></div>
                                     </div>
                                     <div class="mt-2.5 flex justify-between text-xs font-semibold text-ink-secondary">
                                         <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
@@ -273,21 +273,21 @@
                                     <div>
                                         <div class="text-sm font-semibold text-ink mb-4">Örnek Hareketler</div>
                                         <div class="space-y-3">
-                                            <div class="flex items-center justify-between pb-2.5 border-b border-surface-border">
+                                            <div class="hero-feed-row flex items-center justify-between pb-2.5 border-b border-surface-border">
                                                 <div>
                                                     <div class="text-xs font-bold text-ink">E-Fatura #4821</div>
                                                     <div class="text-xs text-ink-secondary">Onaylandı</div>
                                                 </div>
                                                 <span class="text-xs font-bold text-atia-400 tabular-nums">42.800 ₺</span>
                                             </div>
-                                            <div class="flex items-center justify-between pb-2.5 border-b border-surface-border">
+                                            <div class="hero-feed-row flex items-center justify-between pb-2.5 border-b border-surface-border">
                                                 <div>
                                                     <div class="text-xs font-bold text-ink">POS Kasa #02</div>
                                                     <div class="text-xs text-ink-secondary">Gün Sonu</div>
                                                 </div>
                                                 <span class="text-xs font-bold text-ink tabular-nums">18.450 ₺</span>
                                             </div>
-                                            <div class="flex items-center justify-between">
+                                            <div class="hero-feed-row flex items-center justify-between">
                                                 <div>
                                                     <div class="text-xs font-bold text-ink">Tekstil Parti #19</div>
                                                     <div class="text-xs text-ink-secondary">Sevkiyat</div>
@@ -366,7 +366,7 @@
             </div>
 
             {{-- Aktif Modül Detay Sahnesi --}}
-            <div class="rounded-2xl border border-surface-border bg-surface-card p-6 sm:p-10 shadow-xl shadow-black/30">
+            <div class="rounded-2xl border border-surface-border bg-surface-card p-6 sm:p-10 shadow-xl shadow-black/30 gsap-reveal">
                 @foreach($modules as $key => $mod)
                     @php $isFirst = $key === 'on-muhasebe'; @endphp
                     <div data-switch-panel="{{ $key }}" class="{{ $isFirst ? '' : 'hidden' }} grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -426,7 +426,7 @@
         </div>
     </section>
 
-    {{-- 4. Bölüm: Yapışkan İş Akışı Hikayesi --}}
+    {{-- 4. Bölüm: Etkileşimli İş Akışı Hikayesi --}}
     <section class="bg-surface-canvas py-16 sm:py-28 border-b border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="max-w-2xl mb-12 gsap-reveal">
@@ -442,7 +442,7 @@
                         <button type="button"
                             data-story-step="{{ $idx }}"
                             aria-selected="{{ $isFirst ? 'true' : 'false' }}"
-                            class="w-full text-left cursor-pointer rounded-2xl border p-6 transition-all {{ $isFirst ? 'bg-surface-card shadow-lg border-atia-400/60' : 'bg-surface-soft border-surface-border hover:bg-surface-card' }}">
+                            class="gsap-reveal w-full text-left cursor-pointer rounded-2xl border p-6 transition-all {{ $isFirst ? 'bg-surface-card shadow-lg border-atia-400/60' : 'bg-surface-soft border-surface-border hover:bg-surface-card' }}">
                             <div class="flex items-center gap-3 mb-2.5">
                                 <span data-step-badge class="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold {{ $isFirst ? 'bg-atia-600 text-white' : 'bg-surface-canvas text-ink-secondary' }}">
                                     {{ $idx + 1 }}
@@ -455,7 +455,7 @@
                     @endforeach
                 </div>
 
-                <div class="lg:col-span-6 lg:sticky lg:top-24">
+                <div class="lg:col-span-6 gsap-reveal">
                     <div class="rounded-2xl border border-surface-border bg-surface-card p-6 sm:p-8 shadow-xl shadow-black/35">
                         @foreach($storySteps as $idx => $step)
                             @php $isFirst = $idx === 0; @endphp
@@ -466,7 +466,7 @@
                                 </div>
                                 <div class="py-6 space-y-3">
                                     @foreach($step['rows'] as $row)
-                                        <div class="flex items-center justify-between rounded-xl bg-surface-canvas px-4 py-3.5 border border-surface-border/60">
+                                        <div data-story-row class="flex items-center justify-between rounded-xl bg-surface-canvas px-4 py-3.5 border border-surface-border/60">
                                             <span class="text-sm text-ink-secondary">{{ $row['label'] }}</span>
                                             <span class="text-sm font-bold text-ink">{{ $row['value'] }}</span>
                                         </div>
