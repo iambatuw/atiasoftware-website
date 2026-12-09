@@ -21,7 +21,7 @@ class WebsitePagesTest extends TestCase
             '/e-fatura',
             '/e-arsiv-fatura',
             '/donanim-satisi',
-            '/e-ticaret',
+            '/bulut-yedekleme',
             '/demo',
             '/hakkimizda',
             '/atia-bayisi-olun',
@@ -75,5 +75,11 @@ class WebsitePagesTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('© 2003 - 2027 ATİA Yazılım. Tüm hakları saklıdır.');
+    }
+
+    public function test_removed_platin_market_routes_return_not_found(): void
+    {
+        $this->get('/e-ticaret')->assertStatus(404);
+        $this->get('/cozumler/e-ticaret')->assertStatus(404);
     }
 }
