@@ -1,58 +1,87 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
+  <img src="public/images/atia-logo.png" alt="ATİA Yazılım" height="56">
+  <h1>ATİA Yazılım Kurumsal Web Uygulaması</h1>
+  <p>Laravel 13, Tailwind CSS v4 ve GSAP tabanlı ticari yazılım, E-Dönüşüm ve kurumsal tanıtım platformu.</p>
+</div>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+---
 
-## About Laravel
+## Genel Bakış
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Bu depo, **ATİA Yazılım** kurumsal web sitesinin sıfırdan geliştirilen Laravel sürümünü içerir. Ticari yazılım modülleri, GİB uyumlu E-Dönüşüm hizmetleri, sektör çözümleri, demo talep akışı ve kurumsal bilgi sayfaları tek bir responsive mimaride sunulur.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Kullanılan Teknolojiler
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Arka Uç:** PHP 8.3+, Laravel 13 (`routes/web.php`, `PageController`, `Catalog`)
+- **Ön Yüz & Stil:** Blade Bileşenleri, Tailwind CSS v4, Manrope Yerel Font Derlemesi (`Vite`)
+- **Animasyon & Etkileşim:** GSAP (`gsap.matchMedia`, `gsap.timeline`, `ScrollTrigger`, `gsap.quickTo`)
+- **Tasarım Sistemi:** Gece Mavisi (`#08192C`) ve Derin Lacivert (`#05111E`) göz yormayan koyu arayüz (`DESIGN.md`)
+- **Test:** PHPUnit Feature Tests (`tests/Feature/WebsitePagesTest.php`)
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Sayfa ve Modül Yapısı
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Kategori | Rotalar | Açıklama |
+| --- | --- | --- |
+| **Ana Sayfa** | `/` | Ürün vitrini, 7 modüllü etkileşimli geçiş, vizyon alanı ve iş akışı |
+| **Ticari Yazılımlar** | `/urunler/{slug}` ve doğrudan kısa yollar (`/on-muhasebe`, `/hizli-satis`, `/adisyon-takip`, `/uretim`, `/teknik-servis`, `/tekstil-yonetimi`) | Her ürün için süreç, modül kırılımı ve temel yetenek özeti |
+| **E-Dönüşüm** | `/e-donusum`, `/e-donusum/{slug}` ve doğrudan kısa yollar (`/e-fatura`, `/e-arsiv-fatura`, `/e-irsaliye` vb.) | 15 GİB uyumlu dijital belge hizmeti |
+| **Çözümler** | `/cozumler/{slug}` (`/donanim-satisi`, `/e-ticaret`, `/bulut-yedekleme`, `/internet-guvenligi`, `/paygo-odeme-sistemleri`) | Donanım, e-ticaret, yedekleme ve ödeme sistemleri |
+| **Demo & İletişim** | `/demo` (`GET`/`POST`), `/iletisim` (`GET`/`POST`) | Doğrulamalı form gönderimi ve bildirim akışı |
+| **Kurumsal & Destek** | `/hakkimizda`, `/atia-bayisi-olun`, `/banka-hesaplarimiz`, `/aydinlatma-metni`, `/kariyer`, `/dokumantasyon`, `/indirmeler` | 2026 güncel KVKK aydınlatma metni, SSS ve kurumsal sayfalar |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+## Kurulum ve Çalıştırma
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Gereksinimler
 
-```bash
-composer require laravel/boost --dev
+- PHP 8.3 veya üzeri
+- Composer 2+
+- Node.js 20+ ve npm
 
-php artisan boost:install
+### Yerel Kurulum Adımları
+
+```sh
+git clone https://github.com/iambatuw/atiasoftware-website.git
+cd atiasoftware-website
+
+composer install
+npm install
+
+copy .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### Geliştirme ve Üretim Derlemesi
 
-## Contributing
+```sh
+# Ön yüz varlıklarını geliştirme modunda izle
+npm run dev
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Yerel Laravel sunucusunu başlat
+php artisan serve
 
-## Code of Conduct
+# Üretim derlemesi al
+npm run build
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Test ve Kalite Kontrol
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```sh
+# Tüm özellik testlerini çalıştır
+php artisan test tests/Feature/WebsitePagesTest.php
+```
 
-## License
+- `tests/Feature/WebsitePagesTest.php` tüm ana rotaların HTTP 200 döndürdüğünü, güncel telefon numarasını (`+90 (212) 909 49 56`) içerdiğini ve `/demo` ile `/iletisim` formlarının doğrulama/kayıt adımlarını test eder.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## İletişim Bilgileri
+
+- **Telefon:** `+90 (212) 909 49 56`
+- **E-Posta:** `info@atiasoft.net`
+- **Merkez Ofis:** Hacı Salih Sk. No:6, 59850 Çorlu / Tekirdağ
