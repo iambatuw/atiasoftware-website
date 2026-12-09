@@ -6,7 +6,7 @@
 @section('content')
     @php $company = \App\Data\Catalog::COMPANY; @endphp
 
-    <section class="bg-gradient-to-b from-atia-100/70 to-surface-canvas pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-surface-border">
+    <section class="bg-gradient-to-b from-[#0C243E] to-surface-canvas pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="max-w-3xl">
                 <h1 class="display-hero text-ink">E-Dönüşüm Çözümleri</h1>
@@ -32,10 +32,10 @@
                     <a href="{{ route('edonusum.show', $item['slug']) }}" class="atia-card p-6 flex flex-col justify-between reveal">
                         <div>
                             <h2 class="text-lg font-bold text-ink">{{ $item['name'] }}</h2>
-                            <p class="mt-2 text-sm font-medium text-atia-700">{{ $item['headline'] }}</p>
+                            <p class="mt-2 text-sm font-medium text-atia-400">{{ $item['headline'] }}</p>
                             <p class="mt-2 text-sm text-ink-secondary leading-relaxed">{{ $item['summary'] }}</p>
                         </div>
-                        <div class="mt-5 pt-4 border-t border-surface-border text-sm font-semibold text-atia-700">
+                        <div class="mt-5 pt-4 border-t border-surface-border text-sm font-semibold text-atia-300">
                             Detayları Gör
                         </div>
                     </a>
