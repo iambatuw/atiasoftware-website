@@ -88,11 +88,9 @@
                                         @endforeach
                                     </optgroup>
                                     <optgroup label="Diğer Çözümler">
-                                        <option value="donanim-satisi" @selected($selectedProduct === 'donanim-satisi')>Donanım Satışı</option>
-                                        <option value="e-ticaret" @selected($selectedProduct === 'e-ticaret')>Platin Market E-Ticaret</option>
-                                        <option value="bulut-yedekleme" @selected($selectedProduct === 'bulut-yedekleme')>Bulut Yedekleme</option>
-                                        <option value="internet-guvenligi" @selected($selectedProduct === 'internet-guvenligi')>Mikrotik Ağ Güvenliği</option>
-                                        <option value="paygo-odeme-sistemleri" @selected($selectedProduct === 'paygo-odeme-sistemleri')>Paygo Ödeme Sistemleri</option>
+                                        @foreach(\App\Data\Catalog::solutions() as $s)
+                                            <option value="{{ $s['slug'] }}" @selected($selectedProduct === $s['slug'])>{{ $s['name'] }}</option>
+                                        @endforeach
                                     </optgroup>
                                 </select>
                             </div>
