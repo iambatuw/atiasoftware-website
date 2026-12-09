@@ -17,22 +17,9 @@
 </head>
 <body class="bg-surface-canvas text-ink antialiased selection:bg-atia-200 selection:text-ink">
 
-    {{-- Top Contact Bar (Desktop) --}}
-    <div class="hidden md:block border-b border-surface-border bg-atia-100/65 text-xs text-ink-secondary">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-2">
-            <p class="truncate">Ticari Yazılım, E-Dönüşüm ve Donanım Çözümleri</p>
-            <div class="flex items-center gap-6 tabular-nums">
-                <a href="mailto:{{ $company['email'] }}" class="hover:text-atia-600 transition-colors">{{ $company['email'] }}</a>
-                <a href="{{ $company['phone_href'] }}" class="font-semibold text-atia-700 hover:text-atia-500 transition-colors">
-                    {{ $company['phone_display'] }}
-                </a>
-            </div>
-        </div>
-    </div>
-
-    {{-- Sticky Frosted Navigation --}}
+    {{-- Apple Tarzı Tek Satır Buzlu Üst Gezinme Çubuğu --}}
     <header id="site-header" class="sticky top-0 z-40 border-b border-transparent nav-frosted transition-all duration-200">
-        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 h-16 lg:h-[72px]">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 h-16">
             {{-- Brand Logo --}}
             <a href="{{ route('home') }}" class="flex items-center gap-2.5 shrink-0 py-1" aria-label="ATİA Yazılım Ana Sayfa">
                 <img src="{{ asset('images/atia-logo.png') }}" alt="ATİA Yazılım" class="h-8 sm:h-9 w-auto">
@@ -149,16 +136,16 @@
                 </div>
             </nav>
 
-            {{-- Right CTA + Mobile Menu Button --}}
-            <div class="flex items-center gap-2 sm:gap-3">
-                <a href="{{ $company['phone_href'] }}" class="hidden sm:inline-flex lg:hidden xl:inline-flex touch-target items-center gap-2 rounded-xl border border-surface-border bg-white px-3.5 py-2 text-sm font-semibold text-ink hover:border-atia-300 hover:bg-atia-50 transition-colors tabular-nums">
+            {{-- Sağ Aksiyon Alanı --}}
+            <div class="flex items-center gap-3 sm:gap-5">
+                <a href="{{ $company['phone_href'] }}" class="hidden sm:inline-flex lg:hidden xl:inline-flex touch-target items-center gap-1.5 text-sm font-semibold text-ink hover:text-atia-600 transition-colors tabular-nums">
                     <svg class="h-4 w-4 text-atia-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                     <span>{{ $company['phone_display'] }}</span>
                 </a>
 
-                <a href="{{ route('demo') }}" class="touch-target inline-flex items-center justify-center rounded-xl bg-atia-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-atia-700 active:scale-[0.99] transition-all">
+                <a href="{{ route('demo') }}" class="touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-4 sm:px-5 py-2 text-sm font-semibold text-white hover:bg-atia-700 active:scale-[0.99] transition-all">
                     Demo Talep Et
                 </a>
 
