@@ -304,15 +304,15 @@
 
                 {{-- Sol Alt Katmanlı POS Terminali Kartı --}}
                 <div class="hidden lg:block float-pos absolute -bottom-12 -left-6 w-72 rounded-2xl border border-atia-400/35 bg-atia-900 p-5 text-ink shadow-2xl shadow-black/60">
-                    <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center justify-between pb-3 border-b border-surface-border">
                         <span class="text-sm font-bold text-ink">Hızlı Satış POS</span>
                         <span class="h-2 w-2 rounded-full bg-atia-300"></span>
                     </div>
-                    <div class="rounded-xl bg-atia-100/80 border border-surface-border p-3.5 mb-3">
+                    <div class="py-3.5">
                         <div class="text-xs text-ink-secondary">Örnek Sepet</div>
                         <div class="mt-0.5 text-2xl font-bold text-ink tabular-nums">1.480,00 ₺</div>
                     </div>
-                    <div class="flex items-center justify-between text-xs text-ink-secondary">
+                    <div class="flex items-center justify-between pt-3 border-t border-surface-border text-xs text-ink-secondary">
                         <span>ÖKC / Temassız</span>
                         <a href="{{ route('product.show', 'hizli-satis') }}" class="rounded-full bg-atia-600 px-3 py-1 font-semibold text-white hover:bg-atia-700 transition-colors">
                             İncele
@@ -322,19 +322,17 @@
 
                 {{-- Sağ Alt Katmanlı Mobil Eşlikçi Kartı --}}
                 <div class="hidden lg:block float-mobile absolute -bottom-12 -right-6 w-64 rounded-2xl border border-atia-400/30 bg-surface-card p-4 shadow-2xl shadow-black/60">
-                    <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center justify-between pb-3 border-b border-surface-border">
                         <span class="text-sm font-bold text-ink">ATİA Mobil Takip</span>
                         <span class="text-xs font-semibold text-atia-400">Örnek</span>
                     </div>
-                    <div class="space-y-2.5">
-                        <div class="rounded-xl bg-surface-canvas border border-surface-border p-3">
-                            <div class="text-xs text-ink-secondary">Kasa Bakiyesi</div>
-                            <div class="mt-0.5 text-lg font-bold text-ink tabular-nums">384.920 ₺</div>
-                        </div>
-                        <div class="flex items-center justify-between rounded-xl bg-atia-200/80 px-3 py-2 text-xs font-semibold text-atia-300">
-                            <span>E-Arşiv Senkron</span>
-                            <span>Hazır</span>
-                        </div>
+                    <div class="py-3">
+                        <div class="text-xs text-ink-secondary">Kasa Bakiyesi</div>
+                        <div class="mt-0.5 text-lg font-bold text-ink tabular-nums">384.920 ₺</div>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-surface-border text-xs font-semibold text-atia-300">
+                        <span>E-Arşiv Senkron</span>
+                        <span>Hazır</span>
                     </div>
                 </div>
             </div>
