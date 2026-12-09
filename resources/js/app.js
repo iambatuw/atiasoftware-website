@@ -5,9 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initFaqAccordions();
 });
 
-/**
- * Scroll-driven reveal using IntersectionObserver with reduced-motion respect.
- */
 function initScrollReveal() {
     const elements = document.querySelectorAll('.reveal');
     if (!elements.length) return;
@@ -32,9 +29,6 @@ function initScrollReveal() {
     elements.forEach((el) => observer.observe(el));
 }
 
-/**
- * Accessible desktop mega-dropdowns and mobile drawer navigation.
- */
 function initNavigation() {
     const header = document.getElementById('site-header');
     const dropdownTriggers = document.querySelectorAll('[data-dropdown-trigger]');
@@ -42,7 +36,6 @@ function initNavigation() {
     const mobileDrawer = document.getElementById('mobile-drawer');
     const mobileClose = document.getElementById('mobile-menu-close');
 
-    // Sticky header border & subtle shadow on scroll
     if (header) {
         const onScroll = () => {
             if (window.scrollY > 12) {
@@ -123,7 +116,6 @@ function initNavigation() {
         mobileClose.addEventListener('click', () => setMobileDrawer(false));
     }
 
-    // Mobile drawer sub-accordions
     document.querySelectorAll('[data-mobile-accordion]').forEach((btn) => {
         btn.addEventListener('click', () => {
             const targetId = btn.getAttribute('data-mobile-accordion');
@@ -141,9 +133,6 @@ function initNavigation() {
     });
 }
 
-/**
- * Interactive product preview switcher on homepage & product pages.
- */
 function initModuleSwitcher() {
     document.querySelectorAll('[data-switcher]').forEach((container) => {
         const tabs = container.querySelectorAll('[data-switch-tab]');
@@ -158,11 +147,10 @@ function initModuleSwitcher() {
                     t.setAttribute('aria-selected', String(active));
                     t.classList.toggle('bg-atia-500', active);
                     t.classList.toggle('text-white', active);
-                    t.classList.toggle('shadow-sm', active);
-                    t.classList.toggle('bg-white', !active);
-                    t.classList.toggle('text-ink', !active);
-                    t.classList.toggle('border', !active);
-                    t.classList.toggle('border-surface-border', !active);
+                    t.classList.toggle('shadow-xs', active);
+                    t.classList.toggle('text-ink-secondary', !active);
+                    t.classList.toggle('hover:bg-atia-100/70', !active);
+                    t.classList.toggle('hover:text-ink', !active);
                 });
 
                 panels.forEach((p) => {
@@ -181,9 +169,6 @@ function initModuleSwitcher() {
     });
 }
 
-/**
- * Accessible FAQ / documentation accordions.
- */
 function initFaqAccordions() {
     document.querySelectorAll('[data-faq-btn]').forEach((btn) => {
         btn.addEventListener('click', () => {
