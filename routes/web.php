@@ -24,7 +24,7 @@ foreach ([
 
 // Çözümler
 Route::get('/cozumler/{slug}', [PageController::class, 'solution'])->name('solution.show');
-foreach (['donanim-satisi', 'e-ticaret', 'bulut-yedekleme', 'internet-guvenligi', 'paygo-odeme-sistemleri'] as $solSlug) {
+foreach (['donanim-satisi', 'bulut-yedekleme', 'internet-guvenligi', 'paygo-odeme-sistemleri'] as $solSlug) {
     Route::get('/' . $solSlug, fn () => app(PageController::class)->solution($solSlug))->name('legacy.' . $solSlug);
 }
 
