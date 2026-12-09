@@ -186,49 +186,49 @@
                 </div>
             </div>
 
-            {{-- Katmanlı Çoklu Cihaz Ürün Vitrini (Örnek Arayüz Gösterimi) --}}
-            <div class="mt-14 sm:mt-20 relative max-w-6xl mx-auto hero-stage-motion">
+            {{-- Çoklu Cihaz Ürün Vitrini --}}
+            <div class="mt-14 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch max-w-6xl mx-auto hero-stage-motion">
                 {{-- Ana Masaüstü Yazılım Çerçevesi --}}
-                <div class="rounded-2xl border border-surface-border bg-surface-card shadow-2xl shadow-black/50 overflow-hidden">
+                <div class="lg:col-span-8 rounded-2xl border border-surface-border bg-surface-card shadow-2xl shadow-black/50 overflow-hidden flex flex-col">
                     <div class="flex items-center justify-between border-b border-surface-border bg-surface-canvas px-4 sm:px-5 py-3">
                         <div class="flex items-center gap-2" aria-hidden="true">
                             <span class="h-2.5 w-2.5 rounded-full bg-surface-border"></span>
                             <span class="h-2.5 w-2.5 rounded-full bg-surface-border"></span>
                             <span class="h-2.5 w-2.5 rounded-full bg-surface-border"></span>
                         </div>
-                        <div class="rounded-full border border-surface-border bg-surface-card px-4 py-1 text-xs font-semibold text-ink-secondary">
-                            ATİA Ticari Suite • Örnek Ekran
-                        </div>
-                        <span class="hidden sm:inline-block rounded-full bg-atia-200/80 border border-atia-300/20 px-3 py-0.5 text-xs font-semibold text-atia-300">
+                        <span class="text-xs font-semibold text-ink-secondary">
+                            Ön Muhasebe ve Finans
+                        </span>
+                        <span class="rounded-full bg-atia-200/80 border border-atia-300/20 px-3 py-0.5 text-xs font-semibold text-atia-300">
                             GİB Uyumlu
                         </span>
                     </div>
 
-                    <div class="grid grid-cols-12 bg-surface-bright">
+                    <div class="grid grid-cols-12 bg-surface-bright flex-1">
                         {{-- Kenar Çubuğu --}}
-                        <div class="hidden md:flex col-span-3 flex-col justify-between border-r border-surface-border bg-surface-canvas p-5">
-                            <div class="space-y-1.5">
+                        <div class="hidden md:flex col-span-4 lg:col-span-4 flex-col justify-between border-r border-surface-border bg-surface-canvas p-4">
+                            <div class="space-y-1">
                                 <div class="px-3 pb-2 text-xs font-bold text-ink-secondary">Modüller</div>
-                                <a href="{{ route('product.show', 'on-muhasebe') }}" class="flex items-center gap-2.5 rounded-xl bg-atia-200/75 px-3 py-2.5 text-sm font-semibold text-atia-300">
+                                <a href="{{ route('product.show', 'on-muhasebe') }}" class="flex items-center rounded-xl bg-atia-200/75 px-3 py-2 text-sm font-semibold text-atia-300">
                                     <span>Ön Muhasebe</span>
                                 </a>
-                                <a href="{{ route('product.show', 'hizli-satis') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
+                                <a href="{{ route('product.show', 'hizli-satis') }}" class="flex items-center rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
                                     <span>Hızlı Satış</span>
                                 </a>
-                                <a href="{{ route('product.show', 'adisyon-takip') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
+                                <a href="{{ route('product.show', 'adisyon-takip') }}" class="flex items-center rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
                                     <span>Adisyon Takip</span>
                                 </a>
-                                <a href="{{ route('product.show', 'uretim') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
+                                <a href="{{ route('product.show', 'uretim') }}" class="flex items-center rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
                                     <span>Üretim ve Tekstil</span>
                                 </a>
-                                <a href="{{ route('edonusum.index') }}" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
+                                <a href="{{ route('edonusum.index') }}" class="flex items-center rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
                                     <span>E-Dönüşüm</span>
                                 </a>
                             </div>
 
-                            <div class="mt-6 pt-4 border-t border-surface-border">
+                            <div class="mt-5 pt-3 border-t border-surface-border">
                                 <div class="text-xs text-ink-secondary">E-Fatura Altyapısı</div>
-                                <div class="mt-1 flex items-center gap-2 text-sm font-semibold text-ink">
+                                <div class="mt-1 flex items-center gap-2 text-xs font-semibold text-ink">
                                     <span class="h-2 w-2 rounded-full bg-atia-400"></span>
                                     <span>Doğrudan GİB</span>
                                 </div>
@@ -236,25 +236,20 @@
                         </div>
 
                         {{-- Ana Çalışma Alanı --}}
-                        <div class="col-span-12 md:col-span-9 p-5 sm:p-8 lg:pb-16">
-                            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-                                <div>
-                                    <div class="text-xs font-semibold text-atia-400">Örnek Finansal Görünüm</div>
-                                    <div class="text-lg sm:text-xl font-bold text-ink mt-0.5">Nakit Akışı ve E-Fatura Özeti</div>
-                                </div>
-                                <a href="{{ route('demo') }}" class="rounded-full bg-atia-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-atia-700 transition-colors">
-                                    Canlı Demo İsteyin
-                                </a>
+                        <div class="col-span-12 md:col-span-8 lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between">
+                            <div>
+                                <div class="text-xs font-semibold text-atia-400">Finansal Özet</div>
+                                <div class="text-lg font-bold text-ink mt-0.5">Nakit Akışı ve E-Fatura</div>
                             </div>
 
-                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 border-t border-surface-border pt-6">
-                                {{-- Haftalık Hacim Grafiği (Örnek Görsel) --}}
-                                <div class="lg:col-span-2 lg:pr-6 lg:border-r border-surface-border">
-                                    <div class="flex items-center justify-between mb-4">
-                                        <span class="text-sm font-semibold text-ink">Haftalık Tahsilat Akışı (Örnek)</span>
-                                        <span class="rounded-full bg-atia-100 px-2.5 py-0.5 text-xs font-semibold text-atia-300">7 Günlük</span>
+                            <div class="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-5 border-t border-surface-border pt-5">
+                                {{-- Haftalık Tahsilat Grafiği --}}
+                                <div class="sm:col-span-7 sm:pr-4 sm:border-r border-surface-border">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="text-xs font-semibold text-ink">Haftalık Tahsilat Akışı</span>
+                                        <span class="rounded-full bg-atia-100 px-2.5 py-0.5 text-xs font-semibold text-atia-300">7 Gün</span>
                                     </div>
-                                    <div class="h-36 flex items-end justify-between gap-2 pt-3" aria-hidden="true">
+                                    <div class="h-32 flex items-end justify-between gap-2 pt-2" aria-hidden="true">
                                         <div class="hero-bar origin-bottom w-full rounded-t-lg bg-surface-border/70 h-[44%]"></div>
                                         <div class="hero-bar origin-bottom w-full rounded-t-lg bg-surface-border/90 h-[62%]"></div>
                                         <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-200 h-[54%]"></div>
@@ -263,24 +258,24 @@
                                         <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-400 h-[82%]"></div>
                                         <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-300 h-[98%]"></div>
                                     </div>
-                                    <div class="mt-2.5 flex justify-between text-xs font-semibold text-ink-secondary">
+                                    <div class="mt-2 flex justify-between text-xs font-semibold text-ink-secondary">
                                         <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
                                     </div>
                                 </div>
 
-                                {{-- Örnek İşlem Akışı --}}
-                                <div class="flex flex-col justify-between">
+                                {{-- Son İşlem Hareketleri --}}
+                                <div class="sm:col-span-5 flex flex-col justify-between">
                                     <div>
-                                        <div class="text-sm font-semibold text-ink mb-4">Örnek Hareketler</div>
-                                        <div class="space-y-3">
-                                            <div class="hero-feed-row flex items-center justify-between pb-2.5 border-b border-surface-border">
+                                        <div class="text-xs font-semibold text-ink mb-3">Son İşlemler</div>
+                                        <div class="space-y-2.5">
+                                            <div class="hero-feed-row flex items-center justify-between pb-2 border-b border-surface-border">
                                                 <div>
                                                     <div class="text-xs font-bold text-ink">E-Fatura #4821</div>
                                                     <div class="text-xs text-ink-secondary">Onaylandı</div>
                                                 </div>
-                                                <span class="text-xs font-bold text-atia-400 tabular-nums">42.800 ₺</span>
+                                                <span class="text-xs font-bold text-atia-300 tabular-nums">42.800 ₺</span>
                                             </div>
-                                            <div class="hero-feed-row flex items-center justify-between pb-2.5 border-b border-surface-border">
+                                            <div class="hero-feed-row flex items-center justify-between pb-2 border-b border-surface-border">
                                                 <div>
                                                     <div class="text-xs font-bold text-ink">POS Kasa #02</div>
                                                     <div class="text-xs text-ink-secondary">Gün Sonu</div>
@@ -302,37 +297,40 @@
                     </div>
                 </div>
 
-                {{-- Sol Alt Katmanlı POS Terminali Kartı --}}
-                <div class="hidden lg:block float-pos absolute -bottom-12 -left-6 w-72 rounded-2xl border border-atia-400/35 bg-atia-900 p-5 text-ink shadow-2xl shadow-black/60">
-                    <div class="flex items-center justify-between pb-3 border-b border-surface-border">
-                        <span class="text-sm font-bold text-ink">Hızlı Satış POS</span>
-                        <span class="h-2 w-2 rounded-full bg-atia-300"></span>
+                {{-- Sağ Eşlikçi Cihaz Kartları (Örtüşme Olmayan Düzen) --}}
+                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-5">
+                    {{-- Hızlı Satış POS Kartı --}}
+                    <div class="float-pos flex-1 rounded-2xl border border-atia-400/35 bg-atia-900 p-5 text-ink shadow-xl shadow-black/45 flex flex-col justify-between">
+                        <div class="flex items-center justify-between pb-3 border-b border-surface-border">
+                            <span class="text-sm font-bold text-ink">Hızlı Satış POS</span>
+                            <span class="h-2 w-2 rounded-full bg-atia-300"></span>
+                        </div>
+                        <div class="py-4">
+                            <div class="text-xs text-ink-secondary">Kasa Sepet Tutarı</div>
+                            <div class="mt-1 text-2xl font-bold text-ink tabular-nums">1.480,00 ₺</div>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-surface-border text-xs text-ink-secondary">
+                            <span>ÖKC / Temassız</span>
+                            <a href="{{ route('product.show', 'hizli-satis') }}" class="font-semibold text-atia-300 hover:text-ink transition-colors">
+                                Modülü Gör →
+                            </a>
+                        </div>
                     </div>
-                    <div class="py-3.5">
-                        <div class="text-xs text-ink-secondary">Örnek Sepet</div>
-                        <div class="mt-0.5 text-2xl font-bold text-ink tabular-nums">1.480,00 ₺</div>
-                    </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-surface-border text-xs text-ink-secondary">
-                        <span>ÖKC / Temassız</span>
-                        <a href="{{ route('product.show', 'hizli-satis') }}" class="rounded-full bg-atia-600 px-3 py-1 font-semibold text-white hover:bg-atia-700 transition-colors">
-                            İncele
-                        </a>
-                    </div>
-                </div>
 
-                {{-- Sağ Alt Katmanlı Mobil Eşlikçi Kartı --}}
-                <div class="hidden lg:block float-mobile absolute -bottom-12 -right-6 w-64 rounded-2xl border border-atia-400/30 bg-surface-card p-4 shadow-2xl shadow-black/60">
-                    <div class="flex items-center justify-between pb-3 border-b border-surface-border">
-                        <span class="text-sm font-bold text-ink">ATİA Mobil Takip</span>
-                        <span class="text-xs font-semibold text-atia-400">Örnek</span>
-                    </div>
-                    <div class="py-3">
-                        <div class="text-xs text-ink-secondary">Kasa Bakiyesi</div>
-                        <div class="mt-0.5 text-lg font-bold text-ink tabular-nums">384.920 ₺</div>
-                    </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-surface-border text-xs font-semibold text-atia-300">
-                        <span>E-Arşiv Senkron</span>
-                        <span>Hazır</span>
+                    {{-- Mobil Takip Kartı --}}
+                    <div class="float-mobile flex-1 atia-panel p-5 flex flex-col justify-between">
+                        <div class="flex items-center justify-between pb-3 border-b border-surface-border">
+                            <span class="text-sm font-bold text-ink">ATİA Mobil Takip</span>
+                            <span class="h-2 w-2 rounded-full bg-atia-400"></span>
+                        </div>
+                        <div class="py-4">
+                            <div class="text-xs text-ink-secondary">Günlük Kasa Bakiyesi</div>
+                            <div class="mt-1 text-2xl font-bold text-ink tabular-nums">384.920 ₺</div>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-surface-border text-xs font-semibold text-atia-300">
+                            <span>E-Arşiv Senkron</span>
+                            <span>Aktif</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -473,8 +471,8 @@
                                     @endforeach
                                 </div>
                                 <div class="pt-4 border-t border-surface-border flex items-center justify-between text-sm">
-                                    <span class="text-ink-secondary">Tüm şubelerle uyumlu</span>
-                                    <a href="{{ route('demo') }}" class="font-bold text-atia-400 hover:text-atia-300 hover:underline">Canlı İncele ›</a>
+                                    <span class="text-ink-secondary">Tüm şubelerde anlık senkronizasyon</span>
+                                    <a href="{{ route('product.show', 'on-muhasebe') }}" class="font-semibold text-atia-300 hover:text-ink transition-colors">Modülleri İncele →</a>
                                 </div>
                             </div>
                         @endforeach
