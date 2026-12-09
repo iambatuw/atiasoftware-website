@@ -66,4 +66,14 @@ class WebsitePagesTest extends TestCase
 
         $response->assertSessionHas('contact_success');
     }
+
+    public function test_footer_copyright_year_updates_automatically_in_future_years(): void
+    {
+        $this->travelTo(now()->setYear(2027));
+
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('© 2003 - 2027 ATİA Yazılım. Tüm hakları saklıdır.');
+    }
 }
