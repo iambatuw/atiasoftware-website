@@ -7,7 +7,7 @@
     @php $company = \App\Data\Catalog::COMPANY; @endphp
 
     {{-- Ürün Üst Alanı --}}
-    <section class="bg-gradient-to-b from-atia-50/70 to-white pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-surface-border">
+    <section class="bg-gradient-to-b from-atia-100/75 to-surface-canvas pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <nav class="mb-6 flex items-center gap-2 text-xs font-medium text-ink-secondary" aria-label="Sayfa Yolu">
                 <a href="{{ route('home') }}" class="hover:text-atia-600 transition-colors">Ana Sayfa</a>
@@ -80,7 +80,7 @@
     </section>
 
     {{-- Öne Çıkan Yetenekler --}}
-    <section class="py-14 sm:py-20 bg-white">
+    <section class="py-14 sm:py-20 bg-surface-canvas">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="max-w-2xl reveal">
                 <h2 class="display-section text-ink">Modül detayları</h2>
