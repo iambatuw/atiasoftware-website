@@ -3,9 +3,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const prefersMotion = () => window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
 document.addEventListener('DOMContentLoaded', () => {
     initMotion();
     initTaglineReveal();
+    initHeaderScroll();
     initNavigation();
     initModuleSwitcher();
     initWorkflowStory();
@@ -13,76 +16,171 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initMotion() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        return;
-    }
+    const mm = gsap.matchMedia();
 
-    const heroItems = document.querySelectorAll('.hero-stagger');
-    if (heroItems.length) {
-        gsap.from(heroItems, {
-            opacity: 0,
-            y: 18,
-            duration: 0.72,
-            stagger: 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const heroTl = gsap.timeline({
+            defaults: { ease: 'power3.out' },
         });
-    }
 
-    const stage = document.querySelector('.hero-stage-motion');
-    if (stage) {
-        gsap.from(stage, {
-            opacity: 0,
-            y: 26,
-            scale: 0.985,
-            duration: 0.85,
-            delay: 0.16,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-        });
-    }
+        const heroItems = document.querySelectorAll('.hero-stagger');
+        if (heroItems.length) {
+            heroTl.from(heroItems, {
+                autoAlpha: 0,
+                y: 20,
+                duration: 0.6,
+                stagger: 0.08,
+                clearProps: 'transform,opacity,visibility',
+            });
+        }
 
-    // Hero içi katmanlı POS ve Mobil kartları hafifçe karşıt yönlerde kayar
-    const floatPos = document.querySelector('.float-pos');
-    const floatMobile = document.querySelector('.float-mobile');
-    if (floatPos) {
-        gsap.to(floatPos, {
-            y: -18,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '.hero-stage-motion',
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.6,
-            },
-        });
-    }
-    if (floatMobile) {
-        gsap.to(floatMobile, {
-            y: 16,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '.hero-stage-motion',
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: 0.6,
-            },
-        });
-    }
+        const stage = document.querySelector('.hero-stage-motion');
+        if (stage) {
+            heroTl.from(
+                stage,
+                {
+                    autoAlpha: 0,
+                    y: 26,
+                    scale: 0.985,
+                    duration: 0.72,
+                    clearProps: 'transform,opacity,visibility',
+                },
+                '<0.16'
+            );
+        }
 
-    document.querySelectorAll('.gsap-reveal').forEach((el) => {
-        gsap.from(el, {
-            opacity: 0,
-            y: 22,
-            duration: 0.65,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-                trigger: el,
-                start: 'top 86%',
+        const bars = document.querySelectorAll('.hero-bar');
+        if (bars.length) {
+            heroTl.from(
+                bars,
+                {
+                    scaleY: 0,
+                    transformOrigin: 'bottom center',
+                    duration: 0.55,
+                    stagger: 0.045,
+                    ease: 'back.out(1.2)',
+                    clearProps: 'transform',
+                },
+                '<0.2'
+            );
+        }
+
+        const feedRows = document.querySelectorAll('.hero-feed-row');
+        if (feedRows.length) {
+            heroTl.from(
+                feedRows,
+                {
+                    autoAlpha: 0,
+                    x: 16,
+                    duration: 0.45,
+                    stagger: 0.07,
+                    clearProps: 'transform,opacity,visibility',
+                },
+                '<0.08'
+            );
+        }
+
+        // Katmanlı POS ve Mobil kartları masaüstünde sahneyle senkronize açılır ve kaydırmayla derinlik kazanır
+        const desktopMm = gsap.matchMedia();
+        desktopMm.add('(min-width: 1024px)', () => {
+            const floatPos = document.querySelector('.float-pos');
+            const floatMobile = document.querySelector('.float-mobile');
+
+            if (floatPos) {
+                heroTl.from(
+                    floatPos,
+                    {
+                        autoAlpha: 0,
+                        x: -22,
+                        y: 16,
+                        duration: 0.6,
+                        clearProps: 'opacity,visibility',
+                    },
+                    '<0.1'
+                );
+
+                gsap.to(floatPos, {
+                    y: -18,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.hero-stage-motion',
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 0.6,
+                    },
+                });
+            }
+
+            if (floatMobile) {
+                heroTl.from(
+                    floatMobile,
+                    {
+                        autoAlpha: 0,
+                        x: 22,
+                        y: 16,
+                        duration: 0.6,
+                        clearProps: 'opacity,visibility',
+                    },
+                    '<'
+                );
+
+                gsap.to(floatMobile, {
+                    y: 16,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.hero-stage-motion',
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 0.6,
+                    },
+                });
+            }
+
+            // İnce işaretçi takibi ile kartlara hafif derinlik verir
+            if (stage && window.matchMedia('(hover: hover) and (pointer: fine)').matches && (floatPos || floatMobile)) {
+                const posX = floatPos ? gsap.quickTo(floatPos, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
+                const mobX = floatMobile ? gsap.quickTo(floatMobile, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
+
+                stage.addEventListener('pointermove', (e) => {
+                    const rect = stage.getBoundingClientRect();
+                    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                    if (posX) posX(nx * -14);
+                    if (mobX) mobX(nx * 14);
+                });
+
+                stage.addEventListener('pointerleave', () => {
+                    if (posX) posX(0);
+                    if (mobX) mobX(0);
+                });
+            }
+        });
+
+        // Sayfa genelindeki kartları ve bölümleri toplu dalga halinde görünür kılar
+        const revealTargets = Array.from(
+            new Set(document.querySelectorAll('.gsap-reveal, .reveal, .atia-card'))
+        );
+
+        if (revealTargets.length) {
+            gsap.set(revealTargets, { autoAlpha: 0, y: 20 });
+
+            ScrollTrigger.batch(revealTargets, {
+                interval: 0.08,
+                batchMax: 6,
+                start: 'top 90%',
                 once: true,
-            },
-        });
+                onEnter: (batch) => {
+                    gsap.to(batch, {
+                        autoAlpha: 1,
+                        y: 0,
+                        duration: 0.55,
+                        stagger: 0.07,
+                        ease: 'power2.out',
+                        overwrite: true,
+                        clearProps: 'transform,opacity,visibility',
+                    });
+                },
+            });
+        }
     });
 }
 
@@ -93,7 +191,7 @@ function initTaglineReveal() {
     const words = container.querySelectorAll('.tagline-word');
     if (!words.length) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!prefersMotion()) {
         words.forEach((w) => {
             w.style.opacity = '1';
         });
@@ -102,19 +200,33 @@ function initTaglineReveal() {
 
     gsap.fromTo(
         words,
-        { opacity: 0.28 },
+        { opacity: 0.24, y: 8 },
         {
             opacity: 1,
+            y: 0,
             stagger: 0.12,
             ease: 'none',
             scrollTrigger: {
                 trigger: container,
-                start: 'top 80%',
-                end: 'bottom 45%',
+                start: 'top 82%',
+                end: 'bottom 48%',
                 scrub: 0.5,
             },
         }
     );
+}
+
+function initHeaderScroll() {
+    const pill = document.querySelector('#site-header .nav-pill-glass');
+    if (!pill) return;
+
+    ScrollTrigger.create({
+        start: 36,
+        end: 'max',
+        onToggle: (self) => {
+            pill.classList.toggle('nav-pill-scrolled', self.isActive);
+        },
+    });
 }
 
 function initNavigation() {
@@ -146,6 +258,13 @@ function initNavigation() {
             if (!isOpen) {
                 btn.setAttribute('aria-expanded', 'true');
                 panel.classList.remove('hidden');
+                if (prefersMotion()) {
+                    gsap.fromTo(
+                        panel,
+                        { autoAlpha: 0, y: -6 },
+                        { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
+                    );
+                }
             }
         });
     });
@@ -171,6 +290,13 @@ function initNavigation() {
             mobileDrawer.classList.remove('hidden');
             mobileToggle.setAttribute('aria-expanded', 'true');
             document.body.style.overflow = 'hidden';
+            if (prefersMotion()) {
+                gsap.fromTo(
+                    mobileDrawer,
+                    { autoAlpha: 0, y: 12 },
+                    { autoAlpha: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+                );
+            }
         } else {
             mobileDrawer.classList.add('hidden');
             mobileToggle.setAttribute('aria-expanded', 'false');
@@ -231,9 +357,21 @@ function initModuleSwitcher() {
                     const match = p.getAttribute('data-switch-panel') === target;
                     if (match) {
                         p.classList.remove('hidden');
-                        p.classList.remove('panel-swap');
-                        void p.offsetWidth;
-                        p.classList.add('panel-swap');
+                        if (prefersMotion()) {
+                            gsap.fromTo(
+                                p.children,
+                                { autoAlpha: 0, y: 12 },
+                                {
+                                    autoAlpha: 1,
+                                    y: 0,
+                                    duration: 0.36,
+                                    stagger: 0.06,
+                                    ease: 'power2.out',
+                                    overwrite: true,
+                                    clearProps: 'transform,opacity,visibility',
+                                }
+                            );
+                        }
                     } else {
                         p.classList.add('hidden');
                     }
@@ -274,9 +412,29 @@ function initWorkflowStory() {
                 const match = p.getAttribute('data-story-panel') === target;
                 if (match) {
                     p.classList.remove('hidden');
-                    p.classList.remove('panel-swap');
-                    void p.offsetWidth;
-                    p.classList.add('panel-swap');
+                    if (prefersMotion()) {
+                        const rows = p.querySelectorAll('[data-story-row]');
+                        gsap.fromTo(
+                            p,
+                            { autoAlpha: 0, y: 8 },
+                            { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
+                        );
+                        if (rows.length) {
+                            gsap.fromTo(
+                                rows,
+                                { autoAlpha: 0, x: 14 },
+                                {
+                                    autoAlpha: 1,
+                                    x: 0,
+                                    duration: 0.32,
+                                    stagger: 0.06,
+                                    ease: 'power2.out',
+                                    overwrite: true,
+                                    clearProps: 'transform,opacity,visibility',
+                                }
+                            );
+                        }
+                    }
                 } else {
                     p.classList.add('hidden');
                 }
@@ -296,6 +454,13 @@ function initFaqAccordions() {
             const isOpen = btn.getAttribute('aria-expanded') === 'true';
             btn.setAttribute('aria-expanded', String(!isOpen));
             body.classList.toggle('hidden', isOpen);
+            if (!isOpen && prefersMotion()) {
+                gsap.fromTo(
+                    body,
+                    { autoAlpha: 0, y: -4 },
+                    { autoAlpha: 1, y: 0, duration: 0.24, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
+                );
+            }
             if (icon) {
                 icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
             }
