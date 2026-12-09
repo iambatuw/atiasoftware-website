@@ -294,7 +294,7 @@
             </div>
 
             <div class="mt-10 flex flex-col gap-2 border-t border-surface-border pt-6 text-xs text-ink-secondary sm:flex-row sm:items-center sm:justify-between">
-                <p>{{ $company['legal_name'] }}</p>
+                <p>ATİA Yazılım • Ticari Yazılımlar ve E-Dönüşüm</p>
                 <p class="tabular-nums">© {{ $company['years'] }} ATİA Yazılım. Tüm hakları saklıdır.</p>
             </div>
         </div>
