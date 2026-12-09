@@ -55,7 +55,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Ön Muhasebe — Günlük Finans Özeti',
+                    'window_title' => 'ATİA Ön Muhasebe | Günlük Finans Özeti',
                     'kpis' => [
                         ['label' => 'Günlük Tahsilat', 'value' => '148.420,00 ₺'],
                         ['label' => 'Açık Alacak', 'value' => '312.900,00 ₺'],
@@ -98,7 +98,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Hızlı Satış — Kasa 01 (Aktif)',
+                    'window_title' => 'ATİA Hızlı Satış | Kasa 01 (Aktif)',
                     'kpis' => [
                         ['label' => 'Vardiya Cirosu', 'value' => '64.890,50 ₺'],
                         ['label' => 'Kesilen Fiş', 'value' => '218 Adet'],
@@ -141,7 +141,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Adisyon — Bahçe & Salon',
+                    'window_title' => 'ATİA Adisyon | Bahçe & Salon',
                     'kpis' => [
                         ['label' => 'Açık Masa', 'value' => '14 / 24'],
                         ['label' => 'Aktif Paket', 'value' => '5 Sipariş'],
@@ -179,7 +179,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Üretim — İş Emirleri',
+                    'window_title' => 'ATİA Üretim | İş Emirleri',
                     'kpis' => [
                         ['label' => 'Aktif İş Emri', 'value' => '18 Adet'],
                         ['label' => 'Tamamlanan', 'value' => '%82'],
@@ -217,7 +217,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Teknik Servis — Atölye Panosu',
+                    'window_title' => 'ATİA Teknik Servis | Atölye Panosu',
                     'kpis' => [
                         ['label' => 'Servisteki Cihaz', 'value' => '31 Adet'],
                         ['label' => 'Onay Bekleyen', 'value' => '6 Teklif'],
@@ -255,7 +255,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Tekstil — Model & Fason Takibi',
+                    'window_title' => 'ATİA Tekstil | Model & Fason Takibi',
                     'kpis' => [
                         ['label' => 'Aktif Model', 'value' => '24 Koleksiyon'],
                         ['label' => 'Fason Atölyede', 'value' => '4.800 Adet'],
