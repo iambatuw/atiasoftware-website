@@ -80,74 +80,144 @@
                 </div>
 
             @elseif($slug === 'banka-hesaplarimiz')
-                <div class="max-w-3xl space-y-6">
-                    <div class="atia-panel overflow-hidden">
-                        <div class="flex items-center justify-between border-b border-surface-border px-6 py-4">
-                            <h2 class="text-lg font-bold text-ink">Resmi Hesap Sahibi Unvanı</h2>
-                            <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">Havale / EFT</span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-7">
+                        <div class="atia-panel overflow-hidden">
+                            <div class="flex items-center justify-between border-b border-surface-border px-6 py-4">
+                                <h2 class="text-lg font-bold text-ink">Resmi Hesap ve Ödeme Bilgileri</h2>
+                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">Havale / EFT</span>
+                            </div>
+                            <div class="divide-y divide-surface-border/80">
+                                <div class="px-6 py-5">
+                                    <div class="text-xs font-semibold text-ink-secondary">Hesap Sahibi Unvanı</div>
+                                    <p class="mt-1 text-base font-semibold text-atia-300">{{ $company['legal_name'] }}</p>
+                                </div>
+                                <div class="px-6 py-5">
+                                    <div class="text-xs font-semibold text-ink-secondary">Ödeme Açıklaması ve IBAN Teyidi</div>
+                                    <p class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
+                                        Havale ve EFT işlemlerinizde açıklama bölümüne firma unvanınızı ve fatura numaranızı belirtmeniz muhasebe eşleştirmesini hızlandırır. Güncel banka IBAN paylaşımı ve ödeme teyidi için sağdaki finans iletişim kanallarımızdan ekibimize ulaşabilirsiniz.
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                        <div class="p-6 sm:p-7">
-                            <p class="text-base font-semibold text-atia-300">{{ $company['legal_name'] }}</p>
-                            <p class="mt-3 text-sm text-ink-secondary leading-relaxed">
-                                Havale ve EFT işlemlerinizde açıklama kısmına firma unvanınızı ve fatura numaranızı yazmanızı rica ederiz. Güncel IBAN paylaşımı ve ödeme teyidi için <a href="{{ $company['phone_href'] }}" class="font-semibold text-ink hover:text-atia-300 tabular-nums">{{ $company['phone_display'] }}</a> veya <a href="mailto:{{ $company['email'] }}" class="font-semibold text-ink hover:text-atia-300">{{ $company['email'] }}</a> üzerinden finans ekibimizle iletişime geçebilirsiniz.
-                            </p>
-                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <x-contact-panel title="Finans ve Teyit Hattı" badge="Mesai İçi Aktif" />
                     </div>
                 </div>
 
             @elseif($slug === 'aydinlatma-metni')
-                <div class="max-w-3xl space-y-5 text-sm sm:text-base text-ink-secondary leading-relaxed">
-                    <p>
-                        <strong class="text-ink">{{ $company['legal_name'] }}</strong> ("ATİA Yazılım") olarak 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca kişisel verilerinizin güvenliğine önem veriyoruz.
-                    </p>
-                    <h2 class="text-lg font-bold text-ink pt-2">1. İşlenen Kişisel Veriler ve Amaç</h2>
-                    <p>
-                        Demo talep, iletişim ve destek formları aracılığıyla paylaştığınız ad-soyad, firma adı, telefon numarası ve e-posta adresi yalnızca talebinizin yanıtlanması, yazılım demo sunumunun planlanması ve sözleşme süreçlerinin yürütülmesi amacıyla işlenir.
-                    </p>
-                    <h2 class="text-lg font-bold text-ink pt-2">2. Veri Saklama ve Haklarınız</h2>
-                    <p>
-                        Kişisel verileriniz yasal zorunluluklar dışında üçüncü taraflarla paylaşılmaz. KVKK'nın 11. maddesi kapsamındaki bilgi talep etme, düzeltme veya silme başvurularınızı <a href="mailto:{{ $company['email'] }}" class="font-semibold text-atia-400 hover:text-atia-300">{{ $company['email'] }}</a> adresine iletebilirsiniz.
-                    </p>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-7 max-w-[68ch] space-y-6 text-sm sm:text-base text-ink-secondary leading-relaxed">
+                        <div class="atia-panel overflow-hidden">
+                            <div class="flex items-center justify-between border-b border-surface-border px-6 py-4">
+                                <span class="text-sm font-bold text-ink">6698 Sayılı KVKK Aydınlatma Metni</span>
+                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">2026 Güncel Sürüm</span>
+                            </div>
+                            <div class="p-6 text-sm text-ink-secondary leading-relaxed">
+                                İşbu aydınlatma metni, <strong class="text-ink">ATİA Yazılım</strong> tarafından 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ ile Kanun'un 2024–2026 güncel değişiklikleri çerçevesinde ilgili kişileri bilgilendirmek amacıyla hazırlanmıştır.
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h2 class="text-lg font-bold text-ink">1. Veri Sorumlusu ve İşlenen Veri Kategorileri</h2>
+                            <p>
+                                Web sitemizdeki iletişim ve demo formları aracılığıyla iletilen ad-soyad (kimlik), telefon numarası ve e-posta adresi (iletişim), firma bilgisi ve talep notu (müşteri işlem) ile bağlantı zaman damgası (işlem güvenliği) verileri yalnızca ilgili talep kapsamında işlenmektedir.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h2 class="text-lg font-bold text-ink">2. İşleme Amaçları ve Hukuki Sebepler</h2>
+                            <p>
+                                Kişisel verileriniz; ticari yazılım ve e-dönüşüm ürünlerine ilişkin demo sunumu planlanması, teknik destek sağlanması, teklif/sözleşme süreçlerinin yürütülmesi ve bilgi güvenliği kayıtlarının tutulması amaçlarıyla KVKK madde 5/2 (c) sözleşmenin kurulması ve ifası, (ç) hukuki yükümlülük ve (f) meşru menfaat hukuki sebeplerine dayanılarak işlenir.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h2 class="text-lg font-bold text-ink">3. Veri Aktarımı ve 2026 Yurt Dışı Güvenceleri</h2>
+                            <p>
+                                Kişisel verileriniz yasal düzenlemeler gereği yetkili kamu kurum ve kuruluşları dışında üçüncü kişilere aktarılmaz. Altyapı veya hizmet sağlayıcılarla yurt dışına aktarım gerekmesi halinde KVKK madde 9 kapsamındaki güncel yeterlilik kararları, standart sözleşme mekanizmaları veya açık rıza güvenceleri uygulanır.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h2 class="text-lg font-bold text-ink">4. Saklama Süresi ve İmha</h2>
+                            <p>
+                                Verileriniz talep ve sözleşme ilişkisinin gerektirdiği süre ile Türk Ticaret Kanunu ve Vergi Usul Kanunu kapsamındaki yasal zamanaşımı süreleri boyunca muhafaza edilir; amacın ortadan kalkmasını takip eden ilk periyodik imha döneminde silinir, yok edilir veya anonim hale getirilir.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h2 class="text-lg font-bold text-ink">5. İlgili Kişinin KVKK Madde 11 Hakları</h2>
+                            <p>
+                                Kişisel verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, amacına uygun kullanılıp kullanılmadığını sorgulama, eksik veya yanlış işlenen verilerin düzeltilmesini ve şartlar dahilinde silinmesini isteme haklarınıza ilişkin başvurularınızı <a href="mailto:{{ $company['email'] }}" class="font-semibold text-atia-300 hover:text-ink transition-colors">{{ $company['email'] }}</a> adresine yazılı olarak veya Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca iletebilirsiniz.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <x-contact-panel title="KVKK Başvuru Kanalları" badge="2026 Yürürlük" />
+                    </div>
                 </div>
 
             @elseif($slug === 'kariyer')
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="atia-card p-6">
-                        <h2 class="text-lg font-bold text-ink">Yazılım ve Teknik Destek Uzmanı</h2>
-                        <p class="mt-2 text-sm text-ink-secondary">Ön muhasebe, SQL veri tabanı ve e-fatura süreçlerinde müşterilerimize telefon/uzak masaüstü desteği verecek ekip arkadaşları arıyoruz.</p>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="atia-card p-6 flex flex-col justify-between">
+                        <div>
+                            <h2 class="text-lg font-bold text-ink">Yazılım ve Teknik Destek Uzmanı</h2>
+                            <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">Ön muhasebe, SQL veri tabanı ve e-fatura süreçlerinde müşterilerimize telefon/uzak masaüstü desteği verecek ekip arkadaşları arıyoruz.</p>
+                        </div>
+                        <span class="mt-5 text-xs font-semibold text-atia-300">Çorlu Merkez • Tam Zamanlı</span>
                     </div>
-                    <div class="atia-card p-6">
-                        <h2 class="text-lg font-bold text-ink">Saha Satış ve Kurulum Uzmanı</h2>
-                        <p class="mt-2 text-sm text-ink-secondary">Perakende, restoran ve üretim işletmelerine ürün demosu sunacak ve donanım kurulumlarını gerçekleştirecek adaylar.</p>
+                    <div class="atia-card p-6 flex flex-col justify-between">
+                        <div>
+                            <h2 class="text-lg font-bold text-ink">Saha Satış ve Kurulum Uzmanı</h2>
+                            <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">Perakende, restoran ve üretim işletmelerine ürün demosu sunacak ve donanım kurulumlarını gerçekleştirecek adaylar.</p>
+                        </div>
+                        <span class="mt-5 text-xs font-semibold text-atia-300">Saha Operasyonu • Tam Zamanlı</span>
                     </div>
-                </div>
-                <div class="mt-8 atia-panel p-6">
-                    <p class="text-sm sm:text-base text-ink">
-                        Özgeçmişinizi <a href="mailto:{{ $company['email'] }}" class="font-bold text-atia-300 hover:text-ink transition-colors">{{ $company['email'] }}</a> adresine konu başlığında pozisyon belirterek gönderebilirsiniz.
-                    </p>
+                    <div class="atia-panel overflow-hidden flex flex-col justify-between">
+                        <div class="border-b border-surface-border px-6 py-4 flex items-center justify-between">
+                            <h3 class="text-base font-bold text-ink">Başvuru Gönderin</h3>
+                            <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">Açık Pozisyonlar</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <p class="text-sm text-ink-secondary leading-relaxed">
+                                Özgeçmişinizi konu başlığında pozisyon adı belirterek doğrudan insan kaynakları adresimize gönderebilirsiniz.
+                            </p>
+                            <a href="mailto:{{ $company['email'] }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-5 py-3 text-sm font-semibold text-white hover:bg-atia-700 transition-colors">
+                                {{ $company['email'] }}
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
             @elseif($slug === 'dokumantasyon')
-                <div class="max-w-3xl space-y-3">
-                    @php
-                        $faqs = [
-                            ['q' => 'ATİA Ön Muhasebe verilerim E-Fatura ile nasıl eşleşir?', 'a' => 'Gelen ve giden faturalarınız vergi numarası ve stok koduna göre otomatik eşleştirilir. Tek onayla cari ve stok kartlarınıza işlenir.'],
-                            ['q' => 'İnternet kesildiğinde Hızlı Satış kasam çalışmaya devam eder mi?', 'a' => 'Evet. Hızlı Satış modülü yerel veritabanıyla kesintisiz çalışır; internet geri geldiğinde satış hareketleri merkeze otomatik aktarılır.'],
-                            ['q' => 'Çoklu şube veya depo takibi yapabilir miyim?', 'a' => 'Evet. Merkez ve şubeler arasındaki stok transferlerini, şube bazlı kasa ve ciro raporlarını tek panelden izleyebilirsiniz.'],
-                            ['q' => 'Kurulum ve kullanıcı eğitimi nasıl sağlanıyor?', 'a' => 'Lisans aktivasyonu sonrasında uzak bağlantı veya yerinde kurulum ile veritabanı ayarlarınız yapılır ve ekibinize kullanım eğitimi verilir.'],
-                        ];
-                    @endphp
-                    @foreach($faqs as $idx => $faq)
-                        <div class="atia-panel overflow-hidden">
-                            <button type="button" data-faq-btn="faq-{{ $idx }}" aria-expanded="false" class="atia-panel-row touch-target flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-ink cursor-pointer">
-                                <span>{{ $faq['q'] }}</span>
-                                <span data-faq-icon class="text-xl font-normal text-atia-300 transition-transform shrink-0">+</span>
-                            </button>
-                            <div id="faq-{{ $idx }}" class="hidden border-t border-surface-border px-6 py-4 text-sm text-ink-secondary leading-relaxed">
-                                {{ $faq['a'] }}
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    <div class="lg:col-span-7 space-y-3">
+                        @php
+                            $faqs = [
+                                ['q' => 'ATİA Ön Muhasebe verilerim E-Fatura ile nasıl eşleşir?', 'a' => 'Gelen ve giden faturalarınız vergi numarası ve stok koduna göre otomatik eşleştirilir. Tek onayla cari ve stok kartlarınıza işlenir.'],
+                                ['q' => 'İnternet kesildiğinde Hızlı Satış kasam çalışmaya devam eder mi?', 'a' => 'Evet. Hızlı Satış modülü yerel veritabanıyla kesintisiz çalışır; internet geri geldiğinde satış hareketleri merkeze otomatik aktarılır.'],
+                                ['q' => 'Çoklu şube veya depo takibi yapabilir miyim?', 'a' => 'Evet. Merkez ve şubeler arasındaki stok transferlerini, şube bazlı kasa ve ciro raporlarını tek panelden izleyebilirsiniz.'],
+                                ['q' => 'Kurulum ve kullanıcı eğitimi nasıl sağlanıyor?', 'a' => 'Lisans aktivasyonu sonrasında uzak bağlantı veya yerinde kurulum ile veritabanı ayarlarınız yapılır ve ekibinize kullanım eğitimi verilir.'],
+                            ];
+                        @endphp
+                        @foreach($faqs as $idx => $faq)
+                            <div class="atia-panel overflow-hidden">
+                                <button type="button" data-faq-btn="faq-{{ $idx }}" aria-expanded="false" class="atia-panel-row touch-target flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-base font-semibold text-ink cursor-pointer">
+                                    <span>{{ $faq['q'] }}</span>
+                                    <span data-faq-icon class="text-xl font-normal text-atia-300 transition-transform shrink-0">+</span>
+                                </button>
+                                <div id="faq-{{ $idx }}" class="hidden border-t border-surface-border px-6 py-4 text-sm text-ink-secondary leading-relaxed">
+                                    {{ $faq['a'] }}
+                                </div>
                             </div>
-                        </div>
-                    @endforeach
+                        @endforeach
+                    </div>
+                    <div class="lg:col-span-5">
+                        <x-contact-panel title="Teknik Destek Hattı" badge="Uzaktan Destek" />
+                    </div>
                 </div>
 
             @elseif($slug === 'indirmeler')
