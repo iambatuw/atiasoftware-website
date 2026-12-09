@@ -108,6 +108,29 @@
     box-shadow: 0 18px 40px -12px rgba(2, 10, 20, 0.65);
 }
 
+/* Masaüstü açılır menülerinde tetikleyici ile panel arası geçiş boşluğunu kapatır */
+[data-dropdown-wrapper] > [id^='menu-']::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -16px;
+    height: 16px;
+}
+
+[data-dropdown-trigger] svg {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-dropdown-trigger][aria-expanded='true'] {
+    background-color: rgba(21, 51, 82, 0.85);
+    color: var(--color-ink);
+}
+
+[data-dropdown-trigger][aria-expanded='true'] svg {
+    transform: rotate(180deg);
+}
+
 .hero-stage-motion,
 .float-pos,
 .float-mobile,
