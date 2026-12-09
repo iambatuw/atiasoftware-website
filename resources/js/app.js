@@ -5,9 +5,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener('DOMContentLoaded', () => {
     initMotion();
+    initTaglineReveal();
     initNavigation();
     initModuleSwitcher();
-    initProductRail();
+    initWorkflowStory();
     initFaqAccordions();
 });
 
@@ -41,6 +42,34 @@ function initMotion() {
         });
     }
 
+    // Hero içi katmanlı POS ve Mobil kartları hafifçe karşıt yönlerde kayar
+    const floatPos = document.querySelector('.float-pos');
+    const floatMobile = document.querySelector('.float-mobile');
+    if (floatPos) {
+        gsap.to(floatPos, {
+            y: -18,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.hero-stage-motion',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.6,
+            },
+        });
+    }
+    if (floatMobile) {
+        gsap.to(floatMobile, {
+            y: 16,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.hero-stage-motion',
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.6,
+            },
+        });
+    }
+
     document.querySelectorAll('.gsap-reveal').forEach((el) => {
         gsap.from(el, {
             opacity: 0,
@@ -57,26 +86,42 @@ function initMotion() {
     });
 }
 
+function initTaglineReveal() {
+    const container = document.getElementById('tagline-reveal');
+    if (!container) return;
+
+    const words = container.querySelectorAll('.tagline-word');
+    if (!words.length) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        words.forEach((w) => {
+            w.style.opacity = '1';
+        });
+        return;
+    }
+
+    gsap.fromTo(
+        words,
+        { opacity: 0.28 },
+        {
+            opacity: 1,
+            stagger: 0.12,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: container,
+                start: 'top 80%',
+                end: 'bottom 45%',
+                scrub: 0.5,
+            },
+        }
+    );
+}
+
 function initNavigation() {
-    const header = document.getElementById('site-header');
     const dropdownTriggers = document.querySelectorAll('[data-dropdown-trigger]');
     const mobileToggle = document.getElementById('mobile-menu-toggle');
     const mobileDrawer = document.getElementById('mobile-drawer');
     const mobileClose = document.getElementById('mobile-menu-close');
-
-    if (header) {
-        const onScroll = () => {
-            if (window.scrollY > 10) {
-                header.classList.add('border-surface-border', 'shadow-xs');
-                header.classList.remove('border-transparent');
-            } else {
-                header.classList.remove('border-surface-border', 'shadow-xs');
-                header.classList.add('border-transparent');
-            }
-        };
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-    }
 
     const closeAllDropdowns = () => {
         dropdownTriggers.forEach((btn) => {
@@ -176,9 +221,10 @@ function initModuleSwitcher() {
                     t.classList.toggle('bg-atia-600', active);
                     t.classList.toggle('text-white', active);
                     t.classList.toggle('shadow-xs', active);
+                    t.classList.toggle('bg-surface-card', !active);
                     t.classList.toggle('text-ink-secondary', !active);
-                    t.classList.toggle('hover:text-ink', !active);
-                    t.classList.toggle('hover:bg-atia-100/80', !active);
+                    t.classList.toggle('border', !active);
+                    t.classList.toggle('border-surface-border', !active);
                 });
 
                 panels.forEach((p) => {
@@ -197,20 +243,45 @@ function initModuleSwitcher() {
     });
 }
 
-function initProductRail() {
-    const rail = document.getElementById('product-rail');
-    const prevBtn = document.getElementById('rail-prev');
-    const nextBtn = document.getElementById('rail-next');
-    if (!rail || !prevBtn || !nextBtn) return;
+function initWorkflowStory() {
+    const steps = document.querySelectorAll('[data-story-step]');
+    const panels = document.querySelectorAll('[data-story-panel]');
+    if (!steps.length || !panels.length) return;
 
-    const scrollStep = () => Math.min(rail.clientWidth * 0.8, 420);
+    steps.forEach((step) => {
+        step.addEventListener('click', () => {
+            const target = step.getAttribute('data-story-step');
 
-    prevBtn.addEventListener('click', () => {
-        rail.scrollBy({ left: -scrollStep(), behavior: 'smooth' });
-    });
+            steps.forEach((s) => {
+                const active = s === step;
+                s.setAttribute('aria-selected', String(active));
+                s.classList.toggle('bg-surface-card', active);
+                s.classList.toggle('shadow-md', active);
+                s.classList.toggle('border-atia-300', active);
+                s.classList.toggle('bg-atia-50/70', !active);
+                s.classList.toggle('border-surface-border', !active);
 
-    nextBtn.addEventListener('click', () => {
-        rail.scrollBy({ left: scrollStep(), behavior: 'smooth' });
+                const badge = s.querySelector('[data-step-badge]');
+                if (badge) {
+                    badge.classList.toggle('bg-atia-600', active);
+                    badge.classList.toggle('text-white', active);
+                    badge.classList.toggle('bg-surface-soft', !active);
+                    badge.classList.toggle('text-ink', !active);
+                }
+            });
+
+            panels.forEach((p) => {
+                const match = p.getAttribute('data-story-panel') === target;
+                if (match) {
+                    p.classList.remove('hidden');
+                    p.classList.remove('panel-swap');
+                    void p.offsetWidth;
+                    p.classList.add('panel-swap');
+                } else {
+                    p.classList.add('hidden');
+                }
+            });
+        });
     });
 }
 
