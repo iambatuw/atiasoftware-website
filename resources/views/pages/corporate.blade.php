@@ -25,7 +25,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             @if($slug === 'hakkimizda')
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                    <div class="lg:col-span-7 space-y-5 text-base text-ink-secondary leading-relaxed">
+                    <div class="lg:col-span-7 max-w-[65ch] space-y-5 text-base text-ink-secondary leading-relaxed">
                         <p>
                             <strong class="text-ink">ATİA Yazılım</strong>, 2003 yılından bu yana {{ $company['legal_name'] }} bünyesinde ticari yazılım, barkod otomasyonu, üretim takibi ve e-dönüşüm çözümleri geliştiren teknoloji firmasıdır.
                         </p>
