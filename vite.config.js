@@ -18,6 +18,9 @@ export default defineConfig({
         }),
         tailwindcss(),
     ],
+    build: {
+        sourcemap: false,
+    },
     server: {
         watch: {
             ignored: ['**/storage/framework/views/**'],
