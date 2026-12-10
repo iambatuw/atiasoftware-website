@@ -21,12 +21,12 @@
     --color-atia-900: #142533;
 
     --color-ink: #162938;
-    --color-ink-secondary: #4b6478;
-    --color-surface-canvas: #f4f7fa;
-    --color-surface-soft: #eaf0f6;
-    --color-surface-bright: #f8fafc;
-    --color-surface-card: #fafbfd;
-    --color-surface-border: #cfdce6;
+    --color-ink-secondary: #41586b;
+    --color-surface-canvas: #e9ecef;
+    --color-surface-soft: #dfe4e9;
+    --color-surface-bright: #eef1f4;
+    --color-surface-card: #f5f7f9;
+    --color-surface-border: #c5ced8;
 }
 
 @layer base {
@@ -101,7 +101,7 @@
 
 /* Yüzen buzlu cam hap gezinme çubuğu */
 .nav-pill-glass {
-    background-color: rgba(250, 251, 253, 0.85);
+    background-color: rgba(245, 247, 249, 0.88);
     backdrop-filter: saturate(160%) blur(16px);
     -webkit-backdrop-filter: saturate(160%) blur(16px);
     transition:
@@ -111,8 +111,8 @@
 }
 
 .nav-pill-glass.nav-pill-scrolled {
-    background-color: rgba(250, 251, 253, 0.96);
-    border-color: rgba(34, 141, 205, 0.28);
+    background-color: rgba(245, 247, 249, 0.96);
+    border-color: rgba(34, 141, 205, 0.30);
     box-shadow: 0 14px 32px -12px rgba(22, 41, 56, 0.14);
 }
 
@@ -179,7 +179,7 @@
 }
 
 .atia-card {
-    background: linear-gradient(180deg, #fafbfd 0%, #f5f8fb 100%);
+    background: linear-gradient(180deg, #f5f7f9 0%, #eff2f5 100%);
     border: 1px solid var(--color-surface-border);
     border-radius: 18px;
     box-shadow:
@@ -200,7 +200,7 @@
 }
 
 .atia-panel {
-    background: linear-gradient(180deg, #fafbfd 0%, #f4f7fa 100%);
+    background: linear-gradient(180deg, #f5f7f9 0%, #edf0f4 100%);
     border: 1px solid var(--color-surface-border);
     border-radius: 22px;
     box-shadow:
