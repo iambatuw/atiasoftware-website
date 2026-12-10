@@ -12,6 +12,7 @@ export default defineConfig({
                 bunny('Manrope', {
                     weights: [400, 500, 600, 700, 800],
                     subsets: ['latin', 'latin-ext'],
+                    preload: [{ weight: 400 }, { weight: 600 }, { weight: 800 }],
                 }),
             ],
         }),
