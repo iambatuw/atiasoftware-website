@@ -166,14 +166,14 @@
         ];
 
         $ecosystemTiles = [
-            ['icon' => 'muhasebe', 'label' => 'Ön Muhasebe', 'url' => route('product.show', 'on-muhasebe')],
-            ['icon' => 'hizli-satis', 'label' => 'Hızlı Satış', 'url' => route('product.show', 'hizli-satis')],
-            ['icon' => 'restoran', 'label' => 'Restoran & Kafe', 'url' => route('product.show', 'adisyon-takip')],
-            ['icon' => 'teknik-servis', 'label' => 'Teknik Servis', 'url' => route('product.show', 'teknik-servis')],
-            ['icon' => 'caller-id', 'label' => 'Caller ID', 'url' => route('product.show', 'adisyon-takip')],
-            ['icon' => 'uretim', 'label' => 'Üretim', 'url' => route('product.show', 'uretim')],
-            ['icon' => 'tekstil', 'label' => 'Tekstil Yönetimi', 'url' => route('product.show', 'tekstil-yonetimi')],
-            ['icon' => 'barkod', 'label' => 'Barkod Sistemleri', 'url' => route('solution.show', 'donanim-satisi')],
+            ['icon' => 'muhasebe', 'label' => 'Ön Muhasebe', 'badge_bg' => '#228DCD', 'url' => route('product.show', 'on-muhasebe')],
+            ['icon' => 'hizli-satis', 'label' => 'Hızlı Satış', 'badge_bg' => '#C94B4B', 'url' => route('product.show', 'hizli-satis')],
+            ['icon' => 'restoran', 'label' => 'Restoran & Kafe', 'badge_bg' => '#2E8555', 'url' => route('product.show', 'adisyon-takip')],
+            ['icon' => 'teknik-servis', 'label' => 'Teknik Servis', 'badge_bg' => '#B83B78', 'url' => route('product.show', 'teknik-servis')],
+            ['icon' => 'caller-id', 'label' => 'Caller ID', 'badge_bg' => '#D4732A', 'url' => route('product.show', 'adisyon-takip')],
+            ['icon' => 'uretim', 'label' => 'Üretim', 'badge_bg' => '#2B8594', 'url' => route('product.show', 'uretim')],
+            ['icon' => 'tekstil', 'label' => 'Tekstil Yönetimi', 'badge_bg' => '#355872', 'url' => route('product.show', 'tekstil-yonetimi')],
+            ['icon' => 'barkod', 'label' => 'Barkod Sistemleri', 'badge_bg' => '#784B8A', 'url' => route('solution.show', 'donanim-satisi')],
         ];
     @endphp
 
@@ -483,7 +483,7 @@
                         @foreach($ecosystemTiles as $tile)
                             <a href="{{ $tile['url'] }}"
                                 class="group touch-target rounded-2xl border border-surface-border bg-surface-card px-2.5 py-3.5 flex flex-col items-center justify-center gap-2 text-center shadow-xs hover:border-atia-500 hover:-translate-y-0.5 transition-all">
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-atia-100 text-atia-600 group-hover:bg-atia-600 group-hover:text-white transition-colors">
+                                <span style="background-color: {{ $tile['badge_bg'] }};" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-xs ring-1 ring-black/5 group-hover:scale-105 transition-transform">
                                 @switch($tile['icon'])
                                     @case('muhasebe')
                                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
