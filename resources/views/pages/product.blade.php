@@ -1,7 +1,38 @@
 @extends('layouts.app')
 
-@section('title', $product['name'] . ' Programı | ATİA Yazılım')
-@section('meta_description', $product['summary'])
+@php
+    $seo = \App\Data\Catalog::productSeo($product);
+    $productSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'SoftwareApplication',
+                'name' => 'ATİA ' . $product['name'] . ' Programı',
+                'operatingSystem' => 'Windows, Web',
+                'applicationCategory' => $seo['category'],
+                'description' => $seo['description'],
+                'url' => route('product.show', $product['slug']),
+                'provider' => ['@id' => url('/') . '#business'],
+                'areaServed' => ['Çorlu', 'Tekirdağ', 'İstanbul', 'Türkiye'],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Ana Sayfa', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => $product['name'], 'item' => route('product.show', $product['slug'])],
+                ],
+            ],
+        ],
+    ];
+@endphp
+
+@section('title', $seo['title'])
+@section('meta_description', $seo['description'])
+@section('meta_keywords', $seo['keywords'])
+
+@push('structured_data')
+    <script type="application/ld+json">{!! json_encode($productSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+@endpush
 
 @section('content')
     @php $company = \App\Data\Catalog::COMPANY; @endphp
@@ -26,6 +57,9 @@
                     </p>
                     <p class="mt-3 text-sm text-ink-secondary">
                         <strong class="font-semibold text-ink">Kimler için uygun:</strong> {{ $product['audience'] }}
+                    </p>
+                    <p class="mt-1.5 text-xs sm:text-sm text-ink-secondary">
+                        <strong class="font-semibold text-ink">Hizmet bölgesi:</strong> Çorlu, Tekirdağ, İstanbul ve Türkiye geneli kurulum ve destek
                     </p>
 
                     <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -91,6 +125,9 @@
             </div>
         </div>
     </section>
+
+    {{-- Sıkça Sorulan Sorular --}}
+    <x-faq-section :faqs="$seo['faqs']" :title="$product['name'] . ' Hakkında Sıkça Sorulanlar'" />
 
     {{-- Diğer ATİA Yazılımları --}}
     <section class="bg-surface-soft border-t border-surface-border py-14 sm:py-16">
