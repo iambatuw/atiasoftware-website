@@ -268,5 +268,17 @@ class WebsitePagesTest extends TestCase
         $this->assertStringContainsString('Mali Mühür', $llmsContent);
         $this->assertStringContainsString('Çorlu', $llmsContent);
         $this->assertStringContainsString('+90 (212) 909 49 56', $llmsContent);
+
+        $pos = $this->get('/cozumler/pos-cozumleri');
+        $pos->assertStatus(200);
+        $pos->assertSee('POS Çözümleri');
+        $pos->assertSee('Paygo Ödeme Sistemleri');
+        $pos->assertSee('Hugin Yazarkasa POS');
+        $pos->assertSee('FAQPage');
+
+        $this->get('/pos-cozumleri')->assertStatus(200);
+        $this->get('/cozumler/paygo-odeme-sistemleri')->assertStatus(301)->assertRedirect('/cozumler/pos-cozumleri');
+        $this->get('/paygo-odeme-sistemleri')->assertStatus(301)->assertRedirect('/cozumler/pos-cozumleri');
+        $this->get('/hugin')->assertStatus(301)->assertRedirect('/cozumler/pos-cozumleri');
     }
 }
