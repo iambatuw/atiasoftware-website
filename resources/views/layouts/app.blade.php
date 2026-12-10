@@ -10,21 +10,34 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'ATİA Yazılım | Ticari Yazılımlar ve E-Dönüşüm Çözümleri')</title>
-    <meta name="description" content="@yield('meta_description', 'Ön muhasebe, barkodlu hızlı satış, adisyon takip, üretim, teknik servis, tekstil yönetimi ve GİB uyumlu e-dönüşüm çözümleri.')">
+    <title>@yield('title', 'ATİA Yazılım | Ön Muhasebe, E-Fatura, Mali Mühür ve Hızlı Satış')</title>
+    <meta name="description" content="@yield('meta_description', 'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli KOBİ ve işletmeler için Ön Muhasebe, Hızlı Satış POS, Restoran Adisyon, Üretim, Teknik Servis, Mali Mühür ve GİB E-Dönüşüm yazılımları.')">
+    @hasSection('meta_keywords')
+        <meta name="keywords" content="@yield('meta_keywords')">
+    @else
+        <meta name="keywords" content="ön muhasebe programı, çorlu ön muhasebe, tekirdağ ön muhasebe, istanbul ön muhasebe, mali mühür, e-fatura, hızlı satış programı, adisyon sistemi, barkod sistemi, atia yazılım">
+    @endif
+    <meta name="robots" content="@yield('meta_robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1')">
+    <meta name="author" content="ATİA Yazılım — Aksiyon Bilişim">
     <link rel="canonical" href="{{ $canonicalUrl ?? url()->current() }}">
-    <meta property="og:type" content="website">
+    <link rel="alternate" hreflang="tr-TR" href="{{ $canonicalUrl ?? url()->current() }}">
+    <link rel="alternate" hreflang="x-default" href="{{ $canonicalUrl ?? url()->current() }}">
+    <link rel="sitemap" type="application/xml" title="Site Haritası" href="{{ route('sitemap') }}">
+    <link rel="alternate" type="text/plain" title="ATİA Yazılım LLM Özeti" href="{{ url('/llms.txt') }}">
+    <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:locale" content="tr_TR">
     <meta property="og:site_name" content="ATİA Yazılım">
-    <meta property="og:title" content="@yield('title', 'ATİA Yazılım | Ticari Yazılımlar ve E-Dönüşüm Çözümleri')">
-    <meta property="og:description" content="@yield('meta_description', 'Ön muhasebe, barkodlu hızlı satış, adisyon takip, üretim, teknik servis, tekstil yönetimi ve GİB uyumlu e-dönüşüm çözümleri.')">
+    <meta property="og:title" content="@yield('title', 'ATİA Yazılım | Ön Muhasebe, E-Fatura, Mali Mühür ve Hızlı Satış')">
+    <meta property="og:description" content="@yield('meta_description', 'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli KOBİ ve işletmeler için Ön Muhasebe, Hızlı Satış POS, Restoran Adisyon, Üretim, Teknik Servis, Mali Mühür ve GİB E-Dönüşüm yazılımları.')">
     <meta property="og:url" content="{{ $canonicalUrl ?? url()->current() }}">
     <meta property="og:image" content="{{ asset('images/atia-og.png') }}">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="ATİA Yazılım | Ticari Yazılımlar ve GİB E-Dönüşüm">
+    <meta property="og:image:alt" content="ATİA Yazılım | Ticari Yazılımlar, Mali Mühür ve GİB E-Dönüşüm">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'ATİA Yazılım | Ön Muhasebe, E-Fatura, Mali Mühür ve Hızlı Satış')">
+    <meta name="twitter:description" content="@yield('meta_description', 'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli ticari yazılımlar ve GİB e-dönüşüm çözümleri.')">
     <meta name="twitter:image" content="{{ asset('images/atia-og.png') }}">
     <meta name="geo.region" content="TR-59">
     <meta name="geo.placename" content="Çorlu, Tekirdağ">
@@ -33,19 +46,30 @@
     <meta name="theme-color" content="#d8e0e8">
     <link rel="icon" type="image/png" href="{{ asset('images/atia-icon.png') }}">
     @php
+        $areaServedNodes = array_map(
+            fn (string $area): array => [
+                '@type' => $area === 'Türkiye' ? 'Country' : 'City',
+                'name' => $area,
+            ],
+            $company['service_areas'] ?? ['Çorlu', 'Tekirdağ', 'İstanbul', 'Türkiye']
+        );
+
         $schemaPayload = [
             '@context' => 'https://schema.org',
             '@graph' => [
                 [
                     '@type' => ['LocalBusiness', 'SoftwareCompany'],
                     '@id' => url('/') . '#business',
-                    'name' => 'ATİA Yazılım (Aksiyon Bilişim)',
+                    'name' => 'ATİA Yazılım',
+                    'alternateName' => ['ATİA Yazılım (Aksiyon Bilişim)', 'Aksiyon Bilişim Çorlu', 'ATİA Soft'],
                     'legalName' => $company['legal_name'],
+                    'foundingDate' => '2003',
                     'url' => url('/'),
                     'logo' => asset('images/atia-logo.png'),
                     'image' => asset('images/atia-og.png'),
                     'telephone' => '+90-212-909-4956',
                     'email' => $company['email'],
+                    'priceRange' => '₺₺',
                     'hasMap' => $company['maps_url'],
                     'address' => [
                         '@type' => 'PostalAddress',
@@ -60,6 +84,18 @@
                         'latitude' => (float) $company['geo']['lat'],
                         'longitude' => (float) $company['geo']['lng'],
                     ],
+                    'areaServed' => $areaServedNodes,
+                    'knowsAbout' => [
+                        'Ön Muhasebe Programı',
+                        'Hızlı Satış ve Barkodlu POS Sistemleri',
+                        'Restoran Adisyon Otomasyonu',
+                        'Üretim ve Maliyet Takip Yazılımı (MRP)',
+                        'Teknik Servis Takip Programı',
+                        'Tekstil ve Fason Yönetim Programı',
+                        'Mali Mühür Başvurusu ve Kurulumu',
+                        'GİB E-Fatura, E-Arşiv, E-İrsaliye ve E-Defter',
+                        'E-İmza ve KEP (Kayıtlı Elektronik Posta)',
+                    ],
                     'openingHoursSpecification' => [
                         [
                             '@type' => 'OpeningHoursSpecification',
@@ -69,10 +105,19 @@
                         ],
                     ],
                 ],
+                [
+                    '@type' => 'WebSite',
+                    '@id' => url('/') . '#website',
+                    'url' => url('/'),
+                    'name' => 'ATİA Yazılım',
+                    'inLanguage' => 'tr-TR',
+                    'publisher' => ['@id' => url('/') . '#business'],
+                ],
             ],
         ];
     @endphp
     <script type="application/ld+json">{!! json_encode($schemaPayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+    @stack('structured_data')
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -198,7 +243,7 @@
 
             {{-- Sağ Demo Butonu ve Mobil Menü Açma --}}
             <div class="flex items-center gap-2">
-                <a href="{{ route('demo') }}" class="touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-4 sm:px-5 py-2 text-sm font-semibold text-white hover:bg-atia-700 active:scale-[0.98] transition-all">
+                <a href="{{ route('demo') }}" class="touch-target whitespace-nowrap inline-flex items-center justify-center rounded-full bg-atia-600 px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-atia-700 active:scale-[0.98] transition-all">
                     Demo Talep Et
                 </a>
 
@@ -336,7 +381,9 @@
                     <div>
                         <h3 class="text-xs font-bold text-ink">Çözümler</h3>
                         <ul class="mt-3 space-y-2 text-ink-secondary">
-                            <li><a href="{{ route('edonusum.index') }}" class="hover:text-atia-600 transition-colors">E-Dönüşüm</a></li>
+                            <li><a href="{{ route('edonusum.index') }}" class="hover:text-atia-600 transition-colors">E-Dönüşüm Merkezi</a></li>
+                            <li><a href="{{ route('edonusum.show', 'e-fatura') }}" class="hover:text-atia-600 transition-colors">E-Fatura & E-Arşiv</a></li>
+                            <li><a href="{{ route('edonusum.show', 'mali-muhur') }}" class="hover:text-atia-600 transition-colors">Mali Mühür & E-İmza</a></li>
                             @foreach($navSolutions as $s)
                                 <li><a href="{{ route('solution.show', $s['slug']) }}" class="hover:text-atia-600 transition-colors">{{ $s['name'] }}</a></li>
                             @endforeach
@@ -357,7 +404,7 @@
             </div>
 
             <div class="mt-10 flex flex-col gap-2 border-t border-surface-border pt-6 text-xs text-ink-secondary sm:flex-row sm:items-center sm:justify-between">
-                <p>ATİA Yazılım • Ticari Yazılımlar ve E-Dönüşüm</p>
+                <p>ATİA Yazılım • Çorlu, Tekirdağ, İstanbul ve Türkiye Geneli Ticari Yazılım &amp; E-Dönüşüm</p>
                 <p class="tabular-nums">© {{ Catalog::copyrightYears() }} ATİA Yazılım. Tüm hakları saklıdır.</p>
             </div>
         </div>
