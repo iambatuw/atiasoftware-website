@@ -30,7 +30,7 @@
     <meta name="geo.placename" content="Çorlu, Tekirdağ">
     <meta name="geo.position" content="{{ $company['geo']['lat'] }};{{ $company['geo']['lng'] }}">
     <meta name="ICBM" content="{{ $company['geo']['lat'] }}, {{ $company['geo']['lng'] }}">
-    <meta name="theme-color" content="#f3f6fa">
+    <meta name="theme-color" content="#f4f7fa">
     <link rel="icon" type="image/png" href="{{ asset('images/atia-icon.png') }}">
     @php
         $schemaPayload = [
