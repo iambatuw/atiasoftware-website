@@ -13,6 +13,7 @@
     <title>@yield('title', 'ATİA Yazılım | Ticari Yazılımlar ve E-Dönüşüm Çözümleri')</title>
     <meta name="description" content="@yield('meta_description', 'Ön muhasebe, barkodlu hızlı satış, adisyon takip, üretim, teknik servis, tekstil yönetimi ve GİB uyumlu e-dönüşüm çözümleri.')">
     <link rel="icon" type="image/png" href="{{ asset('images/atia-icon.png') }}">
+    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-surface-canvas text-ink antialiased selection:bg-atia-200 selection:text-ink">
