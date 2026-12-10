@@ -7,16 +7,16 @@
     <style>
         body {
             margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-            background: #f4f7fa; color: #162938;
+            background: #e9ecef; color: #162938;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
         main {
-            max-width: 560px; width: 100%; border: 1px solid #cfdce6; border-radius: 22px;
-            background: #fafbfd; padding: 36px; box-sizing: border-box;
+            max-width: 560px; width: 100%; border: 1px solid #c5ced8; border-radius: 22px;
+            background: #f5f7f9; padding: 36px; box-sizing: border-box;
             box-shadow: 0 18px 38px -18px rgba(22, 41, 56, 0.12);
         }
         h1 { margin: 8px 0 12px; font-size: 26px; font-weight: 800; }
-        p { margin: 0 0 24px; color: #4b6478; line-height: 1.6; }
+        p { margin: 0 0 24px; color: #41586b; line-height: 1.6; }
         a {
             display: inline-block; padding: 12px 24px; border-radius: 999px;
             background: #355872; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 14px;
