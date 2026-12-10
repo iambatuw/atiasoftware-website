@@ -10,7 +10,7 @@
         $selectedProduct = old('product', $requestedProduct);
     @endphp
 
-    <section class="bg-gradient-to-b from-[#dde5ec] to-surface-canvas py-12 sm:py-20">
+    <section class="bg-gradient-to-b from-[#cbd5e0] to-surface-canvas py-12 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 <div class="lg:col-span-5">
@@ -52,13 +52,13 @@
                                 <div>
                                     <label for="full_name" class="block text-sm font-semibold text-ink">Ad Soyad *</label>
                                     <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#e2e6eb] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-canvas focus:outline-none"
+                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
                                         placeholder="Örn. Ahmet Yılmaz">
                                 </div>
                                 <div>
                                     <label for="company" class="block text-sm font-semibold text-ink">Firma Adı</label>
                                     <input type="text" id="company" name="company" value="{{ old('company') }}"
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#e2e6eb] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-canvas focus:outline-none"
+                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
                                         placeholder="Örn. Yılmaz Ticaret Ltd.">
                                 </div>
                             </div>
@@ -67,13 +67,13 @@
                                 <div>
                                     <label for="phone" class="block text-sm font-semibold text-ink">Telefon Numarası *</label>
                                     <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#e2e6eb] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-canvas focus:outline-none tabular-nums"
+                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none tabular-nums"
                                         placeholder="05XX XXX XX XX">
                                 </div>
                                 <div>
                                     <label for="email" class="block text-sm font-semibold text-ink">E-Posta</label>
                                     <input type="email" id="email" name="email" value="{{ old('email') }}"
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#e2e6eb] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-canvas focus:outline-none"
+                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
                                         placeholder="adiniz@firma.com">
                                 </div>
                             </div>
@@ -81,7 +81,7 @@
                             <div>
                                 <label for="product" class="block text-sm font-semibold text-ink">İlgilendiğiniz Yazılım / Hizmet *</label>
                                 <select id="product" name="product" required
-                                    class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#e2e6eb] px-4 py-3 text-sm text-ink focus:border-atia-600 focus:bg-surface-canvas focus:outline-none">
+                                    class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink focus:border-atia-600 focus:bg-surface-card focus:outline-none">
                                     <optgroup label="Ticari Yazılımlar">
                                         @foreach($products as $p)
                                             <option value="{{ $p['slug'] }}" @selected($selectedProduct === $p['slug'])>{{ $p['name'] }}</option>
@@ -103,7 +103,7 @@
                             <div>
                                 <label for="notes" class="block text-sm font-semibold text-ink">Notunuz</label>
                                 <textarea id="notes" name="notes" rows="4"
-                                    class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#e2e6eb] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-canvas focus:outline-none"
+                                    class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
                                     placeholder="Kullanıcı sayısı, şube durumu veya özel ihtiyaçlarınızı kısaca paylaşabilirsiniz.">{{ old('notes') }}</textarea>
                             </div>
 
