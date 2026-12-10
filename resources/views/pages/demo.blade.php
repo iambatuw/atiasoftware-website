@@ -1,7 +1,33 @@
 @extends('layouts.app')
 
-@section('title', 'Ücretsiz Demo Talep Formu | ATİA Yazılım')
-@section('meta_description', 'ATİA Ön Muhasebe, Hızlı Satış, Adisyon, Üretim, Teknik Servis, Tekstil veya E-Dönüşüm için canlı demo talep edin.')
+@php
+    $demoSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'WebPage',
+                'name' => 'Ücretsiz Demo Talep Formu — Çorlu, Tekirdağ, İstanbul | ATİA Yazılım',
+                'url' => route('demo'),
+                'about' => ['@id' => url('/') . '#business'],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Ana Sayfa', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => 'Demo Talep Et', 'item' => route('demo')],
+                ],
+            ],
+        ],
+    ];
+@endphp
+
+@section('title', 'Ücretsiz Demo Talebi — Ön Muhasebe & Mali Mühür | ATİA Yazılım')
+@section('meta_description', 'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli Ön Muhasebe, Hızlı Satış, Adisyon, Üretim, Tekstil, Mali Mühür ve E-Fatura için canlı demo talep edin.')
+@section('meta_keywords', 'atia demo talebi, ön muhasebe demo, çorlu muhasebe programı demo, tekirdağ hızlı satış demo, istanbul e-fatura geçiş')
+
+@push('structured_data')
+    <script type="application/ld+json">{!! json_encode($demoSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+@endpush
 
 @section('content')
     @php
