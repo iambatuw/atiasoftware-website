@@ -191,4 +191,28 @@ class WebsitePagesTest extends TestCase
         $this->get('/e-ticaret')->assertStatus(404);
         $this->get('/cozumler/e-ticaret')->assertStatus(404);
     }
+
+    public function test_updated_address_google_maps_and_local_business_seo_tags_render(): void
+    {
+        $response = $this->get('/iletisim');
+        $response->assertStatus(200);
+        $response->assertSee('Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ');
+        $response->assertSee('https://www.google.com/maps/search/?api=1&query=', false);
+        $response->assertSee('application/ld+json', false);
+        $response->assertSee('atia-og.png', false);
+        $response->assertSee('TR-59', false);
+    }
+
+    public function test_security_hardening_blocks_array_injection_invalid_phone_and_malformed_slugs(): void
+    {
+        $this->get('/demo?urun[]=gecersiz')->assertStatus(200);
+        $this->get('/urunler/bad_slug!')->assertStatus(404);
+
+        $badPost = $this->post('/demo', [
+            'full_name' => ['array_injection'],
+            'phone' => 'abc-not-a-phone',
+            'product' => 'on-muhasebe',
+        ]);
+        $badPost->assertSessionHasErrors(['full_name', 'phone']);
+    }
 }
