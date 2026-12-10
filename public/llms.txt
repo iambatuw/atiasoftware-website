@@ -13,7 +13,7 @@
 ## Ticari Yazılım Modülleri
 
 - [Ön Muhasebe Programı](/urunler/on-muhasebe): Cari hesap, stok, çoklu depo, kasa, banka, çek/senet ve GİB E-Fatura entegrasyonlu ön muhasebe yazılımı.
-- [Hızlı Satış ve Barkodlu POS Programı](/urunler/hizli-satis): Market, şarküteri ve mağazalar için barkodlu terazi, yeni nesil ÖKC / Paygo POS uyumlu, internet kesilse bile çevrimdışı çalışan satış sistemi.
+- [Hızlı Satış ve Barkodlu POS Programı](/urunler/hizli-satis): Market, şarküteri ve mağazalar için barkodlu terazi, yeni nesil ÖKC / Paygo & Hugin POS uyumlu, internet kesilse bile çevrimdışı çalışan satış sistemi.
 - [Adisyon Takip ve Restoran Otomasyonu](/urunler/adisyon-takip): Restoran, kafe ve pastaneler için masa planı, mutfak/bar yazıcısı, QR menü ve Caller ID destekli paket servis yazılımı.
 - [Üretim ve MRP Programı](/urunler/uretim): İmalat ve fabrika işletmeleri için çok seviyeli ürün ağacı (BOM), iş emri, fason ve birim maliyet takip modülü.
 - [Teknik Servis Programı](/urunler/teknik-servis): Seri no / IMEI bazlı cihaz kabulü, otomatik SMS bilgilendirme, garanti takibi ve yedek parça faturalandırma yazılımı.
@@ -37,7 +37,7 @@
 ## Donanım ve BT Altyapı Çözümleri
 
 - [Donanım Satışı](/cozumler/donanim-satisi): Dokunmatik POS bilgisayarlar, barkod okuyucular, fiş/etiket yazıcılar ve barkodlu teraziler.
-- [Paygo Ödeme Sistemleri](/cozumler/paygo-odeme-sistemleri): Kasadan POS'a otomatik tutar aktaran yeni nesil ÖKC çözümleri.
+- [POS Çözümleri (Paygo & Hugin)](/cozumler/pos-cozumleri): Kasadan Paygo ve Hugin yeni nesil yazarkasa POS cihazlarına otomatik tutar aktaran ödeme sistemleri.
 - [Bulut Yedekleme](/cozumler/bulut-yedekleme): Muhasebe veritabanları için otomatik şifreli bulut yedekleme.
 - [Mikrotik & Ağ Güvenliği](/cozumler/internet-guvenligi): Çoklu şube VPN, 5651 kanunu loglama ve siber güvenlik çözümleri.
 
