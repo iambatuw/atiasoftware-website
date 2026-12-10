@@ -67,7 +67,7 @@
                     'url' => url('/'),
                     'logo' => asset('images/atia-logo.png'),
                     'image' => asset('images/atia-og.png'),
-                    'telephone' => '+90-282-654-2393',
+                    'telephone' => '+90-212-909-4656',
                     'email' => $company['email'],
                     'priceRange' => '₺₺',
                     'hasMap' => $company['maps_url'],
