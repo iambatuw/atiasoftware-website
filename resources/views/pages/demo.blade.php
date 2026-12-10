@@ -10,7 +10,7 @@
         $selectedProduct = old('product', $requestedProduct);
     @endphp
 
-    <section class="bg-gradient-to-b from-[#e5eef8] to-surface-canvas py-12 sm:py-20">
+    <section class="bg-gradient-to-b from-[#dde5ec] to-surface-canvas py-12 sm:py-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 <div class="lg:col-span-5">
