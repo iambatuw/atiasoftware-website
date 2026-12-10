@@ -19,10 +19,60 @@
     <meta property="og:title" content="@yield('title', 'ATİA Yazılım | Ticari Yazılımlar ve E-Dönüşüm Çözümleri')">
     <meta property="og:description" content="@yield('meta_description', 'Ön muhasebe, barkodlu hızlı satış, adisyon takip, üretim, teknik servis, tekstil yönetimi ve GİB uyumlu e-dönüşüm çözümleri.')">
     <meta property="og:url" content="{{ $canonicalUrl ?? url()->current() }}">
-    <meta property="og:image" content="{{ asset('images/atia-logo.png') }}">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="{{ asset('images/atia-og.png') }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ATİA Yazılım | Ticari Yazılımlar ve GİB E-Dönüşüm">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ asset('images/atia-og.png') }}">
+    <meta name="geo.region" content="TR-59">
+    <meta name="geo.placename" content="Çorlu, Tekirdağ">
+    <meta name="geo.position" content="{{ $company['geo']['lat'] }};{{ $company['geo']['lng'] }}">
+    <meta name="ICBM" content="{{ $company['geo']['lat'] }}, {{ $company['geo']['lng'] }}">
     <meta name="theme-color" content="#08192c">
     <link rel="icon" type="image/png" href="{{ asset('images/atia-icon.png') }}">
+    @php
+        $schemaPayload = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => ['LocalBusiness', 'SoftwareCompany'],
+                    '@id' => url('/') . '#business',
+                    'name' => 'ATİA Yazılım (Aksiyon Bilişim)',
+                    'legalName' => $company['legal_name'],
+                    'url' => url('/'),
+                    'logo' => asset('images/atia-logo.png'),
+                    'image' => asset('images/atia-og.png'),
+                    'telephone' => '+90-212-909-4956',
+                    'email' => $company['email'],
+                    'hasMap' => $company['maps_url'],
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => 'Şeyh Sinan, Hacı Salih Sk. 8B',
+                        'addressLocality' => 'Çorlu',
+                        'addressRegion' => 'Tekirdağ',
+                        'postalCode' => '59850',
+                        'addressCountry' => 'TR',
+                    ],
+                    'geo' => [
+                        '@type' => 'GeoCoordinates',
+                        'latitude' => (float) $company['geo']['lat'],
+                        'longitude' => (float) $company['geo']['lng'],
+                    ],
+                    'openingHoursSpecification' => [
+                        [
+                            '@type' => 'OpeningHoursSpecification',
+                            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                            'opens' => '09:00',
+                            'closes' => '18:00',
+                        ],
+                    ],
+                ],
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($schemaPayload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -267,8 +317,11 @@
                     <p class="text-sm font-bold text-atia-400 tabular-nums">
                         <a href="{{ $company['phone_href'] }}" class="hover:text-atia-300 transition-colors">{{ $company['phone_display'] }}</a>
                     </p>
+                    <p class="text-xs text-ink-secondary leading-relaxed">
+                        <a href="{{ $company['maps_url'] }}" target="_blank" rel="noopener noreferrer" class="hover:text-atia-300 underline decoration-surface-border underline-offset-4 transition-colors">{{ $company['address'] }}</a>
+                    </p>
                     <p class="text-xs text-ink-secondary">
-                        {{ $company['address'] }} • <a href="mailto:{{ $company['email'] }}" class="hover:text-atia-300">{{ $company['email'] }}</a>
+                        <a href="mailto:{{ $company['email'] }}" class="hover:text-atia-300 transition-colors">{{ $company['email'] }}</a>
                     </p>
                 </div>
 
