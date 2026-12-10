@@ -30,8 +30,15 @@ foreach (['donanim-satisi', 'bulut-yedekleme', 'internet-guvenligi', 'paygo-odem
 
 // Demo & İletişim
 Route::get('/demo', [PageController::class, 'demo'])->name('demo');
-Route::post('/demo', [PageController::class, 'submitDemo'])->name('demo.submit');
-Route::post('/iletisim', [PageController::class, 'submitContact'])->name('contact.submit');
+Route::post('/demo', [PageController::class, 'submitDemo'])
+    ->middleware('throttle:5,1')
+    ->name('demo.submit');
+Route::post('/iletisim', [PageController::class, 'submitContact'])
+    ->middleware('throttle:5,1')
+    ->name('contact.submit');
+
+// SEO Site Haritası
+Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
 
 // Kurumsal ve Destek
 foreach ([
