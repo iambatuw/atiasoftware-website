@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Sayfa Bulunamadı | ATİA Yazılım')
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
     <section class="py-20 sm:py-28 bg-surface-canvas">
