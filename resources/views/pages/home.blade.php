@@ -437,11 +437,11 @@
                                     </div>
                                     <div class="mt-1.5 text-xl font-extrabold text-ink">{{ $step['panel_title'] }}</div>
                                 </div>
-                                <div class="py-6 space-y-3">
+                                <div class="divide-y divide-surface-border/80">
                                     @foreach($step['rows'] as $row)
-                                        <div data-story-row class="flex items-center justify-between rounded-xl bg-surface-canvas px-4 py-3.5 border border-surface-border/60">
+                                        <div data-story-row class="flex items-center justify-between gap-4 py-4">
                                             <span class="text-sm text-ink-secondary">{{ $row['label'] }}</span>
-                                            <span class="text-sm font-bold text-ink">{{ $row['value'] }}</span>
+                                            <span class="text-sm font-bold text-ink text-right">{{ $row['value'] }}</span>
                                         </div>
                                     @endforeach
                                 </div>
