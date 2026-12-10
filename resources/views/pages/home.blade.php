@@ -166,7 +166,7 @@
 
     {{-- 1. Bölüm: Sola Hizalı Asimetrik Hero ve Çoklu Cihaz Vitrini --}}
     <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
-        <div class="pointer-events-none absolute inset-x-0 -top-24 h-[520px] bg-[radial-gradient(ellipse_65%_50%_at_30%_0%,rgba(15,124,194,0.08),transparent_70%)]" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-x-0 -top-24 h-[520px] bg-[radial-gradient(ellipse_65%_50%_at_30%_0%,rgba(34,141,205,0.09),transparent_70%)]" aria-hidden="true"></div>
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 {{-- Sol Sütun: Başlık, Açıklama ve Aksiyonlar --}}
