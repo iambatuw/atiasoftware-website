@@ -76,12 +76,12 @@ npm run build
 php artisan test tests/Feature/WebsitePagesTest.php
 ```
 
-- `tests/Feature/WebsitePagesTest.php` tüm ana rotaların HTTP 200 döndürdüğünü, güncel telefon numarasını (`+90 (212) 909 49 56`) içerdiğini ve `/demo` ile `/iletisim` formlarının doğrulama/kayıt adımlarını test eder.
+- `tests/Feature/WebsitePagesTest.php` tüm ana rotaların HTTP 200 döndürdüğünü, güncel telefon numarasını (`+90 (282) 654 23 93`) içerdiğini ve `/demo` ile `/iletisim` formlarının doğrulama/kayıt adımlarını test eder.
 
 ---
 
 ## İletişim Bilgileri
 
-- **Telefon:** `+90 (212) 909 49 56`
+- **Telefon:** `+90 (282) 654 23 93`
 - **E-Posta:** `info@atiasoft.net`
 - **Merkez Ofis:** Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ
