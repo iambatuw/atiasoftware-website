@@ -51,6 +51,10 @@
         text-wrap: balance;
     }
 
+    h1, h2 {
+        font-weight: 800;
+    }
+
     p {
         text-wrap: pretty;
     }
@@ -80,8 +84,8 @@
 .display-hero {
     font-size: clamp(2.15rem, 3.6vw, 3.25rem);
     line-height: 1.08;
-    letter-spacing: -0.028em;
-    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-weight: 800;
     overflow-wrap: break-word;
     min-width: 0;
 }
@@ -89,8 +93,8 @@
 .display-section {
     font-size: clamp(1.75rem, 3vw, 2.45rem);
     line-height: 1.15;
-    letter-spacing: -0.022em;
-    font-weight: 700;
+    letter-spacing: -0.024em;
+    font-weight: 800;
     overflow-wrap: break-word;
     min-width: 0;
 }
