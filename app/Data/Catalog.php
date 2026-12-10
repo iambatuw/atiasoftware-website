@@ -18,7 +18,178 @@ class Catalog
             'lng' => '27.800036',
         ],
         'founded_year' => 2003,
+        'service_areas' => [
+            'Çorlu',
+            'Tekirdağ',
+            'Çerkezköy',
+            'Ergene',
+            'Kapaklı',
+            'Süleymanpaşa',
+            'Silivri',
+            'İstanbul',
+            'Trakya',
+            'Türkiye',
+        ],
     ];
+
+    /**
+     * Ana sayfa için görünür SSS ve Schema.org FAQPage veri kaynağı.
+     */
+    public static function homeFaqs(): array
+    {
+        return [
+            [
+                'q' => 'ATİA Ön Muhasebe ve Hızlı Satış yazılımları hangi bölgelerde kurulum ve destek sunuyor?',
+                'a' => 'ATİA Yazılım (Aksiyon Bilişim), Çorlu/Tekirdağ merkez ofisinden Çorlu, Tekirdağ, Çerkezköy, Ergene, Trakya ve İstanbul başta olmak üzere Türkiye genelindeki işletmelere yerinde kurulum ve anlık uzaktan teknik destek sunmaktadır.',
+            ],
+            [
+                'q' => 'Mali Mühür, E-Fatura, E-Arşiv ve E-İmza süreçlerini tek yerden yönetebilir miyim?',
+                'a' => 'Evet. Mali Mühür ve E-İmza başvuru-kurulum yönlendirmesinden GİB uyumlu E-Fatura, E-Arşiv, E-İrsaliye ve E-Defter entegrasyonuna kadar tüm süreç ATİA Ön Muhasebe içinde tek ekrandan yönetilir.',
+            ],
+            [
+                'q' => 'İnternet kesildiğinde Hızlı Satış POS ve barkodlu terazi sistemi çalışmaya devam eder mi?',
+                'a' => 'Evet. ATİA Hızlı Satış yerel veritabanı koruması sayesinde internet bağlantısı kesilse dahi kasa satışları, ÖKC haberleşmesi ve barkodlu terazi okumaları duraksamadan devam eder; bağlantı geldiğinde otomatik senkronize olur.',
+            ],
+            [
+                'q' => 'Restoran adisyon, üretim, teknik servis veya tekstil yönetimi modülleri sonradan eklenebilir mi?',
+                'a' => 'Evet. Modüler yapı sayesinde ön muhasebe ile başlayabilir; işiniz büyüdükçe Hızlı Satış, Adisyon Takip, Teknik Servis, Üretim/MRP veya Tekstil Yönetimi modüllerini mevcut verilerinizi kaybetmeden sisteme ekleyebilirsiniz.',
+            ],
+        ];
+    }
+
+    /**
+     * Ürün veya çözüm sayfaları için bölgesel kapsama ve SEO sinyali üretir.
+     */
+    public static function productSeo(array $product): array
+    {
+        $map = [
+            'on-muhasebe' => [
+                'title' => 'Ön Muhasebe Programı — Çorlu, Tekirdağ, İstanbul | ATİA',
+                'description' => 'Çorlu, Tekirdağ ve İstanbul başta olmak üzere Türkiye geneli KOBİ ve işletmeler için cari, stok, kasa, banka ve GİB E-Fatura uyumlu ATİA Ön Muhasebe.',
+                'keywords' => 'ön muhasebe programı, çorlu ön muhasebe, tekirdağ ön muhasebe, istanbul ön muhasebe, cari stok takip, e-fatura uyumlu muhasebe, atia yazılım',
+                'category' => 'BusinessApplication',
+                'faqs' => [
+                    ['q' => 'ATİA Ön Muhasebe Programı E-Fatura ve E-Arşiv ile uyumlu mu?', 'a' => 'Evet. Kestiğiniz satış faturalarını doğrudan GİB altyapısına E-Fatura veya E-Arşiv olarak iletir, gelen alış faturalarını otomatik stok ve cariye işler.'],
+                    ['q' => 'Çorlu, Tekirdağ ve İstanbul\'da yerinde eğitim ve kurulum yapılıyor mu?', 'a' => 'Evet. Çorlu merkez ekibimizle Tekirdağ, Trakya ve İstanbul bölgesinde yerinde kurulum, Türkiye genelinde ise aynı gün uzaktan destek sağlıyoruz.'],
+                ],
+            ],
+            'hizli-satis' => [
+                'title' => 'Hızlı Satış & Barkod POS — Çorlu, Tekirdağ, İstanbul | ATİA',
+                'description' => 'Market ve mağazalar için barkodlu terazi ve ÖKC uyumlu, çevrimdışı çalışan ATİA Hızlı Satış POS programı. Çorlu, Tekirdağ, İstanbul.',
+                'keywords' => 'hızlı satış programı, barkodlu satış sistemi, çorlu barkod sistemi, tekirdağ hızlı satış, istanbul market otomasyonu, terazi ökc uyumlu pos',
+                'category' => 'BusinessApplication',
+                'faqs' => [
+                    ['q' => 'CAS, Digi ve Bizerba barkodlu terazilerle tam uyumlu mu?', 'a' => 'Evet. Online ve offline barkodlu terazilere doğrudan fiyat/PLU gönderir, tartılan gramaj barkodunu kasada saniyeler içinde okur.'],
+                    ['q' => 'Yazarkasa ÖKC ve Paygo POS ile tutar gönderimi yapıyor mu?', 'a' => 'Evet. Kasa tutarı ÖKC ve Paygo ödeme terminallerine otomatik aktarılır; kasiyerin ikinci kez tutar girmesi gerekmez.'],
+                ],
+            ],
+            'adisyon-takip' => [
+                'title' => 'Restoran Adisyon ve Kafe Otomasyonu — Çorlu, Tekirdağ, İstanbul | ATİA',
+                'description' => 'Restoran, kafe ve pastaneler için masa planı, mutfak yazıcısı, Caller ID paket servis ve QR menü destekli ATİA Adisyon Sistemi. Çorlu, Tekirdağ, İstanbul kurulum.',
+                'keywords' => 'adisyon programı, restoran otomasyonu, kafe adisyon sistemi, çorlu adisyon programı, tekirdağ restoran yazılımı, caller id paket servis',
+                'category' => 'BusinessApplication',
+                'faqs' => [
+                    ['q' => 'Caller ID cihazı ile arayan müşteri adresini otomatik getirir mi?', 'a' => 'Evet. Telefon çaldığında kayıtlı müşterinin adı, son siparişleri ve teslimat adresi adisyon ekranında otomatik açılır.'],
+                    ['q' => 'Mutfak ve bar yazıcıları ayrı ayrı yönlendirilebilir mi?', 'a' => 'Evet. İçecek kalemleri bara, yemekler sıcak mutfağa eş zamanlı termal yazıcı çıktısı olarak gönderilir.'],
+                ],
+            ],
+            'uretim' => [
+                'title' => 'Üretim ve Maliyet Takip Programı (MRP) — Çorlu, Tekirdağ, İstanbul | ATİA',
+                'description' => 'Çorlu, Çerkezköy, Tekirdağ ve İstanbul sanayi işletmeleri için ürün reçetesi (BOM), iş emri, fason ve birim maliyet takip yazılımı.',
+                'keywords' => 'üretim takip programı, mrp yazılımı, çorlu üretim yazılımı, çerkezköy fabrika otomasyonu, ürün ağacı maliyetlendirme, fason takip',
+                'category' => 'BusinessApplication',
+                'faqs' => [
+                    ['q' => 'Çok seviyeli ürün ağacı (BOM) ve fire oranı tanımlanabilir mi?', 'a' => 'Evet. Yarı mamul ve ana mamul reçetelerinizi fire oranlarıyla tanımlayıp planlanan ile gerçekleşen maliyeti kıyaslayabilirsiniz.'],
+                    ['q' => 'Sipariş açıldığında hammadde ihtiyacını otomatik hesaplar mı?', 'a' => 'Evet. Mevcut depo stoğu ile iş emri ihtiyacını karşılaştırarak eksik hammaddeler için satınalma önerisi oluşturur.'],
+                ],
+            ],
+            'teknik-servis' => [
+                'title' => 'Teknik Servis Takip Programı — Çorlu, Tekirdağ, İstanbul | ATİA Yazılım',
+                'description' => 'Bilgisayar, telefon, kombi ve endüstriyel servisler için IMEI/seri no takibi, otomatik SMS ve yedek parça faturalandırma yazılımı. Çorlu, Tekirdağ, İstanbul.',
+                'keywords' => 'teknik servis programı, servis takip yazılımı, çorlu teknik servis otomasyonu, imei seri no takip, arıza kayıt programı',
+                'category' => 'BusinessApplication',
+                'faqs' => [
+                    ['q' => 'Cihaz tamir durumu değiştiğinde müşteriye otomatik SMS gider mi?', 'a' => 'Evet. Kabul, onay bekliyor ve teslime hazır aşamalarında müşteriye otomatik bilgilendirme SMS mesajı gönderilebilir.'],
+                    ['q' => 'Servis fişinde kullanılan yedek parçalar doğrudan faturaya dönüşür mü?', 'a' => 'Evet. Tek tıkla servis formunu satış faturasına veya E-Arşiv / E-Fatura belgesine dönüştürebilirsiniz.'],
+                ],
+            ],
+            'tekstil-yonetimi' => [
+                'title' => 'Tekstil ve Konfeksiyon Yönetim Programı — Çorlu, Tekirdağ, İstanbul | ATİA',
+                'description' => 'Tekirdağ, Çorlu, Ergene, Çerkezköy ve İstanbul tekstil üreticileri için renk-beden matrisi, fason atölye hakedişi ve barkodlu çeki listesi yazılımı.',
+                'keywords' => 'tekstil yönetim programı, konfeksiyon yazılımı, fason atölye takibi, çorlu tekstil yazılımı, ergene konfeksiyon programı, renk beden asorti',
+                'category' => 'BusinessApplication',
+                'faqs' => [
+                    ['q' => 'Renk, beden ve asorti kırılımları tek tablodan girilebilir mi?', 'a' => 'Evet. S-M-L-XL ve numara kırılımlı siparişleri matris ekranından saniyeler içinde stok ve üretime aktarabilirsiniz.'],
+                    ['q' => 'Fason atölye hakedişleri ve kesim-dikim fireleri izlenebilir mi?', 'a' => 'Evet. Dış atölyelere çıkan her parti adet ve kumaş topu bazında izlenir; dönüş adetlerine göre hakediş hesaplanır.'],
+                ],
+            ],
+        ];
+
+        return $map[$product['slug']] ?? [
+            'title' => $product['name'] . ' Programı — Çorlu, Tekirdağ, İstanbul | ATİA Yazılım',
+            'description' => $product['summary'],
+            'keywords' => mb_strtolower($product['name']) . ', atia yazılım, çorlu, tekirdağ, istanbul',
+            'category' => 'BusinessApplication',
+            'faqs' => [],
+        ];
+    }
+
+    /**
+     * E-Dönüşüm detay sayfaları için SEO başlık, açıklama ve SSS verisi döndürür.
+     */
+    public static function eTransformationSeo(array $item): array
+    {
+        $slug = $item['slug'];
+        if ($slug === 'mali-muhur') {
+            return [
+                'title' => 'Mali Mühür Başvuru ve Kurulum | Çorlu, Tekirdağ, İstanbul — ATİA',
+                'description' => 'Çorlu, Tekirdağ ve İstanbul firmaları için TÜBİTAK Kamu SM uyumlu Mali Mühür başvurusu, kart okuyucu kurulumu ve GİB E-Fatura aktivasyonu.',
+                'keywords' => 'mali mühür, mali mühür başvurusu, çorlu mali mühür, tekirdağ mali mühür, istanbul mali mühür kurulumu, tübitak kamu sm mali mühür, e-fatura mali mühür',
+                'faqs' => [
+                    ['q' => 'Mali Mühür nedir ve kimler almak zorundadır?', 'a' => 'Mali Mühür, tüzel kişilerin (Limited, Anonim şirketler vb.) E-Fatura, E-İrsaliye ve E-Defter belgelerini yasal olarak imzalayıp onaylaması için TÜBİTAK Kamu SM tarafından üretilen kurumsal elektronik kaşedir.'],
+                    ['q' => 'Çorlu, Tekirdağ ve İstanbul\'daki firmalar için Mali Mühür kurulum desteği veriyor musunuz?', 'a' => 'Evet. Başvuru aşamasından USB kart okuyucu sürücü kurulumuna, PIN oluşturma ve GİB E-Fatura / ATİA Ön Muhasebe aktivasyonuna kadar uçtan uca teknik destek sağlıyoruz.'],
+                ],
+            ];
+        }
+
+        return [
+            'title' => $item['name'] . ' Çözümü — Çorlu, Tekirdağ, İstanbul | ATİA E-Dönüşüm',
+            'description' => $item['summary'] . ' Çorlu, Tekirdağ, İstanbul ve Türkiye geneli GİB uyumlu kurulum ve aktivasyon desteği.',
+            'keywords' => mb_strtolower($item['name']) . ', çorlu ' . mb_strtolower($item['name']) . ', tekirdağ ' . mb_strtolower($item['name']) . ', istanbul e-dönüşüm, gib uyumlu, atia yazılım',
+            'faqs' => [
+                [
+                    'q' => $item['name'] . ' ATİA Ön Muhasebe ile entegre çalışıyor mu?',
+                    'a' => 'Evet. ' . $item['name'] . ' süreçleriniz ATİA ticari yazılımları içinde tek panelden yönetilir; ayrıca muhasebe ve cari kartlarınızla tam senkronize olur.',
+                ],
+                [
+                    'q' => 'Kurulum ve geçiş işlemleri ne kadar sürer?',
+                    'a' => 'Mali Mühür veya E-İmza hazırlığı tamamlandıktan sonra aynı gün içinde GİB aktivasyonu ve canlı kullanım eğitimi tamamlanır.',
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Çözüm sayfaları için SEO ve SSS verisi döndürür.
+     */
+    public static function solutionSeo(array $solution): array
+    {
+        return [
+            'title' => $solution['name'] . ' — Çorlu, Tekirdağ, İstanbul | ATİA',
+            'description' => $solution['headline'] . ' Çorlu, Tekirdağ ve İstanbul başta olmak üzere Türkiye geneli kurulum ve teknik destek.',
+            'keywords' => mb_strtolower($solution['name']) . ', çorlu ' . mb_strtolower($solution['name']) . ', tekirdağ, istanbul, atia yazılım',
+            'faqs' => [
+                [
+                    'q' => $solution['name'] . ' için kurulum ve satış sonrası destek veriyor musunuz?',
+                    'a' => 'Evet. Çorlu, Tekirdağ, Çerkezköy, Ergene ve İstanbul çevresinde yerinde kurulum, Türkiye genelinde ise kesintisiz uzaktan teknik destek sağlıyoruz.',
+                ],
+                [
+                    'q' => 'Mevcut ATİA yazılımlarıyla tam uyumlu çalışır mı?',
+                    'a' => 'Evet. Sunduğumuz tüm donanım, yedekleme, güvenlik duvarı ve Paygo ödeme sistemleri ATİA yazılımlarıyla birebir test edilmiş olarak teslim edilir.',
+                ],
+            ],
+        ];
+    }
 
     /**
      * Kuruluş yılından güncel yıla kadar dinamik telif hakkı yıl aralığını döndürür.
@@ -369,6 +540,13 @@ class Catalog
                 'headline' => 'Islak imza ile aynı hukuki geçerliliğe sahip dijital imza.',
                 'summary' => 'E-Devlet, MERSİS, UYAP, EKAP ve e-dönüşüm işlemleriniz için 1, 2 ve 3 yıllık nitelikli elektronik sertifika temini.',
                 'benefits' => ['Aynı gün hızlı aktivasyon ve kurulum desteği', 'Tüm kamu portallarıyla %100 uyumluluk', 'USB token ve sürücü kurulum yardımı'],
+            ],
+            'mali-muhur' => [
+                'slug' => 'mali-muhur',
+                'name' => 'Mali Mühür',
+                'headline' => 'Şirketinizin E-Fatura ve E-Defter işlemlerinde resmi dijital kaşesi.',
+                'summary' => 'Limited ve Anonim şirketler için TÜBİTAK Kamu SM uyumlu Mali Mühür başvuru danışmanlığı, USB kart okuyucu sürücü kurulumu ve GİB E-Fatura aktivasyonu.',
+                'benefits' => ['Mali Mühür başvuru ve PIN oluşturma sürecinde rehberlik', 'USB akıllı kart sürücüleri ve Java/AKİS kurulum desteği', 'GİB E-Fatura, E-Arşiv ve E-Defter portallarına sorunsuz aktivasyon'],
             ],
             'e-bordro' => [
                 'slug' => 'e-bordro',
