@@ -6,7 +6,8 @@
 @section('content')
     @php
         $company = \App\Data\Catalog::COMPANY;
-        $selectedProduct = old('product', request('urun', 'on-muhasebe'));
+        $requestedProduct = is_string(request('urun')) ? request('urun') : 'on-muhasebe';
+        $selectedProduct = old('product', $requestedProduct);
     @endphp
 
     <section class="bg-gradient-to-b from-[#0C243E] to-surface-canvas py-12 sm:py-20">
