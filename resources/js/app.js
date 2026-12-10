@@ -611,6 +611,15 @@ function initHeroShowcaseAutoplay() {
                     );
                 }
 
+                const visualItems = panel.querySelectorAll('.hero-visual-item');
+                if (visualItems.length) {
+                    gsap.fromTo(
+                        visualItems,
+                        { autoAlpha: 0, y: 8 },
+                        { autoAlpha: 1, y: 0, duration: 0.36, stagger: 0.05, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
+                    );
+                }
+
                 const rows = panel.querySelectorAll('.hero-feed-row');
                 if (rows.length) {
                     gsap.fromTo(
@@ -623,12 +632,6 @@ function initHeroShowcaseAutoplay() {
         });
     };
 
-    tabs.forEach((btn, idx) => {
-        btn.addEventListener('click', () => {
-            activate(idx, true);
-        });
-    });
-
     const startCycle = () => {
         if (timer) return;
         timer = window.setInterval(() => {
@@ -637,6 +640,17 @@ function initHeroShowcaseAutoplay() {
             }
         }, 3200);
     };
+
+    tabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+            if (timer) {
+                window.clearInterval(timer);
+                timer = null;
+            }
+            activate(idx, true);
+            startCycle();
+        });
+    });
 
     showcase.addEventListener('mouseenter', () => { paused = true; });
     showcase.addEventListener('mouseleave', () => { paused = false; });
