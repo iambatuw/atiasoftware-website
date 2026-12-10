@@ -1,7 +1,41 @@
 @extends('layouts.app')
 
-@section('title', $page['title'] . ' | ATİA Yazılım')
-@section('meta_description', $page['subtitle'])
+@php
+    $slug = $page['slug'];
+    $pageType = match ($slug) {
+        'hakkimizda' => 'AboutPage',
+        'iletisim' => 'ContactPage',
+        default => 'WebPage',
+    };
+
+    $corpSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => $pageType,
+                'name' => $page['title'] . ' | ATİA Yazılım',
+                'description' => $page['subtitle'] . ' Çorlu, Tekirdağ, İstanbul ve Türkiye geneli hizmet.',
+                'url' => route('page.' . $slug),
+                'about' => ['@id' => url('/') . '#business'],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Ana Sayfa', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => $page['title'], 'item' => route('page.' . $slug)],
+                ],
+            ],
+        ],
+    ];
+@endphp
+
+@section('title', $page['title'] . ' — Çorlu, Tekirdağ, İstanbul | ATİA Yazılım')
+@section('meta_description', $page['subtitle'] . ' Çorlu, Tekirdağ, İstanbul ve Türkiye geneli destek.')
+@section('meta_keywords', mb_strtolower($page['title']) . ', atia yazılım, aksiyon bilişim çorlu, tekirdağ yazılım firması, istanbul ön muhasebe, mali mühür destek')
+
+@push('structured_data')
+    <script type="application/ld+json">{!! json_encode($corpSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+@endpush
 
 @section('content')
     @php
@@ -30,7 +64,7 @@
                             <strong class="text-ink">ATİA Yazılım</strong>, 2003 yılından bu yana {{ $company['legal_name'] }} bünyesinde ticari yazılım, barkod otomasyonu, üretim takibi ve e-dönüşüm çözümleri geliştiren teknoloji firmasıdır.
                         </p>
                         <p>
-                            Çorlu merkezli ekibimizle Türkiye genelindeki KOBİ'lere, perakende mağazalarına, restoranlara, teknik servislere ve tekstil üreticilerine saha gerçeklerine uygun, hızlı ve uzun ömürlü yazılımlar sunuyoruz.
+                            Çorlu/Tekirdağ merkezli ekibimizle Çerkezköy, Ergene, Kapaklı, Trakya ve İstanbul başta olmak üzere Türkiye genelindeki KOBİ'lere, perakende mağazalarına, restoranlara, teknik servislere ve tekstil üreticilerine saha gerçeklerine uygun, hızlı ve uzun ömürlü yazılımlar sunuyoruz.
                         </p>
                         <p>
                             Satış sonrası teknik destek, donanım kurulumu ve mevzuat güncellemelerinde işletmelerin tek muhatapla çözüm üretmesini hedefliyoruz.
@@ -259,8 +293,8 @@
                             <h2 class="mt-1.5 text-lg font-bold text-ink">E-İmza & Mali Mühür Sürücüleri</h2>
                             <p class="mt-2 text-sm text-ink-secondary leading-relaxed">USB token ve akıllı kart okuyucu kurulum adımları ile sürücü doğrulaması için kurulum rehberine göz atın.</p>
                         </div>
-                        <a href="{{ route('page.dokumantasyon') }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-xl border border-surface-border bg-surface-canvas px-4 py-2.5 text-sm font-semibold text-ink hover:bg-atia-100 transition-colors">
-                            Kurulum Rehberi
+                        <a href="{{ route('edonusum.show', 'mali-muhur') }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-xl border border-surface-border bg-surface-canvas px-4 py-2.5 text-sm font-semibold text-ink hover:bg-atia-100 transition-colors">
+                            Mali Mühür Kurulum Rehberi
                         </a>
                     </div>
                 </div>
