@@ -1,0 +1,50 @@
+# ATİA Yazılım (Aksiyon Bilişim)
+
+> ATİA Yazılım, 2003 yılından bu yana Çorlu/Tekirdağ merkezli olarak Çorlu, Tekirdağ, Çerkezköy, Ergene, Trakya, İstanbul ve tüm Türkiye genelinde ön muhasebe, hızlı satış POS, restoran adisyon, üretim/MRP, teknik servis, tekstil yönetimi, donanım satışı, Mali Mühür ve GİB uyumlu e-dönüşüm çözümleri geliştiren ticari yazılım firmasıdır.
+
+- Resmi Unvan: Aksiyon Bilişim İletişim Özel Eğitim ve Mimarlık Hizmetleri San. Tic. Ltd. Şti.
+- Marka Adı: ATİA Yazılım / ATİA
+- Adres: Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ, Türkiye
+- Telefon: +90 (212) 909 49 56
+- E-Posta: info@atiasoft.net
+- Hizmet Bölgeleri: Çorlu, Tekirdağ, Ergene, Çerkezköy, Kapaklı, Süleymanpaşa, Silivri, İstanbul ve tüm Türkiye (yerinde kurulum + uzaktan destek)
+- Ayrıntılı Bilgi Dosyası: [ATİA Tam Ürün ve Hizmet Özeti](/llms-full.txt)
+
+## Ticari Yazılım Modülleri
+
+- [Ön Muhasebe Programı](/urunler/on-muhasebe): Cari hesap, stok, çoklu depo, kasa, banka, çek/senet ve GİB E-Fatura entegrasyonlu ön muhasebe yazılımı.
+- [Hızlı Satış ve Barkodlu POS Programı](/urunler/hizli-satis): Market, şarküteri ve mağazalar için barkodlu terazi, yeni nesil ÖKC / Paygo POS uyumlu, internet kesilse bile çevrimdışı çalışan satış sistemi.
+- [Adisyon Takip ve Restoran Otomasyonu](/urunler/adisyon-takip): Restoran, kafe ve pastaneler için masa planı, mutfak/bar yazıcısı, QR menü ve Caller ID destekli paket servis yazılımı.
+- [Üretim ve MRP Programı](/urunler/uretim): İmalat ve fabrika işletmeleri için çok seviyeli ürün ağacı (BOM), iş emri, fason ve birim maliyet takip modülü.
+- [Teknik Servis Programı](/urunler/teknik-servis): Seri no / IMEI bazlı cihaz kabulü, otomatik SMS bilgilendirme, garanti takibi ve yedek parça faturalandırma yazılımı.
+- [Tekstil Yönetimi Programı](/urunler/tekstil-yonetimi): Konfeksiyon ve tekstil firmaları için renk-beden-asorti matrisi, fason atölye hakedişi ve barkodlu çeki listesi yönetimi.
+
+## E-Dönüşüm, Mali Mühür ve E-İmza Hizmetleri
+
+- [E-Dönüşüm Çözümleri Ana Sayfası](/e-donusum): GİB uyumlu tüm elektronik belge ve imza çözümleri.
+- [Mali Mühür Başvuru ve Kurulumu](/e-donusum/mali-muhur): Limited ve Anonim şirketler için TÜBİTAK Kamu SM Mali Mühür başvurusu, kart okuyucu sürücü kurulumu ve E-Fatura/E-Defter aktivasyonu.
+- [E-Fatura](/e-donusum/e-fatura): ATİA Ön Muhasebe içinde doğrudan GİB uyumlu E-Fatura kesme, alma ve 10 yıl dijital arşivleme.
+- [E-Arşiv Fatura](/e-donusum/e-arsiv-fatura): Son tüketici ve e-fatura dışı alıcılara e-posta/SMS destekli hızlı E-Arşiv fatura.
+- [E-İrsaliye](/e-donusum/e-irsaliye): Sevkiyatlarda QR kodlu dijital irsaliye ve tek tuşla faturalama.
+- [E-Defter](/e-donusum/e-defter): Mali Mühür veya E-İmza ile GİB Yevmiye ve Kebir berat gönderimi.
+- [E-İmza](/e-donusum/e-imza): 1, 2 ve 3 yıllık nitelikli elektronik imza temini ve USB token kurulumu.
+- [KEP (Kayıtlı Elektronik Posta)](/e-donusum/kep): Resmi tebligatlar için zaman damgalı KEP hesabı.
+- [E-Mutabakat](/e-donusum/e-mutabakat): Toplu BA/BS ve cari ekstre mutabakatı.
+- [E-SMM](/e-donusum/e-smm): Avukat, doktor, mimar ve mali müşavirler için E-Serbest Meslek Makbuzu.
+- [E-Müstahsil](/e-donusum/e-mustahsil): Çiftçi ve müstahsil alımlarında stopaj hesaplamalı dijital makbuz.
+- [Personel Teşvik Sistemi](/e-donusum/personel-tesvik-sistemi): SGK istihdam teşvik analizi ve maliyet optimizasyonu.
+
+## Donanım ve BT Altyapı Çözümleri
+
+- [Donanım Satışı](/cozumler/donanim-satisi): Dokunmatik POS bilgisayarlar, barkod okuyucular, fiş/etiket yazıcılar ve barkodlu teraziler.
+- [Paygo Ödeme Sistemleri](/cozumler/paygo-odeme-sistemleri): Kasadan POS'a otomatik tutar aktaran yeni nesil ÖKC çözümleri.
+- [Bulut Yedekleme](/cozumler/bulut-yedekleme): Muhasebe veritabanları için otomatik şifreli bulut yedekleme.
+- [Mikrotik & Ağ Güvenliği](/cozumler/internet-guvenligi): Çoklu şube VPN, 5651 kanunu loglama ve siber güvenlik çözümleri.
+
+## Kurumsal ve İletişim
+
+- [Ücretsiz Demo Talebi](/demo): Çorlu, Tekirdağ, İstanbul yerinde veya Türkiye geneli online canlı demo randevusu.
+- [İletişim ve Adres Bilgileri](/iletisim): +90 (212) 909 49 56 | Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ.
+- [Hakkımızda](/hakkimizda): 2003'ten bugüne ATİA Yazılım hikayesi.
+- [ATİA Bayisi Olun](/atia-bayisi-olun): Trakya, İstanbul ve Türkiye geneli bayilik başvurusu.
+- [Dokümantasyon ve Yardım](/dokumantasyon): Kurulum, E-Fatura ve Mali Mühür rehberleri.
