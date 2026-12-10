@@ -12,6 +12,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'ATİA Yazılım | Ticari Yazılımlar ve E-Dönüşüm Çözümleri')</title>
     <meta name="description" content="@yield('meta_description', 'Ön muhasebe, barkodlu hızlı satış, adisyon takip, üretim, teknik servis, tekstil yönetimi ve GİB uyumlu e-dönüşüm çözümleri.')">
+    <link rel="canonical" href="{{ $canonicalUrl ?? url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="ATİA Yazılım">
+    <meta property="og:title" content="@yield('title', 'ATİA Yazılım | Ticari Yazılımlar ve E-Dönüşüm Çözümleri')">
+    <meta property="og:description" content="@yield('meta_description', 'Ön muhasebe, barkodlu hızlı satış, adisyon takip, üretim, teknik servis, tekstil yönetimi ve GİB uyumlu e-dönüşüm çözümleri.')">
+    <meta property="og:url" content="{{ $canonicalUrl ?? url()->current() }}">
+    <meta property="og:image" content="{{ asset('images/atia-logo.png') }}">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#08192c">
     <link rel="icon" type="image/png" href="{{ asset('images/atia-icon.png') }}">
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
