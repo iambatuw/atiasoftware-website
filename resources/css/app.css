@@ -8,30 +8,30 @@
 @theme {
     --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-    /* ATİA Gece Mavisi ve Derin Lacivert Koyu Tema Tokenları */
-    --color-atia-50: #071524;
-    --color-atia-100: #153352;
-    --color-atia-200: #1e466e;
+    /* ATİA Yumuşak Kırık Beyaz ve Kurumsal Mavi Tema Tokenları */
+    --color-atia-50: #f2f7fc;
+    --color-atia-100: #e3effb;
+    --color-atia-200: #c7e0f7;
     --color-atia-300: #7cc4f8;
-    --color-atia-400: #4fb2ee;
-    --color-atia-500: #1b85c4;
-    --color-atia-600: #0d6da8;
-    --color-atia-700: #0a588a;
-    --color-atia-800: #0b2239;
-    --color-atia-900: #05111e;
+    --color-atia-400: #38a3e8;
+    --color-atia-500: #0f7cc2;
+    --color-atia-600: #0b66a3;
+    --color-atia-700: #085082;
+    --color-atia-800: #0f2942;
+    --color-atia-900: #0b1e33;
 
-    --color-ink: #ebf3fc;
-    --color-ink-secondary: #9db6d1;
-    --color-surface-canvas: #08192c;
-    --color-surface-soft: #0d2238;
-    --color-surface-bright: #0c2035;
-    --color-surface-card: #112a45;
-    --color-surface-border: #1e4066;
+    --color-ink: #0f2238;
+    --color-ink-secondary: #445a73;
+    --color-surface-canvas: #f3f6fa;
+    --color-surface-soft: #ebf0f6;
+    --color-surface-bright: #f7f9fc;
+    --color-surface-card: #fafbfd;
+    --color-surface-border: #d0dce8;
 }
 
 @layer base {
     html {
-        color-scheme: dark;
+        color-scheme: light;
         scroll-behavior: smooth;
         overflow-x: clip;
         -webkit-font-smoothing: antialiased;
@@ -60,12 +60,12 @@
     }
 
     ::selection {
-        background-color: #1e466e;
-        color: #ebf3fc;
+        background-color: #c7e0f7;
+        color: #0f2238;
     }
 
     :focus-visible {
-        outline: 2px solid var(--color-atia-400);
+        outline: 2px solid var(--color-atia-600);
         outline-offset: 3px;
         border-radius: 6px;
     }
@@ -73,7 +73,7 @@
     input,
     textarea,
     select {
-        caret-color: var(--color-atia-400);
+        caret-color: var(--color-atia-600);
     }
 
     .tabular-nums {
@@ -99,11 +99,11 @@
     min-width: 0;
 }
 
-/* Yüzen koyu cam hap gezinme çubuğu */
+/* Yüzen buzlu cam hap gezinme çubuğu */
 .nav-pill-glass {
-    background-color: rgba(11, 31, 52, 0.84);
-    backdrop-filter: saturate(170%) blur(18px);
-    -webkit-backdrop-filter: saturate(170%) blur(18px);
+    background-color: rgba(250, 251, 253, 0.85);
+    backdrop-filter: saturate(160%) blur(16px);
+    -webkit-backdrop-filter: saturate(160%) blur(16px);
     transition:
         background-color 220ms ease,
         border-color 220ms ease,
@@ -111,9 +111,9 @@
 }
 
 .nav-pill-glass.nav-pill-scrolled {
-    background-color: rgba(7, 21, 36, 0.94);
-    border-color: rgba(79, 178, 238, 0.32);
-    box-shadow: 0 18px 40px -12px rgba(2, 10, 20, 0.65);
+    background-color: rgba(250, 251, 253, 0.96);
+    border-color: rgba(15, 124, 194, 0.28);
+    box-shadow: 0 14px 32px -12px rgba(15, 34, 56, 0.14);
 }
 
 /* Masaüstü açılır menülerinde tetikleyici ile panel arası geçiş boşluğunu kapatır */
@@ -131,7 +131,7 @@
 }
 
 [data-dropdown-trigger][aria-expanded='true'] {
-    background-color: rgba(21, 51, 82, 0.85);
+    background-color: rgba(227, 239, 251, 0.9);
     color: var(--color-ink);
 }
 
@@ -139,41 +139,11 @@
     transform: rotate(180deg);
 }
 
-.scroll-progress-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--color-atia-500), var(--color-atia-300));
-    transform: scaleX(0);
-    transform-origin: left center;
-    z-index: 60;
-    pointer-events: none;
-    will-change: transform;
-}
-
 .hero-stage-motion,
 .float-pos,
 .float-companion,
 .hero-bar {
     will-change: transform;
-}
-
-.hero-bar {
-    transition:
-        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-        filter 180ms ease;
-}
-
-.hero-bar:hover {
-    transform: scaleY(1.08);
-    filter: brightness(1.16);
-}
-
-/* Koyu gece mavisi zeminde ATİA logosunun parlaklığını dengeler */
-.atia-brand-mark {
-    filter: brightness(1.32) saturate(1.08);
 }
 
 .rail-scroll {
@@ -209,33 +179,33 @@
 }
 
 .atia-card {
-    background: linear-gradient(180deg, rgba(20, 48, 78, 0.85) 0%, rgba(14, 34, 58, 0.96) 100%);
+    background: linear-gradient(180deg, #fafbfd 0%, #f5f8fc 100%);
     border: 1px solid var(--color-surface-border);
     border-radius: 18px;
     box-shadow:
-        inset 0 1px 0 rgba(124, 196, 248, 0.12),
-        0 14px 32px -14px rgba(2, 10, 20, 0.45);
+        0 1px 2px rgba(15, 34, 56, 0.04),
+        0 10px 26px -16px rgba(15, 34, 56, 0.12);
     transition:
         border-color 220ms ease,
         box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .atia-card:hover {
-    border-color: #4fb2ee;
+    border-color: var(--color-atia-400);
     box-shadow:
-        inset 0 1px 0 rgba(124, 196, 248, 0.26),
-        0 24px 48px -12px rgba(2, 10, 20, 0.68);
-    transform: translateY(-4px);
+        0 4px 10px rgba(15, 34, 56, 0.05),
+        0 18px 36px -14px rgba(15, 34, 56, 0.16);
+    transform: translateY(-2px);
 }
 
 .atia-panel {
-    background: linear-gradient(180deg, rgba(20, 48, 78, 0.86) 0%, rgba(13, 33, 56, 0.98) 100%);
-    border: 1px solid #224870;
+    background: linear-gradient(180deg, #fafbfd 0%, #f4f7fb 100%);
+    border: 1px solid var(--color-surface-border);
     border-radius: 22px;
     box-shadow:
-        inset 0 1px 0 rgba(124, 196, 248, 0.16),
-        0 22px 48px -16px rgba(2, 10, 20, 0.55);
+        0 1px 2px rgba(15, 34, 56, 0.04),
+        0 18px 38px -18px rgba(15, 34, 56, 0.12);
 }
 
 .atia-panel-row {
@@ -243,7 +213,7 @@
 }
 
 .atia-panel-row:hover {
-    background-color: rgba(21, 51, 82, 0.55);
+    background-color: rgba(227, 239, 251, 0.6);
 }
 
 .touch-target {
