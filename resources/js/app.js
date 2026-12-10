@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initModuleSwitcher();
     initWorkflowStory();
     initFaqAccordions();
+    initCopyButtons();
 });
 
 function initMotion() {
@@ -466,6 +467,25 @@ function initFaqAccordions() {
             }
             if (icon) {
                 icon.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(45deg)';
+            }
+        });
+    });
+}
+
+function initCopyButtons() {
+    document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const text = btn.getAttribute('data-copy-text');
+            if (!text || !navigator.clipboard) return;
+            try {
+                await navigator.clipboard.writeText(text);
+                const original = btn.textContent.trim();
+                btn.textContent = 'Kopyalandı';
+                setTimeout(() => {
+                    btn.textContent = original;
+                }, 1800);
+            } catch {
+                // Tarayıcı pano izni yoksa sessizce yoksay
             }
         });
     });
