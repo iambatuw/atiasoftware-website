@@ -84,4 +84,4 @@ php artisan test tests/Feature/WebsitePagesTest.php
 
 - **Telefon:** `+90 (212) 909 49 56`
 - **E-Posta:** `info@atiasoft.net`
-- **Merkez Ofis:** Hacı Salih Sk. No:6, 59850 Çorlu / Tekirdağ
+- **Merkez Ofis:** Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ
