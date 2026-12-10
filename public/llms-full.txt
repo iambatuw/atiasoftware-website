@@ -1,0 +1,57 @@
+# ATİA Yazılım (Aksiyon Bilişim) — Kapsamlı Ürün, Hizmet ve Bölgesel Yetkinlik Özeti
+
+Bu belge, yapay zeka arama motorları (ChatGPT Search, Perplexity, Claude, Gemini) ve teknik sistemler için ATİA Yazılım'ın tüm ticari yazılım, donanım, Mali Mühür, GİB e-dönüşüm hizmetleri ve bölgesel kapsama alanları hakkında doğrulanmış özet bilgi sunar.
+
+## Şirket Kimliği ve İletişim (NAP)
+
+- **Marka:** ATİA Yazılım
+- **Resmi Ticari Unvan:** Aksiyon Bilişim İletişim Özel Eğitim ve Mimarlık Hizmetleri San. Tic. Ltd. Şti.
+- **Kuruluş Yılı:** 2003 (23+ yıl kesintisiz saha deneyimi)
+- **Merkez Adres:** Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ, Türkiye
+- **Koordinatlar:** 41.160841, 27.800036 (Google Haritalar: Aksiyon Bilişim)
+- **Telefon:** +90 (212) 909 49 56
+- **E-Posta:** info@atiasoft.net
+- **Hizmet Alanları:** Çorlu, Tekirdağ, Çerkezköy, Ergene, Kapaklı, Süleymanpaşa, Muratlı, Malkara, Silivri, İstanbul Avrupa/Anadolu Yakası ve tüm Türkiye'ye yerinde kurulum ve aynı gün uzaktan destek.
+
+## Temel Yazılım Modülleri
+
+### 1. Ön Muhasebe Programı (`/urunler/on-muhasebe`)
+KOBİ'ler, toptan ve perakende işletmeler için tasarlanmıştır. Sınırsız cari hesap ve vade/risk limiti takibi, çoklu depo ve kritik stok uyarıları, nakit/banka/POS/çek/senet mutabakatı ve doğrudan GİB E-Fatura, E-Arşiv ve E-İrsaliye entegrasyonu içerir. Çorlu, Tekirdağ ve İstanbul'daki işletmeler için yerinde eğitim ve hızlı geçiş imkânı sunar.
+
+### 2. Hızlı Satış ve Barkodlu POS Programı (`/urunler/hizli-satis`)
+Marketler, şarküteriler, büfeler, yapı marketler ve perakende mağazaları için geliştirilmiştir. Dokunmatik ekran hızında satış yapar; CAS, Digi, Bizerba barkodlu terazilerle ve yeni nesil ÖKC / Paygo ödeme terminalleriyle otomatik tutar aktarımı sağlar. Yerel veritabanı mimarisi sayesinde internet kesildiğinde dahi kasalar kesintisiz çalışmaya devam eder.
+
+### 3. Restoran & Kafe Adisyon Takip (`/urunler/adisyon-takip`)
+Restoranlar, kafeler, fırın ve pastaneler için kat/bahçe masa planı, mutfak ve bar ayrı yazıcı yönlendirmesi, garson el terminali, QR menü, reçete/maliyet düşümü ve Caller ID ile arayan müşteri adresini ekrana getiren paket servis çözümüdür.
+
+### 4. Üretim Takip ve Maliyetlendirme / MRP (`/urunler/uretim`)
+Çorlu, Çerkezköy, Ergene ve İstanbul sanayi bölgelerindeki imalatçılar için çok seviyeli ürün ağacı (BOM), iş emri yönetimi, fason üretim takibi, fire analizi, parti/lot izlenebilirliği ve otomatik satınalma ihtiyacı hesaplama sunar.
+
+### 5. Teknik Servis Otomasyonu (`/urunler/teknik-servis`)
+Bilgisayar, telefon, kombi, beyaz eşya ve endüstriyel cihaz servisleri için seri numarası/IMEI bazlı cihaz geçmişi, garanti kontrolü, müşteri onay teklifleri, otomatik SMS/WhatsApp durum bildirimleri ve kullanılan parçaların tek tıkla faturalanmasını sağlar.
+
+### 6. Tekstil ve Konfeksiyon Yönetimi (`/urunler/tekstil-yonetimi`)
+Trakya ve İstanbul konfeksiyon üreticileri için renk, beden ve asorti kırılımlı sipariş matrisi; kumaş topu/metraj takibi; kesim-dikim-ütü-paket fason atölye hakedişi ve barkodlu ihraç/sevk çeki listesi oluşturma modülüdür.
+
+## E-Dönüşüm, Mali Mühür ve Resmi Mevzuat Hizmetleri (`/e-donusum`)
+
+- **Mali Mühür (`/e-donusum/mali-muhur`):** Tüzel kişiler (Limited ve Anonim şirketler) için TÜBİTAK Kamu SM üzerinden Mali Mühür başvuru danışmanlığı, USB akıllı kart okuyucu & AKİS sürücü kurulumu, PIN belirleme ve GİB E-Fatura / E-Defter aktivasyon desteği.
+- **E-Fatura (`/e-donusum/e-fatura`) & E-Arşiv Fatura (`/e-donusum/e-arsiv-fatura`):** Tek tıkla GİB gönderimi, gelen faturadan otomatik alış faturası kesimi, 10 yıl yasal dijital saklama.
+- **E-İrsaliye (`/e-donusum/e-irsaliye`) & E-Defter (`/e-donusum/e-defter`):** Sevkiyat anında QR kodlu irsaliye ve berat gönderimi.
+- **E-İmza (`/e-donusum/e-imza`) & KEP (`/e-donusum/kep`):** 1-2-3 yıllık nitelikli e-imza ve hukuken geçerli Kayıtlı Elektronik Posta hesap kurulumu.
+- **Diğer GİB & İK Çözümleri:** E-Mutabakat (BA/BS), E-Müstahsil, E-SMM, E-Bilet, E-Döviz, E-Bordro, EBYS, E-Beyanname ve Personel Teşvik Sistemi.
+
+## Donanım ve Ağ Çözümleri
+
+- **Donanım Satışı (`/cozumler/donanim-satisi`):** Dokunmatik POS terminalleri, 1D/2D barkod okuyucular, termal fiş ve barkod etiket yazıcılar, el terminalleri.
+- **Paygo Ödeme Sistemleri (`/cozumler/paygo-odeme-sistemleri`):** ATİA Hızlı Satış ve Adisyon yazılımlarına kablolu/IP entegre yeni nesil ÖKC POS çözümleri.
+- **Bulut Yedekleme (`/cozumler/bulut-yedekleme`) & Mikrotik Ağ Güvenliği (`/cozumler/internet-guvenligi`):** Fidye yazılımlarına karşı otomatik şifreli yedekleme, 5651 loglama ve şubeler arası site-to-site VPN.
+
+## Sıkça Sorulan Sorular
+
+1. **Çorlu ve Tekirdağ'da ön muhasebe veya hızlı satış kurulumu ne kadar sürer?**
+   Çorlu/Tekirdağ merkez ekibimiz aynı gün veya ertesi iş günü yerinde kurulum, barkod/terazi eşleştirme ve kullanıcı eğitimini tamamlar. İstanbul ve diğer illerde uzak masaüstü veya yetkili bayi ağıyla aynı gün kurulum yapılır.
+2. **Mali Mühür alırken ATİA Yazılım nasıl destek olur?**
+   Başvurudan cihaz teslimine, akıllı kart sürücülerinin bilgisayara tanıtılmasından GİB E-Fatura ve E-Defter entegrasyonuna kadar tüm teknik adımlar uzman ekibimiz tarafından gerçekleştirilir.
+3. **Eski ticari programdan ATİA Ön Muhasebe'ye veri aktarılabilir mi?**
+   Evet. Excel veya veritabanı dışa aktarımıyla cari hesaplar, stok kartları, barkodlar ve güncel bakiyeler kayıpsız olarak ATİA veritabanına aktarılır.
