@@ -88,9 +88,16 @@
                                 <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">Havale / EFT</span>
                             </div>
                             <div class="divide-y divide-surface-border/80">
-                                <div class="px-6 py-5">
-                                    <div class="text-xs font-semibold text-ink-secondary">Hesap Sahibi Unvanı</div>
-                                    <p class="mt-1 text-base font-semibold text-atia-300">{{ $company['legal_name'] }}</p>
+                                <div class="px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div>
+                                        <div class="text-xs font-semibold text-ink-secondary">Hesap Sahibi Unvanı</div>
+                                        <p class="mt-1 text-base font-semibold text-atia-300">{{ $company['legal_name'] }}</p>
+                                    </div>
+                                    <button type="button"
+                                        data-copy-text="{{ $company['legal_name'] }}"
+                                        class="touch-target shrink-0 inline-flex items-center justify-center rounded-full border border-surface-border bg-surface-canvas px-4 py-2 text-xs font-semibold text-ink hover:border-atia-400 hover:bg-atia-100/70 transition-colors cursor-pointer">
+                                        Unvanı Kopyala
+                                    </button>
                                 </div>
                                 <div class="px-6 py-5">
                                     <div class="text-xs font-semibold text-ink-secondary">Ödeme Açıklaması ve IBAN Teyidi</div>
@@ -228,8 +235,9 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     <div class="atia-card p-6 flex flex-col justify-between">
                         <div>
-                            <h2 class="text-lg font-bold text-ink">Uzak Destek Bağlantı Aracı</h2>
-                            <p class="mt-2 text-sm text-ink-secondary">Teknik destek ekibimizin bilgisayarınıza güvenli bağlantı kurabilmesi için kullandığımız uzak erişim istemcisi.</p>
+                            <div class="text-xs font-semibold text-atia-300">Windows 10 / 11 • Anında Destek</div>
+                            <h2 class="mt-1.5 text-lg font-bold text-ink">Uzak Destek Bağlantı Aracı</h2>
+                            <p class="mt-2 text-sm text-ink-secondary leading-relaxed">Teknik destek ekibimizin bilgisayarınıza güvenli bağlantı kurabilmesi için kullandığımız oturum destek istemcisi.</p>
                         </div>
                         <a href="{{ $company['phone_href'] }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-xl bg-atia-100 px-4 py-2.5 text-sm font-semibold text-atia-300 hover:bg-atia-200 transition-colors">
                             Destek Hattı: {{ $company['phone_display'] }}
@@ -237,8 +245,9 @@
                     </div>
                     <div class="atia-card p-6 flex flex-col justify-between">
                         <div>
-                            <h2 class="text-lg font-bold text-ink">ATİA Güncel Kurulum Paketi</h2>
-                            <p class="mt-2 text-sm text-ink-secondary">Mevcut lisanslı kullanıcılarımız için güncel sürüm ve barkod/terazi sürücü paketi.</p>
+                            <div class="text-xs font-semibold text-atia-300">Lisanslı Kullanıcılar • Sürüm Doğrulama</div>
+                            <h2 class="mt-1.5 text-lg font-bold text-ink">ATİA Güncel Kurulum Paketi</h2>
+                            <p class="mt-2 text-sm text-ink-secondary leading-relaxed">Mevcut lisanslı işletmeler için veritabanı, barkod okuyucu ve terazi sürücülerini içeren güncel paket.</p>
                         </div>
                         <a href="{{ route('page.iletisim') }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-xl border border-surface-border bg-surface-canvas px-4 py-2.5 text-sm font-semibold text-ink hover:bg-atia-100 transition-colors">
                             Lisans Güncelleme Talebi
@@ -246,8 +255,9 @@
                     </div>
                     <div class="atia-card p-6 flex flex-col justify-between">
                         <div>
-                            <h2 class="text-lg font-bold text-ink">E-İmza & Mali Mühür Sürücüleri</h2>
-                            <p class="mt-2 text-sm text-ink-secondary">USB token ve akıllı kart okuyucu kurulum adımları için teknik ekibimizden destek alabilirsiniz.</p>
+                            <div class="text-xs font-semibold text-atia-300">GİB E-Fatura • USB Token / Akıllı Kart</div>
+                            <h2 class="mt-1.5 text-lg font-bold text-ink">E-İmza & Mali Mühür Sürücüleri</h2>
+                            <p class="mt-2 text-sm text-ink-secondary leading-relaxed">USB token ve akıllı kart okuyucu kurulum adımları ile sürücü doğrulaması için kurulum rehberine göz atın.</p>
                         </div>
                         <a href="{{ route('page.dokumantasyon') }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-xl border border-surface-border bg-surface-canvas px-4 py-2.5 text-sm font-semibold text-ink hover:bg-atia-100 transition-colors">
                             Kurulum Rehberi
@@ -281,6 +291,10 @@
 
                             <form method="POST" action="{{ route('contact.submit') }}" class="space-y-4">
                                 @csrf
+                                <div class="hidden" aria-hidden="true">
+                                    <label for="contact_website_url">Web Sitesi</label>
+                                    <input type="text" id="contact_website_url" name="website_url" value="" tabindex="-1" autocomplete="off">
+                                </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="c_name" class="block text-sm font-semibold text-ink">Ad Soyad *</label>
