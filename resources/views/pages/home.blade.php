@@ -171,7 +171,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 {{-- Sol Sütun: Başlık, Açıklama ve Aksiyonlar --}}
                 <div class="lg:col-span-5 text-left">
-                    <h1 class="display-hero text-ink hero-stagger">
+                    <h1 class="display-hero font-extrabold text-ink hero-stagger">
                         İşletmenizin tüm ritmi tek platformda.
                     </h1>
                     <p class="mt-5 text-base sm:text-lg text-ink-secondary max-w-xl leading-relaxed hero-stagger">
@@ -230,7 +230,7 @@
                             {{-- Ana Çalışma Alanı --}}
                             <div class="col-span-12 sm:col-span-8 p-5 sm:p-6">
                                 <div class="text-xs font-semibold text-atia-400">Finansal Özet</div>
-                                <div class="text-lg font-bold text-ink mt-0.5">Nakit Akışı ve E-Fatura</div>
+                                <div class="text-lg font-extrabold text-ink mt-0.5">Nakit Akışı ve E-Fatura</div>
 
                                 <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-5 border-t border-surface-border pt-4">
                                     {{-- Haftalık Tahsilat Grafiği --}}
@@ -313,7 +313,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 gsap-reveal">
                 <div class="max-w-2xl">
-                    <h2 class="display-section text-ink">Her departman için kusursuz uyum.</h2>
+                    <h2 class="display-section font-extrabold text-ink">Her departman için kusursuz uyum.</h2>
                 </div>
                 <p class="text-sm sm:text-base text-ink-secondary max-w-md">
                     İhtiyacınız olan modülleri seçin; işletmeniz büyüdükçe yeni modülleri tek tıkla sisteme ekleyin.
@@ -340,7 +340,7 @@
                     @php $isFirst = $key === 'on-muhasebe'; @endphp
                     <div data-switch-panel="{{ $key }}" class="{{ $isFirst ? '' : 'hidden' }} grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                         <div class="lg:col-span-6 space-y-5">
-                            <h3 class="text-2xl sm:text-3xl font-bold text-ink leading-snug">{{ $mod['title'] }}</h3>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-ink leading-snug">{{ $mod['title'] }}</h3>
                             <p class="text-base text-ink-secondary leading-relaxed">{{ $mod['desc'] }}</p>
                             <ul class="space-y-2.5 pt-1">
                                 @foreach($mod['bullets'] as $b)
@@ -387,7 +387,7 @@
     {{-- 3. Bölüm: Sola Hizalı Kelime Bazlı Slogan Açılışı --}}
     <section class="bg-atia-900 text-ink py-20 sm:py-28 border-y border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-            <p id="tagline-reveal" class="display-hero max-w-4xl text-left leading-tight tracking-tight text-ink">
+            <p id="tagline-reveal" class="display-hero font-extrabold max-w-4xl text-left leading-tight tracking-tight text-ink">
                 @foreach($taglineWords as $w)
                     <span class="tagline-word inline-block mr-2">{{ $w }}</span>
                 @endforeach
@@ -399,7 +399,7 @@
     <section class="bg-surface-canvas py-16 sm:py-24 border-b border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="max-w-2xl mb-12 gsap-reveal">
-                <h2 class="display-section text-ink">
+                <h2 class="display-section font-extrabold text-ink">
                     Sabahın ilk satışından akşamki E-Fatura kapanışına.
                 </h2>
             </div>
@@ -419,7 +419,7 @@
                                 <span class="text-xs font-bold text-atia-300 tabular-nums">{{ $step['hour'] }}</span>
                                 <span class="text-xs font-semibold text-ink-secondary">{{ $step['stage'] }}</span>
                             </div>
-                            <h3 class="text-lg font-bold text-ink">{{ $step['title'] }}</h3>
+                            <h3 class="text-lg font-extrabold text-ink">{{ $step['title'] }}</h3>
                             <p class="mt-2 text-sm text-ink-secondary leading-relaxed">{{ $step['desc'] }}</p>
                         </button>
                     @endforeach
@@ -435,7 +435,7 @@
                                         <span>{{ $step['hour'] }}</span>
                                         <span class="text-ink-secondary font-semibold">{{ $step['stage'] }}</span>
                                     </div>
-                                    <div class="mt-1.5 text-xl font-bold text-ink">{{ $step['panel_title'] }}</div>
+                                    <div class="mt-1.5 text-xl font-extrabold text-ink">{{ $step['panel_title'] }}</div>
                                 </div>
                                 <div class="py-6 space-y-3">
                                     @foreach($step['rows'] as $row)
@@ -462,7 +462,7 @@
         <div class="mx-auto max-w-7xl px-4 sm:px-6 gsap-reveal">
             <div class="atia-panel p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-8 text-left">
-                    <h2 class="display-section text-ink">
+                    <h2 class="display-section font-extrabold text-ink">
                         İşletmenizi ATİA ile tanıştırmaya hazır mısınız?
                     </h2>
                     <p class="mt-3 text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed">
