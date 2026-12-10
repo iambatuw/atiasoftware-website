@@ -5,7 +5,7 @@
 - Resmi Unvan: Aksiyon Bilişim İletişim Özel Eğitim ve Mimarlık Hizmetleri San. Tic. Ltd. Şti.
 - Marka Adı: ATİA Yazılım / ATİA
 - Adres: Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ, Türkiye
-- Telefon: +90 (212) 909 49 56
+- Telefon: +90 (282) 654 23 93
 - E-Posta: info@atiasoft.net
 - Hizmet Bölgeleri: Çorlu, Tekirdağ, Ergene, Çerkezköy, Kapaklı, Süleymanpaşa, Silivri, İstanbul ve tüm Türkiye (yerinde kurulum + uzaktan destek)
 - Ayrıntılı Bilgi Dosyası: [ATİA Tam Ürün ve Hizmet Özeti](/llms-full.txt)
@@ -44,7 +44,7 @@
 ## Kurumsal ve İletişim
 
 - [Ücretsiz Demo Talebi](/demo): Çorlu, Tekirdağ, İstanbul yerinde veya Türkiye geneli online canlı demo randevusu.
-- [İletişim ve Adres Bilgileri](/iletisim): +90 (212) 909 49 56 | Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ.
+- [İletişim ve Adres Bilgileri](/iletisim): +90 (282) 654 23 93 | Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ.
 - [Hakkımızda](/hakkimizda): 2003'ten bugüne ATİA Yazılım hikayesi.
 - [ATİA Bayisi Olun](/atia-bayisi-olun): Trakya, İstanbul ve Türkiye geneli bayilik başvurusu.
 - [Dokümantasyon ve Yardım](/dokumantasyon): Kurulum, E-Fatura ve Mali Mühür rehberleri.
