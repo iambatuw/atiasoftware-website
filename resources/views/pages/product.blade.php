@@ -125,45 +125,64 @@
                 <div class="atia-panel overflow-hidden gsap-reveal">
                     @foreach($product['editions'] as $edKey => $ed)
                         @php $isFirstEd = $loop->first; @endphp
-                        <div data-switch-panel="{{ $edKey }}" class="{{ $isFirstEd ? '' : 'hidden' }}">
-                            {{-- Üst Tam Genişlikte Okunabilir Ekran Vitrini (1024px Doğal Netlik) --}}
-                            <div class="bg-[#cbd5e0]/65 p-3 sm:p-6 border-b border-surface-border">
-                                <div class="mx-auto max-w-5xl">
-                                    <button type="button"
-                                        data-lightbox-src="{{ asset($ed['image']) }}"
-                                        data-lightbox-alt="{{ $ed['alt'] }}"
-                                        class="group relative block w-full overflow-hidden rounded-xl border border-surface-border bg-white shadow-xl cursor-zoom-in text-left focus:outline-none focus:ring-2 focus:ring-atia-500">
+                        <div data-switch-panel="{{ $edKey }}" class="{{ $isFirstEd ? '' : 'hidden' }} grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                            {{-- Sol Sütun: Masaüstü / Web Çerçeveli Büyütülebilir Ekran Görüntüsü --}}
+                            <div class="lg:col-span-8 bg-[#cbd5e0]/65 p-3 sm:p-5 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-surface-border">
+                                <button type="button"
+                                    data-lightbox-src="{{ asset($ed['image']) }}"
+                                    data-lightbox-alt="{{ $ed['alt'] }}"
+                                    class="group relative block w-full overflow-hidden rounded-xl border border-surface-border bg-white shadow-xl cursor-zoom-in text-left focus:outline-none focus:ring-2 focus:ring-atia-500">
+                                    <div class="flex items-center justify-between gap-2 border-b border-surface-border bg-surface-soft px-3.5 py-2 text-xs font-semibold text-ink-secondary">
+                                        @if($edKey === 'web')
+                                            <span class="inline-flex items-center gap-1.5 text-ink">
+                                                <svg class="h-3.5 w-3.5 text-atia-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                    <circle cx="12" cy="12" r="9" />
+                                                    <path stroke-linecap="round" d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
+                                                </svg>
+                                                <span>Web Tarayıcı Görünümü • İnternetli</span>
+                                            </span>
+                                            <span class="rounded-md bg-white/90 border border-surface-border px-2 py-0.5 text-[11px] text-ink-secondary">Bulut Portalı</span>
+                                        @else
+                                            <span class="inline-flex items-center gap-1.5 text-ink">
+                                                <svg class="h-3.5 w-3.5 text-atia-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                    <rect x="3" y="4" width="18" height="12" rx="2" />
+                                                    <path stroke-linecap="round" d="M8 20h8M12 16v4" />
+                                                </svg>
+                                                <span>Masaüstü Uygulama • İnternetsiz</span>
+                                            </span>
+                                            <span class="rounded-md bg-white/90 border border-surface-border px-2 py-0.5 text-[11px] text-ink-secondary">Yerel Kurulum</span>
+                                        @endif
+                                    </div>
+                                    <div class="relative">
                                         <img src="{{ asset($ed['image']) }}"
                                             alt="{{ $ed['alt'] }}"
                                             loading="lazy"
                                             class="w-full h-auto object-contain block">
-                                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-surface-card/95 px-3.5 py-1.5 text-xs font-bold text-ink shadow-md group-hover:bg-atia-600 group-hover:text-white group-hover:border-atia-600 transition-colors">
+                                        <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-surface-card/95 px-3 py-1.5 text-xs font-bold text-ink shadow-md group-hover:bg-atia-600 group-hover:text-white group-hover:border-atia-600 transition-colors">
                                             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
                                             </svg>
                                             <span>Büyük Ekranda Gör</span>
                                         </span>
-                                    </button>
-                                </div>
+                                    </div>
+                                </button>
                             </div>
 
-                            {{-- Alt Özet ve Özellik Bandı --}}
-                            <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                                <div class="lg:col-span-6">
+                            {{-- Sağ Sütun: Açıklama ve Özellikler --}}
+                            <div class="lg:col-span-4 p-6 sm:p-7 flex flex-col justify-between">
+                                <div>
                                     <span class="inline-flex items-center gap-2 rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-700">
                                         <span class="h-1.5 w-1.5 rounded-full bg-atia-500"></span>
                                         {{ $ed['badge'] }}
                                     </span>
-                                    <h3 class="mt-3 text-xl sm:text-2xl font-extrabold text-ink leading-snug">
+                                    <h3 class="mt-3 text-xl font-extrabold text-ink leading-snug">
                                         {{ $ed['title'] }}
                                     </h3>
-                                    <p class="mt-3 text-sm sm:text-base text-ink-secondary leading-relaxed max-w-[58ch]">
+                                    <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">
                                         {{ $ed['description'] }}
                                     </p>
-                                </div>
 
-                                <div class="lg:col-span-6 flex flex-col justify-between h-full">
-                                    <ul class="space-y-2.5">
+                                    <ul class="mt-5 space-y-2.5 border-t border-surface-border/80 pt-4">
                                         @foreach($ed['highlights'] as $h)
                                             <li class="flex items-start gap-2.5 text-sm text-ink">
                                                 <svg class="mt-0.5 h-4 w-4 shrink-0 text-atia-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -173,13 +192,13 @@
                                             </li>
                                         @endforeach
                                     </ul>
+                                </div>
 
-                                    <div class="mt-6 pt-4 border-t border-surface-border flex flex-wrap items-center justify-between gap-3">
-                                        <span class="text-xs font-semibold text-ink-secondary">Canlı kurulum &amp; eğitim dahil</span>
-                                        <a href="{{ route('demo') }}?urun={{ $product['slug'] }}" class="text-sm font-bold text-atia-600 hover:text-atia-700 transition-colors">
-                                            Bu Sürüm İçin Demo İste ›
-                                        </a>
-                                    </div>
+                                <div class="mt-6 pt-4 border-t border-surface-border flex flex-wrap items-center justify-between gap-3">
+                                    <span class="text-xs font-semibold text-ink-secondary">Canlı kurulum &amp; eğitim dahil</span>
+                                    <a href="{{ route('demo') }}?urun={{ $product['slug'] }}" class="text-sm font-bold text-atia-600 hover:text-atia-700 transition-colors">
+                                        Bu Sürüm İçin Demo İste ›
+                                    </a>
                                 </div>
                             </div>
                         </div>
