@@ -20,7 +20,7 @@ Route::get('/e-donusum/{slug}', [PageController::class, 'eTransformation'])
     ->name('edonusum.show');
 foreach ([
     'e-fatura', 'e-arsiv-fatura', 'e-irsaliye', 'e-defter', 'e-mustahsil',
-    'e-bilet', 'e-doviz', 'e-smm', 'e-mutabakat', 'kep', 'e-imza',
+    'e-bilet', 'e-doviz', 'e-smm', 'e-mutabakat', 'kep', 'e-imza', 'mali-muhur',
     'e-bordro', 'e-belge-yonetim-sistemi-ebys', 'e-beyanname', 'personel-tesvik-sistemi',
 ] as $eSlug) {
     Route::get('/' . $eSlug, fn () => app(PageController::class)->eTransformation($eSlug))->name('legacy.' . $eSlug);
@@ -43,8 +43,9 @@ Route::post('/iletisim', [PageController::class, 'submitContact'])
     ->middleware('throttle:5,1')
     ->name('contact.submit');
 
-// SEO Site Haritası
+// SEO Site Haritası ve Tarayıcı/Yapay Zeka Politikaları
 Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [PageController::class, 'robots'])->name('robots');
 
 // Kurumsal ve Destek
 foreach ([
