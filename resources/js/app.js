@@ -6,6 +6,7 @@ gsap.registerPlugin(ScrollTrigger);
 const prefersMotion = () => window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
 document.addEventListener('DOMContentLoaded', () => {
+    initScrollProgress();
     initMotion();
     initTaglineReveal();
     initHeaderScroll();
@@ -15,6 +16,22 @@ document.addEventListener('DOMContentLoaded', () => {
     initFaqAccordions();
     initCopyButtons();
 });
+
+function initScrollProgress() {
+    const bar = document.getElementById('scroll-progress');
+    if (!bar || !prefersMotion()) return;
+
+    gsap.to(bar, {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.2,
+        },
+    });
+}
 
 function initMotion() {
     const mm = gsap.matchMedia();
@@ -28,9 +45,9 @@ function initMotion() {
         if (heroItems.length) {
             heroTl.from(heroItems, {
                 autoAlpha: 0,
-                y: 20,
-                duration: 0.6,
-                stagger: 0.08,
+                y: 28,
+                duration: 0.72,
+                stagger: 0.1,
                 clearProps: 'transform,opacity,visibility',
             });
         }
@@ -41,12 +58,27 @@ function initMotion() {
                 stage,
                 {
                     autoAlpha: 0,
-                    y: 26,
-                    scale: 0.985,
-                    duration: 0.72,
+                    y: 36,
+                    scale: 0.96,
+                    duration: 0.82,
                     clearProps: 'transform,opacity,visibility',
                 },
-                '<0.16'
+                '<0.14'
+            );
+        }
+
+        const sidebarLinks = document.querySelectorAll('.hero-stage-motion nav a, .hero-stage-motion .space-y-1 > a');
+        if (sidebarLinks.length) {
+            heroTl.from(
+                sidebarLinks,
+                {
+                    autoAlpha: 0,
+                    x: -14,
+                    duration: 0.45,
+                    stagger: 0.055,
+                    clearProps: 'transform,opacity,visibility',
+                },
+                '<0.18'
             );
         }
 
@@ -57,13 +89,28 @@ function initMotion() {
                 {
                     scaleY: 0,
                     transformOrigin: 'bottom center',
-                    duration: 0.55,
-                    stagger: 0.045,
-                    ease: 'back.out(1.2)',
+                    duration: 0.68,
+                    stagger: 0.06,
+                    ease: 'back.out(1.6)',
                     clearProps: 'transform',
                 },
-                '<0.2'
+                '<0.14'
             );
+
+            // Giriş tamamlandıktan sonra grafik sütunlarında hafif canlı nabız akışı
+            heroTl.add(() => {
+                gsap.to(bars, {
+                    scaleY: 1.07,
+                    transformOrigin: 'bottom center',
+                    duration: 1.35,
+                    stagger: {
+                        each: 0.16,
+                        repeat: -1,
+                        yoyo: true,
+                    },
+                    ease: 'sine.inOut',
+                });
+            });
         }
 
         const feedRows = document.querySelectorAll('.hero-feed-row');
@@ -72,16 +119,35 @@ function initMotion() {
                 feedRows,
                 {
                     autoAlpha: 0,
-                    x: 16,
-                    duration: 0.45,
-                    stagger: 0.07,
+                    x: 24,
+                    duration: 0.5,
+                    stagger: 0.09,
                     clearProps: 'transform,opacity,visibility',
                 },
-                '<0.08'
+                '<0.1'
             );
         }
 
-        // Katmanlı POS ve E-Dönüşüm kartları masaüstünde sahneyle senkronize açılır
+        const moduleTabs = document.querySelectorAll('[data-switch-tab]');
+        if (moduleTabs.length) {
+            gsap.set(moduleTabs, { autoAlpha: 0, x: -16 });
+            ScrollTrigger.create({
+                trigger: moduleTabs[0].parentElement,
+                start: 'top 88%',
+                once: true,
+                onEnter: () => {
+                    gsap.to(moduleTabs, {
+                        autoAlpha: 1,
+                        x: 0,
+                        duration: 0.45,
+                        stagger: 0.05,
+                        ease: 'power2.out',
+                        clearProps: 'transform,opacity,visibility',
+                    });
+                },
+            });
+        }
+
         const desktopMm = gsap.matchMedia();
         desktopMm.add('(min-width: 1024px)', () => {
             const floatPos = document.querySelector('.float-pos');
@@ -92,11 +158,13 @@ function initMotion() {
                     floatPos,
                     {
                         autoAlpha: 0,
-                        x: 20,
-                        duration: 0.55,
+                        y: 22,
+                        scale: 0.96,
+                        duration: 0.6,
+                        ease: 'back.out(1.3)',
                         clearProps: 'opacity,visibility',
                     },
-                    '<0.1'
+                    '<0.08'
                 );
             }
 
@@ -105,24 +173,47 @@ function initMotion() {
                     floatCompanion,
                     {
                         autoAlpha: 0,
-                        x: 20,
-                        duration: 0.55,
+                        y: 22,
+                        scale: 0.96,
+                        duration: 0.6,
+                        ease: 'back.out(1.3)',
                         clearProps: 'opacity,visibility',
                     },
                     '<0.08'
                 );
             }
 
-            // İnce işaretçi takibi ile eşlikçi kartlara hafif derinlik verir
+            // Kartlarda hafif nefes alan yüzer salınım ve işaretçi paralaksı
+            heroTl.add(() => {
+                if (floatPos) {
+                    gsap.to(floatPos, {
+                        y: -5,
+                        duration: 2.6,
+                        repeat: -1,
+                        yoyo: true,
+                        ease: 'sine.inOut',
+                    });
+                }
+                if (floatCompanion) {
+                    gsap.to(floatCompanion, {
+                        y: 5,
+                        duration: 2.9,
+                        repeat: -1,
+                        yoyo: true,
+                        ease: 'sine.inOut',
+                    });
+                }
+            });
+
             if (stage && window.matchMedia('(hover: hover) and (pointer: fine)').matches && (floatPos || floatCompanion)) {
-                const posX = floatPos ? gsap.quickTo(floatPos, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
-                const companionX = floatCompanion ? gsap.quickTo(floatCompanion, 'x', { duration: 0.5, ease: 'power3.out' }) : null;
+                const posX = floatPos ? gsap.quickTo(floatPos, 'x', { duration: 0.45, ease: 'power3.out' }) : null;
+                const companionX = floatCompanion ? gsap.quickTo(floatCompanion, 'x', { duration: 0.45, ease: 'power3.out' }) : null;
 
                 stage.addEventListener('pointermove', (e) => {
                     const rect = stage.getBoundingClientRect();
                     const nx = (e.clientX - rect.left) / rect.width - 0.5;
-                    if (posX) posX(nx * 8);
-                    if (companionX) companionX(nx * 5);
+                    if (posX) posX(nx * 10);
+                    if (companionX) companionX(nx * -10);
                 });
 
                 stage.addEventListener('pointerleave', () => {
@@ -132,13 +223,13 @@ function initMotion() {
             }
         });
 
-        // Sayfa genelindeki kartları ve bölümleri toplu dalga halinde görünür kılar
+        // Sayfa genelindeki kartları ve bölümleri belirgin yaylı dalga halinde görünür kılar
         const revealTargets = Array.from(
             new Set(document.querySelectorAll('.gsap-reveal, .reveal, .atia-card'))
         );
 
         if (revealTargets.length) {
-            gsap.set(revealTargets, { autoAlpha: 0, y: 20 });
+            gsap.set(revealTargets, { autoAlpha: 0, y: 28, scale: 0.97 });
 
             ScrollTrigger.batch(revealTargets, {
                 interval: 0.08,
@@ -149,9 +240,10 @@ function initMotion() {
                     gsap.to(batch, {
                         autoAlpha: 1,
                         y: 0,
-                        duration: 0.55,
-                        stagger: 0.07,
-                        ease: 'power2.out',
+                        scale: 1,
+                        duration: 0.62,
+                        stagger: 0.085,
+                        ease: 'power3.out',
                         overwrite: true,
                         clearProps: 'transform,opacity,visibility',
                     });
@@ -177,17 +269,18 @@ function initTaglineReveal() {
 
     gsap.fromTo(
         words,
-        { opacity: 0.24, y: 8 },
+        { opacity: 0.14, y: 18, scale: 0.96 },
         {
             opacity: 1,
             y: 0,
-            stagger: 0.12,
+            scale: 1,
+            stagger: 0.16,
             ease: 'none',
             scrollTrigger: {
                 trigger: container,
-                start: 'top 82%',
-                end: 'bottom 48%',
-                scrub: 0.5,
+                start: 'top 84%',
+                end: 'bottom 46%',
+                scrub: 0.45,
             },
         }
     );
@@ -236,8 +329,8 @@ function initNavigation() {
         if (prefersMotion()) {
             gsap.fromTo(
                 panel,
-                { autoAlpha: 0, y: -6 },
-                { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
+                { autoAlpha: 0, y: -8, scale: 0.98 },
+                { autoAlpha: 1, y: 0, scale: 1, duration: 0.26, ease: 'back.out(1.4)', overwrite: true, clearProps: 'transform,opacity,visibility' }
             );
         }
     };
@@ -297,8 +390,8 @@ function initNavigation() {
             if (prefersMotion()) {
                 gsap.fromTo(
                     mobileDrawer,
-                    { autoAlpha: 0, y: 12 },
-                    { autoAlpha: 1, y: 0, duration: 0.28, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
+                    { autoAlpha: 0, y: 16 },
+                    { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
                 );
             }
         } else {
@@ -329,6 +422,13 @@ function initNavigation() {
             const isExpanded = btn.getAttribute('aria-expanded') === 'true';
             btn.setAttribute('aria-expanded', String(!isExpanded));
             list.classList.toggle('hidden', isExpanded);
+            if (!isExpanded && prefersMotion()) {
+                gsap.fromTo(
+                    list.children,
+                    { autoAlpha: 0, y: -6 },
+                    { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.03, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
+                );
+            }
             if (icon) {
                 icon.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
             }
@@ -364,13 +464,14 @@ function initModuleSwitcher() {
                         if (prefersMotion()) {
                             gsap.fromTo(
                                 p.children,
-                                { autoAlpha: 0, y: 12 },
+                                { autoAlpha: 0, y: 18, scale: 0.985 },
                                 {
                                     autoAlpha: 1,
                                     y: 0,
-                                    duration: 0.36,
-                                    stagger: 0.06,
-                                    ease: 'power2.out',
+                                    scale: 1,
+                                    duration: 0.44,
+                                    stagger: 0.08,
+                                    ease: 'power3.out',
                                     overwrite: true,
                                     clearProps: 'transform,opacity,visibility',
                                 }
@@ -409,6 +510,13 @@ function initWorkflowStory() {
                     badge.classList.toggle('text-white', active);
                     badge.classList.toggle('bg-surface-canvas', !active);
                     badge.classList.toggle('text-ink-secondary', !active);
+                    if (active && prefersMotion()) {
+                        gsap.fromTo(
+                            badge,
+                            { scale: 1.24 },
+                            { scale: 1, duration: 0.36, ease: 'back.out(2)', overwrite: true, clearProps: 'transform' }
+                        );
+                    }
                 }
             });
 
@@ -420,19 +528,19 @@ function initWorkflowStory() {
                         const rows = p.querySelectorAll('[data-story-row]');
                         gsap.fromTo(
                             p,
-                            { autoAlpha: 0, y: 8 },
-                            { autoAlpha: 1, y: 0, duration: 0.3, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
+                            { autoAlpha: 0, y: 12 },
+                            { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power3.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
                         );
                         if (rows.length) {
                             gsap.fromTo(
                                 rows,
-                                { autoAlpha: 0, x: 14 },
+                                { autoAlpha: 0, x: 22 },
                                 {
                                     autoAlpha: 1,
                                     x: 0,
-                                    duration: 0.32,
-                                    stagger: 0.06,
-                                    ease: 'power2.out',
+                                    duration: 0.4,
+                                    stagger: 0.08,
+                                    ease: 'power3.out',
                                     overwrite: true,
                                     clearProps: 'transform,opacity,visibility',
                                 }
@@ -461,8 +569,8 @@ function initFaqAccordions() {
             if (!isOpen && prefersMotion()) {
                 gsap.fromTo(
                     body,
-                    { autoAlpha: 0, y: -4 },
-                    { autoAlpha: 1, y: 0, duration: 0.24, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
+                    { autoAlpha: 0, y: -6 },
+                    { autoAlpha: 1, y: 0, duration: 0.28, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
                 );
             }
             if (icon) {
