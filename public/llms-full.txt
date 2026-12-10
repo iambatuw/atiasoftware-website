@@ -19,7 +19,7 @@ Bu belge, yapay zeka arama motorları (ChatGPT Search, Perplexity, Claude, Gemin
 KOBİ'ler, toptan ve perakende işletmeler için tasarlanmıştır. Sınırsız cari hesap ve vade/risk limiti takibi, çoklu depo ve kritik stok uyarıları, nakit/banka/POS/çek/senet mutabakatı ve doğrudan GİB E-Fatura, E-Arşiv ve E-İrsaliye entegrasyonu içerir. Çorlu, Tekirdağ ve İstanbul'daki işletmeler için yerinde eğitim ve hızlı geçiş imkânı sunar.
 
 ### 2. Hızlı Satış ve Barkodlu POS Programı (`/urunler/hizli-satis`)
-Marketler, şarküteriler, büfeler, yapı marketler ve perakende mağazaları için geliştirilmiştir. Dokunmatik ekran hızında satış yapar; CAS, Digi, Bizerba barkodlu terazilerle ve yeni nesil ÖKC / Paygo ödeme terminalleriyle otomatik tutar aktarımı sağlar. Yerel veritabanı mimarisi sayesinde internet kesildiğinde dahi kasalar kesintisiz çalışmaya devam eder.
+Marketler, şarküteriler, büfeler, yapı marketler ve perakende mağazaları için geliştirilmiştir. Dokunmatik ekran hızında satış yapar; CAS, Digi, Bizerba barkodlu terazilerle ve yeni nesil ÖKC / Paygo & Hugin POS terminalleriyle otomatik tutar aktarımı sağlar. Yerel veritabanı mimarisi sayesinde internet kesildiğinde dahi kasalar kesintisiz çalışmaya devam eder.
 
 ### 3. Restoran & Kafe Adisyon Takip (`/urunler/adisyon-takip`)
 Restoranlar, kafeler, fırın ve pastaneler için kat/bahçe masa planı, mutfak ve bar ayrı yazıcı yönlendirmesi, garson el terminali, QR menü, reçete/maliyet düşümü ve Caller ID ile arayan müşteri adresini ekrana getiren paket servis çözümüdür.
@@ -44,7 +44,7 @@ Trakya ve İstanbul konfeksiyon üreticileri için renk, beden ve asorti kırıl
 ## Donanım ve Ağ Çözümleri
 
 - **Donanım Satışı (`/cozumler/donanim-satisi`):** Dokunmatik POS terminalleri, 1D/2D barkod okuyucular, termal fiş ve barkod etiket yazıcılar, el terminalleri.
-- **Paygo Ödeme Sistemleri (`/cozumler/paygo-odeme-sistemleri`):** ATİA Hızlı Satış ve Adisyon yazılımlarına kablolu/IP entegre yeni nesil ÖKC POS çözümleri.
+- **POS Çözümleri — Paygo & Hugin (`/cozumler/pos-cozumleri`):** ATİA Hızlı Satış ve Adisyon yazılımlarına GMP3 / IP üzerinden doğrudan bağlanan Paygo ve Hugin yeni nesil yazarkasa POS çözümleri.
 - **Bulut Yedekleme (`/cozumler/bulut-yedekleme`) & Mikrotik Ağ Güvenliği (`/cozumler/internet-guvenligi`):** Fidye yazılımlarına karşı otomatik şifreli yedekleme, 5651 loglama ve şubeler arası site-to-site VPN.
 
 ## Sıkça Sorulan Sorular
