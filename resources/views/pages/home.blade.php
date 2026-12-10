@@ -190,7 +190,7 @@
                 {{-- Sağ Sütun: Odaklı Ürün Vitrini --}}
                 <div class="lg:col-span-7 hero-stage-motion">
                     <div class="rounded-2xl border border-surface-border bg-surface-card shadow-2xl shadow-slate-900/10 overflow-hidden">
-                        <div class="flex items-center justify-between border-b border-surface-border bg-surface-canvas px-5 py-3.5">
+                        <div class="flex items-center justify-between border-b border-surface-border bg-surface-soft px-5 py-3.5">
                             <span class="text-sm font-bold text-ink">
                                 Ön Muhasebe ve Finans
                             </span>
@@ -199,9 +199,9 @@
                             </span>
                         </div>
 
-                        <div class="grid grid-cols-12 bg-surface-bright">
+                        <div class="grid grid-cols-12 bg-surface-card">
                             {{-- Kenar Çubuğu --}}
-                            <div class="hidden sm:flex col-span-4 flex-col justify-between border-r border-surface-border bg-surface-canvas p-4">
+                            <div class="hidden sm:flex col-span-4 flex-col justify-between border-r border-surface-border bg-surface-soft p-4">
                                 <div class="space-y-1">
                                     <div class="px-3 pb-2 text-xs font-bold text-ink-secondary">Modüller</div>
                                     <a href="{{ route('product.show', 'on-muhasebe') }}" class="flex items-center rounded-xl bg-atia-100 px-3 py-2 text-sm font-semibold text-atia-700">
