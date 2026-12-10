@@ -3,14 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Data\Catalog;
+use App\Http\Requests\StoreContactRequest;
+use App\Http\Requests\StoreDemoRequest;
 use App\Mail\LeadSubmittedMail;
 use App\Models\ContactMessage;
 use App\Models\DemoRequest;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PageController extends Controller
@@ -89,30 +89,9 @@ class PageController extends Controller
         ]);
     }
 
-    public function submitDemo(Request $request): RedirectResponse
+    public function submitDemo(StoreDemoRequest $request): RedirectResponse
     {
-        $allowedProducts = array_merge(
-            array_keys(Catalog::products()),
-            array_keys(Catalog::eTransformation()),
-            array_keys(Catalog::solutions()),
-        );
-
-        $validated = $request->validate([
-            'website_url' => ['nullable', 'max:0'],
-            'full_name' => ['required', 'string', 'min:2', 'max:120'],
-            'company' => ['nullable', 'string', 'max:160'],
-            'phone' => ['required', 'string', 'min:7', 'max:32'],
-            'email' => ['nullable', 'email', 'max:160'],
-            'product' => ['required', 'string', Rule::in($allowedProducts)],
-            'notes' => ['nullable', 'string', 'max:1500'],
-        ], [
-            'website_url.max' => 'Form doğrulaması geçersiz görünüyor.',
-            'full_name.required' => 'Lütfen adınızı ve soyadınızı yazın.',
-            'phone.required' => 'Sizi arayabilmemiz için telefon numaranızı girin.',
-            'email.email' => 'Geçerli bir e-posta adresi girin.',
-            'product.required' => 'İlgilendiğiniz yazılım veya hizmeti seçin.',
-            'product.in' => 'Seçilen ürün veya hizmet geçerli katalogda bulunmuyor.',
-        ]);
+        $validated = $request->validated();
 
         $demo = DemoRequest::create([
             'full_name' => $validated['full_name'],
@@ -137,23 +116,9 @@ class PageController extends Controller
         return back()->with('demo_success', 'Demo talebiniz alındı. Ekibimiz mesai saatleri içinde ' . e($validated['phone']) . ' numarasından sizinle iletişime geçecektir.');
     }
 
-    public function submitContact(Request $request): RedirectResponse
+    public function submitContact(StoreContactRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'website_url' => ['nullable', 'max:0'],
-            'full_name' => ['required', 'string', 'min:2', 'max:120'],
-            'phone' => ['required', 'string', 'min:7', 'max:32'],
-            'email' => ['nullable', 'email', 'max:160'],
-            'subject' => ['required', 'string', 'max:160'],
-            'message' => ['required', 'string', 'min:10', 'max:2000'],
-        ], [
-            'website_url.max' => 'Form doğrulaması geçersiz görünüyor.',
-            'full_name.required' => 'Lütfen adınızı ve soyadınızı yazın.',
-            'phone.required' => 'Telefon numaranızı girin.',
-            'subject.required' => 'Lütfen konu başlığını belirtin.',
-            'message.required' => 'Mesajınızı yazın.',
-            'message.min' => 'Mesajınız en az 10 karakter olmalıdır.',
-        ]);
+        $validated = $request->validated();
 
         $contact = ContactMessage::create([
             'full_name' => $validated['full_name'],
