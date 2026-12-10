@@ -80,7 +80,7 @@ class Catalog
                 'category' => 'BusinessApplication',
                 'faqs' => [
                     ['q' => 'CAS, Digi ve Bizerba barkodlu terazilerle tam uyumlu mu?', 'a' => 'Evet. Online ve offline barkodlu terazilere doğrudan fiyat/PLU gönderir, tartılan gramaj barkodunu kasada saniyeler içinde okur.'],
-                    ['q' => 'Yazarkasa ÖKC ve Paygo POS ile tutar gönderimi yapıyor mu?', 'a' => 'Evet. Kasa tutarı ÖKC ve Paygo ödeme terminallerine otomatik aktarılır; kasiyerin ikinci kez tutar girmesi gerekmez.'],
+                    ['q' => 'Yazarkasa ÖKC, Paygo ve Hugin POS ile tutar gönderimi yapıyor mu?', 'a' => 'Evet. Kasa tutarı GMP3 protokolü üzerinden Paygo ve Hugin yeni nesil ÖKC POS terminallerine otomatik aktarılır; kasiyerin ikinci kez tutar girmesi gerekmez.'],
                 ],
             ],
             'adisyon-takip' => [
@@ -174,6 +174,24 @@ class Catalog
      */
     public static function solutionSeo(array $solution): array
     {
+        if ($solution['slug'] === 'pos-cozumleri') {
+            return [
+                'title' => 'POS Çözümleri (Paygo & Hugin ÖKC) — Çorlu, Tekirdağ, İstanbul | ATİA',
+                'description' => 'Paygo ve Hugin yeni nesil yazarkasa POS cihazlarıyla tam entegre tahsilat. Çorlu, Tekirdağ ve İstanbul geneli GMP3 kurulum ve saha desteği.',
+                'keywords' => 'pos çözümleri, paygo pos, hugin yazarkasa pos, yeni nesil ökc entegrasyonu, çorlu paygo, tekirdağ hugin, istanbul pos sistemleri, atia yazılım',
+                'faqs' => [
+                    [
+                        'q' => 'Paygo ve Hugin yazarkasa POS cihazları ATİA Hızlı Satış ile tam uyumlu mu?',
+                        'a' => 'Evet. ATİA Hızlı Satış ve Adisyon yazılımları hem Paygo hem de Hugin (T300, FT400, VX675 uyumlu yeni nesil ÖKC modelleri) cihazlarıyla kablolu, seri ve TCP/IP GMP3 bağlantısı üzerinden sorunsuz haberleşir.',
+                    ],
+                    [
+                        'q' => 'Çorlu, Tekirdağ ve İstanbul\'da Paygo veya Hugin POS kurulumu yapıyor musunuz?',
+                        'a' => 'Evet. Cihaz temininden GMP3 eşleştirmesine, departman/KDV tanımlamalarından kasa başı testine kadar Çorlu merkez ekibimizle yerinde ve uzaktan kurulum sağlıyoruz.',
+                    ],
+                ],
+            ];
+        }
+
         return [
             'title' => $solution['name'] . ' — Çorlu, Tekirdağ, İstanbul | ATİA',
             'description' => $solution['headline'] . ' Çorlu, Tekirdağ ve İstanbul başta olmak üzere Türkiye geneli kurulum ve teknik destek.',
@@ -185,7 +203,7 @@ class Catalog
                 ],
                 [
                     'q' => 'Mevcut ATİA yazılımlarıyla tam uyumlu çalışır mı?',
-                    'a' => 'Evet. Sunduğumuz tüm donanım, yedekleme, güvenlik duvarı ve Paygo ödeme sistemleri ATİA yazılımlarıyla birebir test edilmiş olarak teslim edilir.',
+                    'a' => 'Evet. Sunduğumuz tüm donanım, yedekleme, güvenlik duvarı, Paygo ve Hugin POS sistemleri ATİA yazılımlarıyla birebir test edilmiş olarak teslim edilir.',
                 ],
             ],
         ];
@@ -606,12 +624,39 @@ class Catalog
                 'summary' => 'Çoklu şube bağlantıları, misafir Wi-Fi yönetimi, 5651 loglama ve siber saldırılara karşı Mikrotik tabanlı ağ güvenliği kurulumları.',
                 'features' => ['5651 sayılı kanuna uygun loglama', 'Şubeler arası güvenli site-to-site VPN', 'Bant genişliği ve uygulama filtreleme', 'Yedekli internet hattı (failover) kurulumu'],
             ],
-            'paygo-odeme-sistemleri' => [
-                'slug' => 'paygo-odeme-sistemleri',
-                'name' => 'Paygo Ödeme Sistemleri',
-                'headline' => 'Yeni nesil yazarkasa POS cihazlarıyla entegre tahsilat.',
-                'summary' => 'ATİA Hızlı Satış ve Adisyon yazılımlarıyla doğrudan haberleşen Paygo ödeme terminalleri ile tutar hatası olmadan tahsilat yapın.',
-                'features' => ['Kasadan POS\'a otomatik tutar gönderimi', 'Temassız, QR ve tüm banka kartları desteği', 'Tek cihazda yazarkasa + banka POS rahatlığı', 'Hızlı kurulum ve aktif saha desteği'],
+            'pos-cozumleri' => [
+                'slug' => 'pos-cozumleri',
+                'name' => 'POS Çözümleri',
+                'headline' => 'Paygo ve Hugin yeni nesil yazarkasa POS cihazlarıyla tam entegre tahsilat.',
+                'summary' => 'ATİA Hızlı Satış ve Adisyon yazılımlarıyla doğrudan haberleşen Paygo ve Hugin yeni nesil ÖKC POS sistemleriyle tutar hatası olmadan tahsilat yapın.',
+                'features' => [
+                    'Kasadan Paygo ve Hugin POS\'a otomatik tutar gönderimi',
+                    'GMP3, TCP/IP ve seri port üzerinden kesintisiz kasa haberleşmesi',
+                    'Temassız, QR, yemek kartı ve tüm banka kartlarıyla hızlı ödeme',
+                    'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli kurulum ve saha desteği',
+                ],
+                'systems' => [
+                    [
+                        'brand' => 'Paygo Ödeme Sistemleri',
+                        'badge' => 'Yeni Nesil ÖKC POS',
+                        'summary' => 'ATİA Hızlı Satış ve Adisyon yazılımlarından tutarı otomatik alan, hızlı fiş çıkışı ve güçlü saha dayanıklılığı sunan ödeme terminalleri.',
+                        'points' => [
+                            'Tek dokunuşla kasadan tutar ve KDV departmanı aktarımı',
+                            'Tüm banka uygulamaları, temassız ve QR ödeme uyumu',
+                            'Sıfır elle tuşlama hatasıyla yüksek kasa hızı',
+                        ],
+                    ],
+                    [
+                        'brand' => 'Hugin Yazarkasa POS',
+                        'badge' => 'GMP3 Tam Uyum',
+                        'summary' => 'Market, şarküteri, restoran ve mağazalar için Hugin T300, FT400 ve yeni nesil ÖKC modelleriyle doğrudan kasa entegrasyonu.',
+                        'points' => [
+                            'ATİA barkodlu satış ve adisyon fişleriyle çift yönlü eşleşme',
+                            'Otomatik e-arşiv/e-fatura bilgi fişi ve Z raporu takibi',
+                            'Kurulum, GMP3 port ayarı ve uzman teknik servis desteği',
+                        ],
+                    ],
+                ],
             ],
         ];
     }
