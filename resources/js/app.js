@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initFaqAccordions();
     initCopyButtons();
     initImageLightbox();
+    initHeroShowcaseAutoplay();
 });
 
 function initMotion() {
@@ -548,4 +549,99 @@ function initImageLightbox() {
             closeModal();
         }
     });
+}
+
+function initHeroShowcaseAutoplay() {
+    const showcase = document.querySelector('[data-hero-showcase]');
+    if (!showcase) return;
+
+    const tabs = Array.from(showcase.querySelectorAll('[data-hero-tab]'));
+    const panels = Array.from(showcase.querySelectorAll('[data-hero-panel]'));
+    const topTitleEl = showcase.querySelector('[data-hero-top-title]');
+    const topBadgeEl = showcase.querySelector('[data-hero-top-badge]');
+    const footerLabelEl = showcase.querySelector('[data-hero-footer-label]');
+    const footerValueEl = showcase.querySelector('[data-hero-footer-value]');
+    if (!tabs.length || !panels.length) return;
+
+    let currentIdx = 0;
+    let timer = null;
+    let paused = false;
+
+    const activate = (nextIdx, animate = true) => {
+        currentIdx = nextIdx;
+
+        tabs.forEach((btn, idx) => {
+            const active = idx === nextIdx;
+            btn.setAttribute('aria-selected', String(active));
+            btn.classList.toggle('bg-atia-100', active);
+            btn.classList.toggle('text-atia-700', active);
+            btn.classList.toggle('font-semibold', active);
+            btn.classList.toggle('text-ink-secondary', !active);
+            btn.classList.toggle('font-medium', !active);
+
+            if (active) {
+                if (topTitleEl) topTitleEl.textContent = btn.getAttribute('data-top-title') || '';
+                if (topBadgeEl) topBadgeEl.textContent = btn.getAttribute('data-top-badge') || '';
+                if (footerLabelEl) footerLabelEl.textContent = btn.getAttribute('data-footer-label') || '';
+                if (footerValueEl) footerValueEl.textContent = btn.getAttribute('data-footer-value') || '';
+            }
+        });
+
+        panels.forEach((panel, idx) => {
+            const match = idx === nextIdx;
+            if (!match) {
+                panel.classList.add('hidden');
+                return;
+            }
+            panel.classList.remove('hidden');
+
+            if (animate && prefersMotion()) {
+                gsap.fromTo(
+                    panel,
+                    { autoAlpha: 0.35, y: 6 },
+                    { autoAlpha: 1, y: 0, duration: 0.38, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
+                );
+
+                const bars = panel.querySelectorAll('.hero-bar');
+                if (bars.length) {
+                    gsap.fromTo(
+                        bars,
+                        { scaleY: 0 },
+                        { scaleY: 1, transformOrigin: 'bottom center', duration: 0.45, stagger: 0.04, ease: 'back.out(1.2)', overwrite: true, clearProps: 'transform' }
+                    );
+                }
+
+                const rows = panel.querySelectorAll('.hero-feed-row');
+                if (rows.length) {
+                    gsap.fromTo(
+                        rows,
+                        { autoAlpha: 0, x: 12 },
+                        { autoAlpha: 1, x: 0, duration: 0.35, stagger: 0.06, ease: 'power2.out', overwrite: true, clearProps: 'transform,opacity,visibility' }
+                    );
+                }
+            }
+        });
+    };
+
+    tabs.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+            activate(idx, true);
+        });
+    });
+
+    const startCycle = () => {
+        if (timer) return;
+        timer = window.setInterval(() => {
+            if (!paused && !document.hidden) {
+                activate((currentIdx + 1) % tabs.length, true);
+            }
+        }, 3200);
+    };
+
+    showcase.addEventListener('mouseenter', () => { paused = true; });
+    showcase.addEventListener('mouseleave', () => { paused = false; });
+    showcase.addEventListener('focusin', () => { paused = true; });
+    showcase.addEventListener('focusout', () => { paused = false; });
+
+    startCycle();
 }
