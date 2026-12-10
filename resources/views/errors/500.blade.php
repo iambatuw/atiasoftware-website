@@ -28,7 +28,7 @@
     <main>
         <div style="color:#355872;font-weight:700;font-size:14px;">500</div>
         <h1>İşlem şu anda tamamlanamadı.</h1>
-        <p>Geçici bir sunucu hatası oluştu. Lütfen kısa süre sonra tekrar deneyin veya +90 (212) 909 49 56 üzerinden destek ekibimize ulaşın.</p>
+        <p>Geçici bir sunucu hatası oluştu. Lütfen kısa süre sonra tekrar deneyin veya +90 (282) 654 23 93 üzerinden destek ekibimize ulaşın.</p>
         <a href="/">Ana Sayfaya Dön</a>
     </main>
 </body>
