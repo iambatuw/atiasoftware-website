@@ -272,6 +272,36 @@ class Catalog
                         ['code' => 'STK-4410', 'title' => 'Alüminyum Profil 40x40', 'meta' => 'Ana Depo • 14 Adet Kaldı', 'amount' => 'Kritik Seviye'],
                     ],
                 ],
+                'editions' => [
+                    'masaustu' => [
+                        'tab' => 'Masaüstü Uygulama (İnternetsiz)',
+                        'badge' => 'İnternetsiz Yerel Çalışma',
+                        'title' => 'İnternet kesilse bile durmayan masaüstü ön muhasebe',
+                        'description' => 'Bilgisayarınıza veya yerel ağınıza kurulan masaüstü uygulaması; internet bağlantısına ihtiyaç duymadan yüksek hızda çalışır. Cari, kasa, banka, çek/senet, stok, satın alma, hızlı satış ve adım adım Başlangıç Rehberi tek ekranda sunulur.',
+                        'image' => 'images/on-muhasebe-masaustu.jpg',
+                        'alt' => 'ATİA Ön Muhasebe Masaüstü Uygulama Ekranı — Başlangıç Rehberi ve Çoklu Sekme',
+                        'highlights' => [
+                            'İnternet olmadan da kesintisiz fatura, irsaliye ve tahsilat girişi',
+                            'Cari kart açılışı, stok kartı, fatura ve alacak yaşlandırma adımları tek panelde',
+                            'Ctrl+K hızlı menü arama ve çoklu sekme ile seri klavye kullanımı',
+                            'Barkod okuyucu, terazi ve yazarkasa POS donanımlarıyla doğrudan yerel bağlantı',
+                        ],
+                    ],
+                    'web' => [
+                        'tab' => 'Web Sürümü (İnternetli)',
+                        'badge' => 'İnternet Üzerinden Her Yerden Erişim',
+                        'title' => 'Tarayıcıdan şubesiz ve kurulumsuz bulut ön muhasebe',
+                        'description' => 'İnternet bağlantısı olan bilgisayar, tablet veya telefondan ek kurulum gerektirmeden doğrudan giriş yapın. Multi-şirket değiştirme, iş listesi, e-Belge, kasa-banka, teknik servis ve üretim süreçlerini ofis dışından anlık yönetin.',
+                        'image' => 'images/on-muhasebe-web.jpg',
+                        'alt' => 'ATİA Ön Muhasebe Web Sürümü — Çalışma Alanı ve Etkileşimli Eğitim Akışı',
+                        'highlights' => [
+                            'Ofis dışından, evden veya şubelerden internet üzerinden 7/24 güvenli erişim',
+                            'Ek program kurulumu olmadan güncel tarayıcılarla anında kullanım',
+                            'Cari, stok, depo, satış belgeleri, e-Belge ve raporların tek çalışma alanında yönetimi',
+                            'Yeni personel için 7 adımlı etkileşimli "Nasıl kullanılır?" eğitim rehberi',
+                        ],
+                    ],
+                ],
             ],
             'hizli-satis' => [
                 'slug' => 'hizli-satis',
