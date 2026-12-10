@@ -77,6 +77,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-surface-canvas text-ink antialiased selection:bg-atia-200 selection:text-ink">
+    <div id="scroll-progress" class="scroll-progress-bar" aria-hidden="true"></div>
 
     {{-- Yüzen Buzlu Cam Hap Gezinme Çubuğu --}}
     <header id="site-header" class="sticky top-3 z-40 px-4 sm:px-6">
