@@ -13,7 +13,7 @@
         <h2 class="text-lg font-bold text-ink">{{ $title }}</h2>
         @if($badge)
             <span class="inline-flex items-center gap-2 rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-700">
-                <span class="h-1.5 w-1.5 rounded-full bg-atia-600"></span>
+                <span class="h-1.5 w-1.5 rounded-full bg-atia-500"></span>
                 {{ $badge }}
             </span>
         @endif
