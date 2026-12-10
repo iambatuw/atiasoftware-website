@@ -2,11 +2,18 @@
 
 namespace Tests\Feature;
 
+use App\Mail\LeadSubmittedMail;
+use App\Models\ContactMessage;
+use App\Models\DemoRequest;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class WebsitePagesTest extends TestCase
 {
-    public function test_all_primary_pages_load_successfully_with_updated_phone(): void
+    use RefreshDatabase;
+
+    public function test_all_primary_pages_load_successfully_with_security_headers_and_updated_phone(): void
     {
         $urls = [
             '/',
@@ -37,11 +44,24 @@ class WebsitePagesTest extends TestCase
             $response = $this->get($url);
             $response->assertStatus(200);
             $response->assertSee('+90 (212) 909 49 56');
+            $response->assertHeader('X-Frame-Options', 'DENY');
+            $response->assertHeader('X-Content-Type-Options', 'nosniff');
+            $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+            $response->assertHeader('Content-Security-Policy');
         }
     }
 
-    public function test_demo_form_validates_and_submits(): void
+    public function test_demo_form_persists_to_database_queues_mail_and_rejects_invalid_products(): void
     {
+        Mail::fake();
+
+        $invalidResponse = $this->post('/demo', [
+            'full_name' => 'Test Kullanıcı',
+            'phone' => '0555 123 45 67',
+            'product' => 'gecersiz-modul',
+        ]);
+        $invalidResponse->assertSessionHasErrors('product');
+
         $response = $this->post('/demo', [
             'full_name' => 'Test Kullanıcı',
             'company' => 'Test A.Ş.',
@@ -52,10 +72,27 @@ class WebsitePagesTest extends TestCase
         ]);
 
         $response->assertSessionHas('demo_success');
+        $this->assertDatabaseHas('demo_requests', [
+            'full_name' => 'Test Kullanıcı',
+            'phone' => '0555 123 45 67',
+            'product' => 'on-muhasebe',
+        ]);
+        Mail::assertQueued(LeadSubmittedMail::class);
     }
 
-    public function test_contact_form_validates_and_submits(): void
+    public function test_contact_form_persists_to_database_and_rejects_honeypot_bots(): void
     {
+        Mail::fake();
+
+        $botResponse = $this->post('/iletisim', [
+            'website_url' => 'https://spam.example.com',
+            'full_name' => 'Bot Kullanıcı',
+            'phone' => '0555 000 00 00',
+            'subject' => 'Spam',
+            'message' => 'Otomatik reklam mesajı denemesi yapılıyor.',
+        ]);
+        $botResponse->assertSessionHasErrors('website_url');
+
         $response = $this->post('/iletisim', [
             'full_name' => 'Test Kullanıcı',
             'phone' => '0555 123 45 67',
@@ -65,6 +102,78 @@ class WebsitePagesTest extends TestCase
         ]);
 
         $response->assertSessionHas('contact_success');
+        $this->assertDatabaseHas('contact_messages', [
+            'full_name' => 'Test Kullanıcı',
+            'subject' => 'Bilgi Talebi',
+        ]);
+        Mail::assertQueued(LeadSubmittedMail::class);
+    }
+
+    public function test_form_endpoints_enforce_rate_limiting(): void
+    {
+        Mail::fake();
+
+        for ($i = 0; $i < 5; $i++) {
+            $this->post('/demo', [
+                'full_name' => 'Test Kullanıcı ' . $i,
+                'phone' => '0555 123 45 67',
+                'product' => 'on-muhasebe',
+            ])->assertRedirect();
+        }
+
+        $this->post('/demo', [
+            'full_name' => 'Test Kullanıcı 6',
+            'phone' => '0555 123 45 67',
+            'product' => 'on-muhasebe',
+        ])->assertStatus(429);
+    }
+
+    public function test_seo_canonical_tags_and_sitemap_xml_work_properly(): void
+    {
+        $legacyProduct = $this->get('/on-muhasebe');
+        $legacyProduct->assertStatus(200);
+        $legacyProduct->assertSee('rel="canonical" href="' . route('product.show', 'on-muhasebe') . '"', false);
+
+        $legacyEInvoice = $this->get('/e-fatura');
+        $legacyEInvoice->assertStatus(200);
+        $legacyEInvoice->assertSee('rel="canonical" href="' . route('edonusum.show', 'e-fatura') . '"', false);
+
+        $sitemap = $this->get('/sitemap.xml');
+        $sitemap->assertStatus(200);
+        $sitemap->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+        $sitemap->assertSee(route('home'), false);
+        $sitemap->assertSee(route('product.show', 'on-muhasebe'), false);
+        $sitemap->assertSee(route('page.aydinlatma-metni'), false);
+    }
+
+    public function test_kvkk_prune_command_removes_expired_leads(): void
+    {
+        $oldDemo = DemoRequest::create([
+            'full_name' => 'Eski Kayıt',
+            'phone' => '0555 111 22 33',
+            'product' => 'on-muhasebe',
+        ]);
+        $oldDemo->forceFill(['created_at' => now()->subDays(400)])->save();
+
+        $oldContact = ContactMessage::create([
+            'full_name' => 'Eski Mesaj',
+            'phone' => '0555 111 22 33',
+            'subject' => 'Eski Konu',
+            'message' => 'Bir yıldan eski kayıt test mesajıdır.',
+        ]);
+        $oldContact->forceFill(['created_at' => now()->subDays(400)])->save();
+
+        DemoRequest::create([
+            'full_name' => 'Güncel Kayıt',
+            'phone' => '0555 444 55 66',
+            'product' => 'hizli-satis',
+        ]);
+
+        $this->artisan('atia:prune-leads', ['--days' => 365])->assertExitCode(0);
+
+        $this->assertDatabaseMissing('demo_requests', ['full_name' => 'Eski Kayıt']);
+        $this->assertDatabaseMissing('contact_messages', ['full_name' => 'Eski Mesaj']);
+        $this->assertDatabaseHas('demo_requests', ['full_name' => 'Güncel Kayıt']);
     }
 
     public function test_footer_copyright_year_updates_automatically_in_future_years(): void
