@@ -65,17 +65,27 @@
             </svg>
         </a>
 
-        <div class="flex items-start gap-4 px-6 py-4.5">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-atia-100 text-atia-300">
-                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                </svg>
-            </span>
-            <div>
-                <div class="text-xs font-semibold text-ink-secondary">Merkez Ofis Adresi</div>
-                <p class="mt-0.5 text-sm font-medium text-ink leading-relaxed">{{ $company['address'] }}</p>
+        <a href="{{ $company['maps_url'] }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Aksiyon Bilişim adresini Google Haritalar üzerinde aç"
+            class="atia-panel-row group flex items-center justify-between gap-4 px-6 py-4.5">
+            <div class="flex items-start gap-4 min-w-0">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-atia-100 text-atia-300">
+                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                    </svg>
+                </span>
+                <div class="min-w-0">
+                    <div class="text-xs font-semibold text-ink-secondary">Merkez Ofis ({{ $company['maps_place_name'] }})</div>
+                    <p class="mt-0.5 text-sm font-medium text-ink group-hover:text-atia-300 transition-colors leading-relaxed">{{ $company['address'] }}</p>
+                    <span class="mt-1 inline-block text-xs font-semibold text-atia-400">Google Haritalar'da Aç</span>
+                </div>
             </div>
-        </div>
+            <svg class="h-4 w-4 shrink-0 text-ink-secondary group-hover:text-atia-300 group-hover:translate-x-1 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+        </a>
     </div>
 </div>
