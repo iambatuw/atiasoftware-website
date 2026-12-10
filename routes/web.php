@@ -6,14 +6,18 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PageController::class, 'home'])->name('home');
 
 // Ürünler (both /urunler/{slug} and direct clean URLs matching atiasoft.net)
-Route::get('/urunler/{slug}', [PageController::class, 'product'])->name('product.show');
+Route::get('/urunler/{slug}', [PageController::class, 'product'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('product.show');
 foreach (['on-muhasebe', 'hizli-satis', 'adisyon-takip', 'uretim', 'teknik-servis', 'tekstil-yonetimi'] as $productSlug) {
     Route::get('/' . $productSlug, fn () => app(PageController::class)->product($productSlug))->name('legacy.' . $productSlug);
 }
 
 // E-Dönüşüm
 Route::get('/e-donusum', [PageController::class, 'eTransformationIndex'])->name('edonusum.index');
-Route::get('/e-donusum/{slug}', [PageController::class, 'eTransformation'])->name('edonusum.show');
+Route::get('/e-donusum/{slug}', [PageController::class, 'eTransformation'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('edonusum.show');
 foreach ([
     'e-fatura', 'e-arsiv-fatura', 'e-irsaliye', 'e-defter', 'e-mustahsil',
     'e-bilet', 'e-doviz', 'e-smm', 'e-mutabakat', 'kep', 'e-imza',
@@ -23,7 +27,9 @@ foreach ([
 }
 
 // Çözümler
-Route::get('/cozumler/{slug}', [PageController::class, 'solution'])->name('solution.show');
+Route::get('/cozumler/{slug}', [PageController::class, 'solution'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('solution.show');
 foreach (['donanim-satisi', 'bulut-yedekleme', 'internet-guvenligi', 'paygo-odeme-sistemleri'] as $solSlug) {
     Route::get('/' . $solSlug, fn () => app(PageController::class)->solution($solSlug))->name('legacy.' . $solSlug);
 }
