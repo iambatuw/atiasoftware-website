@@ -162,6 +162,17 @@
             'Karmaşık', 'ticari', 'süreçleri', 'sadeleştiriyor,',
             'veriyi', 'hızla', 'kârlı', 'kararlara', 'dönüştürüyoruz.',
         ];
+
+        $ecosystemTiles = [
+            ['icon' => 'muhasebe', 'label' => 'Ön Muhasebe', 'url' => route('product.show', 'on-muhasebe')],
+            ['icon' => 'hizli-satis', 'label' => 'Hızlı Satış', 'url' => route('product.show', 'hizli-satis')],
+            ['icon' => 'restoran', 'label' => 'Restoran & Kafe', 'url' => route('product.show', 'adisyon-takip')],
+            ['icon' => 'teknik-servis', 'label' => 'Teknik Servis', 'url' => route('product.show', 'teknik-servis')],
+            ['icon' => 'caller-id', 'label' => 'Caller ID', 'url' => route('product.show', 'adisyon-takip')],
+            ['icon' => 'uretim', 'label' => 'Üretim', 'url' => route('product.show', 'uretim')],
+            ['icon' => 'tekstil', 'label' => 'Tekstil Yönetimi', 'url' => route('product.show', 'tekstil-yonetimi')],
+            ['icon' => 'barkod', 'label' => 'Barkod Sistemleri', 'url' => route('solution.show', 'donanim-satisi')],
+        ];
     @endphp
 
     {{-- 1. Bölüm: Sola Hizalı Asimetrik Hero ve Çoklu Cihaz Vitrini --}}
@@ -453,6 +464,89 @@
                         @endforeach
                     </div>
                 </div>
+            </div>
+
+            {{-- Kompakt Modül ve Çözüm Ekosistemi Şeridi --}}
+            <div class="mt-12 sm:mt-14 pt-8 border-t border-surface-border/80">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+                    <div>
+                        <p class="text-xs font-bold tracking-wide text-atia-600">Çözüm Ekosistemi</p>
+                        <h3 class="mt-0.5 text-base sm:text-lg font-extrabold text-ink">Tüm Modül ve Donanım Çözümlerimiz</h3>
+                    </div>
+                    <p class="text-xs text-ink-secondary">İlgili modül sayfasına tek tıkla geçin.</p>
+                </div>
+
+                <nav aria-label="Yazılım ve Donanım Modülleri">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+                        @foreach($ecosystemTiles as $tile)
+                            <a href="{{ $tile['url'] }}"
+                                class="group touch-target rounded-2xl border border-surface-border bg-surface-card px-2.5 py-3.5 flex flex-col items-center justify-center gap-2 text-center shadow-xs hover:border-atia-500 hover:-translate-y-0.5 transition-all">
+                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-atia-100 text-atia-600 group-hover:bg-atia-600 group-hover:text-white transition-colors">
+                                @switch($tile['icon'])
+                                    @case('muhasebe')
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                                            <rect x="4" y="3.5" width="11" height="17" rx="2" />
+                                            <path stroke-linecap="round" d="M7 7.5h5M7 11.5h1.5M10.5 11.5H12M7 14.5h1.5M10.5 14.5H12M7 17.5h1.5M10.5 17.5H12" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 5v12.5l1.5 2.5 1.5-2.5V5a1.5 1.5 0 00-3 0z" />
+                                        </svg>
+                                        @break
+                                    @case('hizli-satis')
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                                            <rect x="4" y="5" width="11.5" height="15" rx="2" />
+                                            <path stroke-linecap="round" d="M7 8.5h5.5M7 12.5h1.5M10 12.5h1.5M7 15.5h1.5M10 15.5h1.5" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.5 9.5H20a1.5 1.5 0 011.5 1.5v5a1.5 1.5 0 01-1.5 1.5h-4.5" />
+                                        </svg>
+                                        @break
+                                    @case('restoran')
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                                            <circle cx="12" cy="12" r="5" />
+                                            <circle cx="12" cy="12" r="2.75" />
+                                            <path stroke-linecap="round" d="M4.5 5v5.5a1.5 1.5 0 001.5 1.5v7M3.5 5v3.5M5.5 5v3.5M19.5 5v14M19.5 5c1.2 1.2 1.2 4.5 0 5.5" />
+                                        </svg>
+                                        @break
+                                    @case('teknik-servis')
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                                        </svg>
+                                        @break
+                                    @case('caller-id')
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6.5C4 14 10 20 17.5 20h1.2a1.8 1.8 0 001.8-1.8v-2a1.2 1.2 0 00-.9-1.15l-3.1-.78a1.2 1.2 0 00-1.25.43l-.8.95a10 10 0 01-5.1-5.1l.95-.8a1.2 1.2 0 00.43-1.25L9 5.9A1.2 1.2 0 007.85 5H5.8A1.8 1.8 0 004 6.8z" />
+                                            <circle cx="17" cy="7" r="4" />
+                                            <path stroke-linecap="round" d="M15.8 5.6v2.8M17.6 5.6h.6a1.1 1.1 0 010 2.8h-.6V5.6z" />
+                                        </svg>
+                                        @break
+                                    @case('uretim')
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                                            <rect x="3" y="15" width="18" height="4" rx="2" />
+                                            <path stroke-linecap="round" d="M7 17h.01M12 17h.01M17 17h.01" />
+                                            <rect x="5" y="10" width="6" height="5" rx="1" />
+                                            <circle cx="16" cy="7" r="2" />
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 15v-3.5a2 2 0 012-2h2a2 2 0 012 2V15" />
+                                        </svg>
+                                        @break
+                                    @case('tekstil')
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 5h5l1 14H5L6 5z" />
+                                            <path stroke-linecap="round" d="M4.5 5h8M4 19h9M6 9l5.5 2M5.8 13l5.7 2" />
+                                            <circle cx="16" cy="17.5" r="1.5" />
+                                            <circle cx="20" cy="17.5" r="1.5" />
+                                            <path stroke-linecap="round" d="M16.8 16.2L20.5 6M19.2 16.2L15.5 6" />
+                                        </svg>
+                                        @break
+                                    @case('barkod')
+                                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6.5l8 2.5a1.5 1.5 0 011 1.4v2a1.5 1.5 0 01-1.5 1.5h-2.5l-1.5 5.5H11l1.2-6-3.2-.8 1.5-6.1z" />
+                                            <path stroke-linecap="round" d="M4 13v5M6.5 13v5M9 14v4" />
+                                        </svg>
+                                        @break
+                                @endswitch
+                            </span>
+                            <span class="text-xs font-bold text-ink leading-tight">{{ $tile['label'] }}</span>
+                        </a>
+                    @endforeach
+                </div>
+            </nav>
             </div>
         </div>
     </section>
