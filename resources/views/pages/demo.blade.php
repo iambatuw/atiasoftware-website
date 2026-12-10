@@ -43,6 +43,10 @@
 
                         <form method="POST" action="{{ route('demo.submit') }}" class="space-y-5">
                             @csrf
+                            <div class="hidden" aria-hidden="true">
+                                <label for="demo_website_url">Web Sitesi</label>
+                                <input type="text" id="demo_website_url" name="website_url" value="" tabindex="-1" autocomplete="off">
+                            </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label for="full_name" class="block text-sm font-semibold text-ink">Ad Soyad *</label>
