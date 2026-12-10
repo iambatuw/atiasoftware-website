@@ -6,7 +6,7 @@
 @section('content')
     @php $company = \App\Data\Catalog::COMPANY; @endphp
 
-    <section class="bg-gradient-to-b from-[#dde5ec] to-surface-canvas pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-surface-border">
+    <section class="bg-gradient-to-b from-[#cbd5e0] to-surface-canvas pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="max-w-3xl">
                 <h1 class="display-hero text-ink">E-Dönüşüm Çözümleri</h1>
