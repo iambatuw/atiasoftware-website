@@ -43,7 +43,9 @@ class WebsitePagesTest extends TestCase
         foreach ($urls as $url) {
             $response = $this->get($url);
             $response->assertStatus(200);
-            $response->assertSee('+90 (212) 909 49 56');
+            $response->assertSee('+90 (282) 654 23 93');
+            $response->assertSee('tel:+902826542393', false);
+            $response->assertSee('+90-282-654-2393', false);
             $response->assertHeader('X-Frame-Options', 'DENY');
             $response->assertHeader('X-Content-Type-Options', 'nosniff');
             $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
@@ -267,7 +269,7 @@ class WebsitePagesTest extends TestCase
         $llmsContent = (string) file_get_contents(public_path('llms.txt'));
         $this->assertStringContainsString('Mali Mühür', $llmsContent);
         $this->assertStringContainsString('Çorlu', $llmsContent);
-        $this->assertStringContainsString('+90 (212) 909 49 56', $llmsContent);
+        $this->assertStringContainsString('+90 (282) 654 23 93', $llmsContent);
 
         $pos = $this->get('/cozumler/pos-cozumleri');
         $pos->assertStatus(200);
