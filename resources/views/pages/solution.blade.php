@@ -86,6 +86,50 @@
         </div>
     </section>
 
+    @if(!empty($solution['systems']))
+        <section class="py-12 sm:py-16 bg-surface-canvas border-b border-surface-border">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6">
+                <div class="max-w-2xl mb-8">
+                    <p class="text-xs font-bold tracking-wide text-atia-600">Desteklenen ÖKC Markaları</p>
+                    <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">Paygo ve Hugin Entegrasyonları</h2>
+                    <p class="mt-2 text-sm sm:text-base text-ink-secondary">
+                        İşletmenizin mevcut veya yeni alacağı yazarkasa POS donanımını ATİA kasalarınızla tam uyumlu çalıştırın.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    @foreach($solution['systems'] as $sys)
+                        <div class="atia-panel p-6 sm:p-8 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <h3 class="text-xl font-extrabold text-ink">{{ $sys['brand'] }}</h3>
+                                    <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-700 shrink-0">{{ $sys['badge'] }}</span>
+                                </div>
+                                <p class="mt-3 text-sm sm:text-base text-ink-secondary leading-relaxed">
+                                    {{ $sys['summary'] }}
+                                </p>
+                                <ul class="mt-5 space-y-2.5 border-t border-surface-border/80 pt-4">
+                                    @foreach($sys['points'] as $pt)
+                                        <li class="flex items-start gap-2.5 text-sm text-ink">
+                                            <span class="mt-2 h-1.5 w-1.5 rounded-full bg-atia-600 shrink-0"></span>
+                                            <span>{{ $pt }}</span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-surface-border/80 flex items-center justify-between gap-4">
+                                <span class="text-xs text-ink-secondary">Kurulum ve GMP3 bağlantısı dahil</span>
+                                <a href="{{ route('demo') }}?urun={{ $solution['slug'] }}" class="text-sm font-bold text-atia-600 hover:text-atia-700 transition-colors">
+                                    Bilgi ve Teklif Al
+                                </a>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     <x-faq-section :faqs="$seo['faqs']" :title="$solution['name'] . ' Hakkında Sıkça Sorulanlar'" />
 
     <section class="py-14 sm:py-16 bg-surface-soft border-t border-surface-border">
