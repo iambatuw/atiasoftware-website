@@ -75,7 +75,7 @@
                 @foreach($product['modules'] as $mod)
                     <div class="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start gsap-reveal">
                         <div class="lg:col-span-5">
-                            <h3 class="text-xl font-bold text-ink">{{ $mod['title'] }}</h3>
+                            <h3 class="text-xl font-extrabold text-ink">{{ $mod['title'] }}</h3>
                             <p class="mt-2 text-sm sm:text-base text-ink-secondary leading-relaxed">{{ $mod['description'] }}</p>
                         </div>
                         <ul class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -95,7 +95,7 @@
     {{-- Diğer ATİA Yazılımları --}}
     <section class="bg-surface-soft border-t border-surface-border py-14 sm:py-16">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-            <h2 class="text-xl sm:text-2xl font-bold text-ink">Diğer ATİA Yazılımları</h2>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-ink">Diğer ATİA Yazılımları</h2>
             <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                 @foreach($allProducts as $other)
                     @if($other['slug'] !== $product['slug'])
