@@ -143,35 +143,95 @@ class PageController extends Controller
 
     public function sitemap(): Response
     {
-        $urls = [
-            route('home'),
-            route('demo'),
-            route('edonusum.index'),
+        $today = now()->toDateString();
+        $entries = [
+            ['loc' => route('home'), 'changefreq' => 'daily', 'priority' => '1.0'],
+            ['loc' => route('demo'), 'changefreq' => 'weekly', 'priority' => '0.9'],
+            ['loc' => route('edonusum.index'), 'changefreq' => 'weekly', 'priority' => '0.9'],
         ];
 
         foreach (array_keys(Catalog::products()) as $slug) {
-            $urls[] = route('product.show', $slug);
+            $entries[] = ['loc' => route('product.show', $slug), 'changefreq' => 'weekly', 'priority' => '0.9'];
         }
 
         foreach (array_keys(Catalog::eTransformation()) as $slug) {
-            $urls[] = route('edonusum.show', $slug);
+            $prio = in_array($slug, ['e-fatura', 'e-arsiv-fatura', 'e-irsaliye', 'e-defter', 'mali-muhur', 'e-imza', 'kep'], true)
+                ? '0.9'
+                : '0.8';
+            $entries[] = ['loc' => route('edonusum.show', $slug), 'changefreq' => 'weekly', 'priority' => $prio];
         }
 
         foreach (array_keys(Catalog::solutions()) as $slug) {
-            $urls[] = route('solution.show', $slug);
+            $entries[] = ['loc' => route('solution.show', $slug), 'changefreq' => 'weekly', 'priority' => '0.8'];
         }
 
         foreach (array_keys(Catalog::corporatePages()) as $slug) {
-            $urls[] = route('page.' . $slug);
+            $prio = in_array($slug, ['hakkimizda', 'iletisim', 'atia-bayisi-olun'], true) ? '0.7' : '0.6';
+            $entries[] = ['loc' => route('page.' . $slug), 'changefreq' => 'monthly', 'priority' => $prio];
         }
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-        foreach ($urls as $url) {
-            $xml .= '    <url><loc>' . e($url) . '</loc><changefreq>weekly</changefreq></url>' . "\n";
+        foreach ($entries as $entry) {
+            $xml .= '    <url>' . "\n";
+            $xml .= '        <loc>' . e($entry['loc']) . '</loc>' . "\n";
+            $xml .= '        <lastmod>' . $today . '</lastmod>' . "\n";
+            $xml .= '        <changefreq>' . $entry['changefreq'] . '</changefreq>' . "\n";
+            $xml .= '        <priority>' . $entry['priority'] . '</priority>' . "\n";
+            $xml .= '    </url>' . "\n";
         }
         $xml .= '</urlset>';
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+    }
+
+    public function robots(): Response
+    {
+        $sitemapUrl = route('sitemap');
+        $llmsUrl = url('/llms.txt');
+
+        $lines = [
+            '# ATIA Yazılım (Aksiyon Bilişim) — Arama Motoru ve Yapay Zeka İndeksleme Politikası',
+            '# Yapay Zeka Bilgi Özeti: ' . $llmsUrl,
+            '',
+            'User-agent: *',
+            'Allow: /',
+            'Disallow: /storage/',
+            'Disallow: /up',
+            '',
+            'User-agent: Googlebot',
+            'Allow: /',
+            '',
+            'User-agent: Bingbot',
+            'Allow: /',
+            '',
+            'User-agent: Yandex',
+            'Allow: /',
+            '',
+            'User-agent: GPTBot',
+            'Allow: /',
+            '',
+            'User-agent: OAI-SearchBot',
+            'Allow: /',
+            '',
+            'User-agent: ChatGPT-User',
+            'Allow: /',
+            '',
+            'User-agent: ClaudeBot',
+            'Allow: /',
+            '',
+            'User-agent: PerplexityBot',
+            'Allow: /',
+            '',
+            'User-agent: Google-Extended',
+            'Allow: /',
+            '',
+            'User-agent: Applebot-Extended',
+            'Allow: /',
+            '',
+            'Sitemap: ' . $sitemapUrl,
+        ];
+
+        return response(implode("\n", $lines) . "\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 }
