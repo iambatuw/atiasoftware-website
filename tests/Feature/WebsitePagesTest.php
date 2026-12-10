@@ -215,4 +215,20 @@ class WebsitePagesTest extends TestCase
         ]);
         $badPost->assertSessionHasErrors(['full_name', 'phone']);
     }
+
+    public function test_sensitive_form_routes_disable_browser_cache_and_custom_404_renders(): void
+    {
+        foreach (['/demo', '/iletisim'] as $path) {
+            $res = $this->get($path);
+            $res->assertStatus(200);
+            $cacheControl = (string) $res->headers->get('Cache-Control');
+            $this->assertStringContainsString('no-store', $cacheControl);
+            $this->assertStringContainsString('no-cache', $cacheControl);
+            $this->assertStringContainsString('private', $cacheControl);
+        }
+
+        $notFound = $this->get('/olmayan-sayfa-yolu');
+        $notFound->assertStatus(404);
+        $notFound->assertSee('Aradığınız sayfa bulunamadı.');
+    }
 }
