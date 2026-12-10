@@ -230,5 +230,43 @@ class WebsitePagesTest extends TestCase
         $notFound = $this->get('/olmayan-sayfa-yolu');
         $notFound->assertStatus(404);
         $notFound->assertSee('Aradığınız sayfa bulunamadı.');
+        $notFound->assertSee('noindex, nofollow', false);
+    }
+
+    public function test_comprehensive_seo_geo_mali_muhur_robots_and_llms_files_are_configured(): void
+    {
+        $robots = $this->get('/robots.txt');
+        $robots->assertStatus(200);
+        $this->assertStringContainsString('text/plain', (string) $robots->headers->get('Content-Type'));
+        $robots->assertSee('Sitemap: ' . route('sitemap'), false);
+        $robots->assertSee('GPTBot');
+        $robots->assertSee('PerplexityBot');
+        $robots->assertSee('ClaudeBot');
+
+        $sitemap = $this->get('/sitemap.xml');
+        $sitemap->assertStatus(200);
+        $sitemap->assertSee(route('edonusum.show', 'mali-muhur'), false);
+        $sitemap->assertSee('<priority>1.0</priority>', false);
+        $sitemap->assertSee('<lastmod>', false);
+
+        $maliMuhur = $this->get('/mali-muhur');
+        $maliMuhur->assertStatus(200);
+        $maliMuhur->assertSee('rel="canonical" href="' . route('edonusum.show', 'mali-muhur') . '"', false);
+        $maliMuhur->assertSee('FAQPage');
+        $maliMuhur->assertSee('BreadcrumbList');
+        $maliMuhur->assertSee('Çorlu');
+
+        $onMuhasebe = $this->get('/urunler/on-muhasebe');
+        $onMuhasebe->assertStatus(200);
+        $onMuhasebe->assertSee('SoftwareApplication');
+        $onMuhasebe->assertSee('hreflang="tr-TR"', false);
+        $onMuhasebe->assertSee('llms.txt', false);
+
+        $this->assertFileExists(public_path('llms.txt'));
+        $this->assertFileExists(public_path('llms-full.txt'));
+        $llmsContent = (string) file_get_contents(public_path('llms.txt'));
+        $this->assertStringContainsString('Mali Mühür', $llmsContent);
+        $this->assertStringContainsString('Çorlu', $llmsContent);
+        $this->assertStringContainsString('+90 (212) 909 49 56', $llmsContent);
     }
 }
