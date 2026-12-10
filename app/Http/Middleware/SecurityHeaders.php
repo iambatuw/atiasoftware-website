@@ -12,10 +12,14 @@ class SecurityHeaders
     {
         $response = $next($request);
 
+        $response->headers->remove('X-Powered-By');
         $response->headers->set('X-Frame-Options', 'DENY');
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+        $response->headers->set('Cross-Origin-Opener-Policy', 'same-origin');
+        $response->headers->set('Cross-Origin-Resource-Policy', 'same-origin');
+        $response->headers->set('X-Permitted-Cross-Domain-Policies', 'none');
 
         $csp = implode('; ', [
             "default-src 'self'",
@@ -24,6 +28,7 @@ class SecurityHeaders
             "font-src 'self' data:",
             "img-src 'self' data:",
             "connect-src 'self'",
+            "frame-src 'none'",
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",
