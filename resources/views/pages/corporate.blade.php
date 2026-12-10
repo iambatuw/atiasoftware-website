@@ -9,10 +9,10 @@
         $slug = $page['slug'];
     @endphp
 
-    <section class="bg-gradient-to-b from-[#0C243E] to-surface-canvas pt-10 pb-12 sm:pt-16 sm:pb-16 border-b border-surface-border">
+    <section class="bg-gradient-to-b from-[#e5eef8] to-surface-canvas pt-10 pb-12 sm:pt-16 sm:pb-16 border-b border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <nav class="mb-5 flex items-center gap-2 text-xs font-medium text-ink-secondary" aria-label="Sayfa Yolu">
-                <a href="{{ route('home') }}" class="hover:text-atia-300 transition-colors">Ana Sayfa</a>
+                <a href="{{ route('home') }}" class="hover:text-atia-600 transition-colors">Ana Sayfa</a>
                 <span aria-hidden="true">/</span>
                 <span class="text-ink font-semibold">{{ $page['title'] }}</span>
             </nav>
@@ -50,15 +50,15 @@
                         </p>
                         <ul class="space-y-3 pt-2 text-sm sm:text-base text-ink">
                             <li class="flex items-start gap-2.5">
-                                <span class="mt-1.5 h-2 w-2 rounded-full bg-atia-400 shrink-0"></span>
+                                <span class="mt-1.5 h-2 w-2 rounded-full bg-atia-600 shrink-0"></span>
                                 <span>Yüksek bayi kar marjı ve yenileme gelir modeli</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <span class="mt-1.5 h-2 w-2 rounded-full bg-atia-400 shrink-0"></span>
+                                <span class="mt-1.5 h-2 w-2 rounded-full bg-atia-600 shrink-0"></span>
                                 <span>Merkez teknik destek ve kurulum eğitimi</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <span class="mt-1.5 h-2 w-2 rounded-full bg-atia-400 shrink-0"></span>
+                                <span class="mt-1.5 h-2 w-2 rounded-full bg-atia-600 shrink-0"></span>
                                 <span>E-Fatura, E-Arşiv ve donanım tedariğinde özel fiyatlandırma</span>
                             </li>
                         </ul>
@@ -67,10 +67,10 @@
                         <div class="atia-panel overflow-hidden">
                             <div class="flex items-center justify-between border-b border-surface-border px-6 py-4">
                                 <h3 class="text-lg font-bold text-ink">Bayilik Başvurusu</h3>
-                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">Çözüm Ortağı</span>
+                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-700">Çözüm Ortağı</span>
                             </div>
                             <div class="p-6 sm:p-7">
-                                <p class="text-sm text-ink-secondary leading-relaxed">Doğrudan <a href="{{ $company['phone_href'] }}" class="font-semibold text-atia-300 hover:text-ink tabular-nums">{{ $company['phone_display'] }}</a> numaralı hattımızdan veya iletişim formumuzdan bayilik görüşmesi talep edebilirsiniz.</p>
+                                <p class="text-sm text-ink-secondary leading-relaxed">Doğrudan <a href="{{ $company['phone_href'] }}" class="font-semibold text-atia-600 hover:text-atia-700 tabular-nums">{{ $company['phone_display'] }}</a> numaralı hattımızdan veya iletişim formumuzdan bayilik görüşmesi talep edebilirsiniz.</p>
                                 <a href="{{ route('page.iletisim') }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-6 py-3 text-sm font-semibold text-white hover:bg-atia-700 transition-colors">
                                     Başvuru Formuna Git
                                 </a>
@@ -85,17 +85,17 @@
                         <div class="atia-panel overflow-hidden">
                             <div class="flex items-center justify-between border-b border-surface-border px-6 py-4">
                                 <h2 class="text-lg font-bold text-ink">Resmi Hesap ve Ödeme Bilgileri</h2>
-                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">Havale / EFT</span>
+                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-700">Havale / EFT</span>
                             </div>
                             <div class="divide-y divide-surface-border/80">
                                 <div class="px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                     <div>
                                         <div class="text-xs font-semibold text-ink-secondary">Hesap Sahibi Unvanı</div>
-                                        <p class="mt-1 text-base font-semibold text-atia-300">{{ $company['legal_name'] }}</p>
+                                        <p class="mt-1 text-base font-semibold text-atia-600">{{ $company['legal_name'] }}</p>
                                     </div>
                                     <button type="button"
                                         data-copy-text="{{ $company['legal_name'] }}"
-                                        class="touch-target shrink-0 inline-flex items-center justify-center rounded-full border border-surface-border bg-surface-canvas px-4 py-2 text-xs font-semibold text-ink hover:border-atia-400 hover:bg-atia-100/70 transition-colors cursor-pointer">
+                                        class="touch-target shrink-0 inline-flex items-center justify-center rounded-full border border-surface-border bg-surface-canvas px-4 py-2 text-xs font-semibold text-ink hover:border-atia-500 hover:bg-atia-100/70 transition-colors cursor-pointer">
                                         Unvanı Kopyala
                                     </button>
                                 </div>
@@ -119,7 +119,7 @@
                         <div class="atia-panel overflow-hidden">
                             <div class="flex items-center justify-between border-b border-surface-border px-6 py-4">
                                 <span class="text-sm font-bold text-ink">6698 Sayılı KVKK Aydınlatma Metni</span>
-                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">2026 Güncel Sürüm</span>
+                                <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-700">2026 Güncel Sürüm</span>
                             </div>
                             <div class="p-6 text-sm text-ink-secondary leading-relaxed">
                                 <p class="max-w-[60ch]">
@@ -159,7 +159,7 @@
                         <div class="space-y-3">
                             <h2 class="text-lg font-bold text-ink">5. İlgili Kişinin KVKK Madde 11 Hakları</h2>
                             <p>
-                                Kişisel verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, amacına uygun kullanılıp kullanılmadığını sorgulama, eksik veya yanlış işlenen verilerin düzeltilmesini ve şartlar dahilinde silinmesini isteme haklarınıza ilişkin başvurularınızı <a href="mailto:{{ $company['email'] }}" class="font-semibold text-atia-300 hover:text-ink transition-colors">{{ $company['email'] }}</a> adresine yazılı olarak veya Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca iletebilirsiniz.
+                                Kişisel verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, amacına uygun kullanılıp kullanılmadığını sorgulama, eksik veya yanlış işlenen verilerin düzeltilmesini ve şartlar dahilinde silinmesini isteme haklarınıza ilişkin başvurularınızı <a href="mailto:{{ $company['email'] }}" class="font-semibold text-atia-600 hover:text-atia-700 transition-colors">{{ $company['email'] }}</a> adresine yazılı olarak veya Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca iletebilirsiniz.
                             </p>
                         </div>
                     </div>
@@ -176,19 +176,19 @@
                             <h2 class="text-lg font-bold text-ink">Yazılım ve Teknik Destek Uzmanı</h2>
                             <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">Ön muhasebe, SQL veri tabanı ve e-fatura süreçlerinde müşterilerimize telefon/uzak masaüstü desteği verecek ekip arkadaşları arıyoruz.</p>
                         </div>
-                        <span class="mt-5 text-xs font-semibold text-atia-300">Çorlu Merkez • Tam Zamanlı</span>
+                        <span class="mt-5 text-xs font-semibold text-atia-600">Çorlu Merkez • Tam Zamanlı</span>
                     </div>
                     <div class="atia-card p-6 flex flex-col justify-between">
                         <div>
                             <h2 class="text-lg font-bold text-ink">Saha Satış ve Kurulum Uzmanı</h2>
                             <p class="mt-2.5 text-sm text-ink-secondary leading-relaxed">Perakende, restoran ve üretim işletmelerine ürün demosu sunacak ve donanım kurulumlarını gerçekleştirecek adaylar.</p>
                         </div>
-                        <span class="mt-5 text-xs font-semibold text-atia-300">Saha Operasyonu • Tam Zamanlı</span>
+                        <span class="mt-5 text-xs font-semibold text-atia-600">Saha Operasyonu • Tam Zamanlı</span>
                     </div>
                     <div class="atia-panel overflow-hidden flex flex-col justify-between">
                         <div class="border-b border-surface-border px-6 py-4 flex items-center justify-between">
                             <h3 class="text-base font-bold text-ink">Başvuru Gönderin</h3>
-                            <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-300">Açık Pozisyonlar</span>
+                            <span class="rounded-full bg-atia-100 px-3 py-1 text-xs font-semibold text-atia-700">Açık Pozisyonlar</span>
                         </div>
                         <div class="p-6 flex-1 flex flex-col justify-between">
                             <p class="text-sm text-ink-secondary leading-relaxed">
@@ -217,9 +217,9 @@
                                 <div>
                                     <button type="button" data-faq-btn="faq-{{ $idx }}" aria-expanded="false" class="atia-panel-row touch-target flex w-full items-center justify-between gap-4 px-6 py-4.5 text-left text-base font-semibold text-ink cursor-pointer">
                                         <span>{{ $faq['q'] }}</span>
-                                        <span data-faq-icon class="text-xl font-normal text-atia-300 transition-transform shrink-0">+</span>
+                                        <span data-faq-icon class="text-xl font-normal text-atia-600 transition-transform shrink-0">+</span>
                                     </button>
-                                    <div id="faq-{{ $idx }}" class="hidden border-t border-surface-border/60 bg-surface-canvas/40 px-6 py-4 text-sm text-ink-secondary leading-relaxed">
+                                    <div id="faq-{{ $idx }}" class="hidden border-t border-surface-border/60 bg-surface-soft/50 px-6 py-4 text-sm text-ink-secondary leading-relaxed">
                                         {{ $faq['a'] }}
                                     </div>
                                 </div>
@@ -235,17 +235,17 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     <div class="atia-card p-6 flex flex-col justify-between">
                         <div>
-                            <div class="text-xs font-semibold text-atia-300">Windows 10 / 11 • Anında Destek</div>
+                            <div class="text-xs font-semibold text-atia-600">Windows 10 / 11 • Anında Destek</div>
                             <h2 class="mt-1.5 text-lg font-bold text-ink">Uzak Destek Bağlantı Aracı</h2>
                             <p class="mt-2 text-sm text-ink-secondary leading-relaxed">Teknik destek ekibimizin bilgisayarınıza güvenli bağlantı kurabilmesi için kullandığımız oturum destek istemcisi.</p>
                         </div>
-                        <a href="{{ $company['phone_href'] }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-xl bg-atia-100 px-4 py-2.5 text-sm font-semibold text-atia-300 hover:bg-atia-200 transition-colors">
+                        <a href="{{ $company['phone_href'] }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-xl bg-atia-100 px-4 py-2.5 text-sm font-semibold text-atia-700 hover:bg-atia-200 transition-colors">
                             Destek Hattı: {{ $company['phone_display'] }}
                         </a>
                     </div>
                     <div class="atia-card p-6 flex flex-col justify-between">
                         <div>
-                            <div class="text-xs font-semibold text-atia-300">Lisanslı Kullanıcılar • Sürüm Doğrulama</div>
+                            <div class="text-xs font-semibold text-atia-600">Lisanslı Kullanıcılar • Sürüm Doğrulama</div>
                             <h2 class="mt-1.5 text-lg font-bold text-ink">ATİA Güncel Kurulum Paketi</h2>
                             <p class="mt-2 text-sm text-ink-secondary leading-relaxed">Mevcut lisanslı işletmeler için veritabanı, barkod okuyucu ve terazi sürücülerini içeren güncel paket.</p>
                         </div>
@@ -255,7 +255,7 @@
                     </div>
                     <div class="atia-card p-6 flex flex-col justify-between">
                         <div>
-                            <div class="text-xs font-semibold text-atia-300">GİB E-Fatura • USB Token / Akıllı Kart</div>
+                            <div class="text-xs font-semibold text-atia-600">GİB E-Fatura • USB Token / Akıllı Kart</div>
                             <h2 class="mt-1.5 text-lg font-bold text-ink">E-İmza & Mali Mühür Sürücüleri</h2>
                             <p class="mt-2 text-sm text-ink-secondary leading-relaxed">USB token ve akıllı kart okuyucu kurulum adımları ile sürücü doğrulaması için kurulum rehberine göz atın.</p>
                         </div>
@@ -274,13 +274,13 @@
                     <div class="lg:col-span-7">
                         <div class="atia-panel p-6 sm:p-8">
                             @if(session('contact_success'))
-                                <div class="mb-6 rounded-xl border border-atia-400/50 bg-atia-100 p-4 text-sm font-medium text-ink" role="status">
+                                <div class="mb-6 rounded-xl border border-atia-500/40 bg-atia-100 p-4 text-sm font-medium text-ink" role="status">
                                     {{ session('contact_success') }}
                                 </div>
                             @endif
 
                             @if($errors->any())
-                                <div class="mb-6 rounded-xl border border-red-400/40 bg-red-950/60 p-4 text-sm text-red-200" role="alert">
+                                <div class="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-900" role="alert">
                                     <ul class="list-disc pl-5 space-y-1">
                                         @foreach($errors->all() as $error)
                                             <li>{{ $error }}</li>
@@ -299,31 +299,31 @@
                                     <div>
                                         <label for="c_name" class="block text-sm font-semibold text-ink">Ad Soyad *</label>
                                         <input type="text" id="c_name" name="full_name" value="{{ old('full_name') }}" required
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none">
+                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:outline-none">
                                     </div>
                                     <div>
                                         <label for="c_phone" class="block text-sm font-semibold text-ink">Telefon *</label>
                                         <input type="tel" id="c_phone" name="phone" value="{{ old('phone') }}" required
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none tabular-nums">
+                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:outline-none tabular-nums">
                                     </div>
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="c_email" class="block text-sm font-semibold text-ink">E-Posta</label>
                                         <input type="email" id="c_email" name="email" value="{{ old('email') }}"
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none">
+                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:outline-none">
                                     </div>
                                     <div>
                                         <label for="c_subject" class="block text-sm font-semibold text-ink">Konu *</label>
                                         <input type="text" id="c_subject" name="subject" value="{{ old('subject') }}" required
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none"
+                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:outline-none"
                                             placeholder="Satış, destek, bayilik...">
                                     </div>
                                 </div>
                                 <div>
                                     <label for="c_message" class="block text-sm font-semibold text-ink">Mesajınız *</label>
                                     <textarea id="c_message" name="message" rows="4" required
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-surface-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-400 focus:outline-none">{{ old('message') }}</textarea>
+                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:outline-none">{{ old('message') }}</textarea>
                                 </div>
                                 <button type="submit" class="touch-target w-full rounded-full bg-atia-600 px-6 py-3.5 text-base font-semibold text-white hover:bg-atia-700 transition-colors cursor-pointer">
                                     Mesajı Gönder
