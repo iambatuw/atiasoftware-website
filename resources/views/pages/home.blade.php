@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'ATİA Yazılım | İşletmenizin Tüm Ritmi Tek Platformda')
+@section('title', 'ATİA Ön Muhasebe, Mali Mühür ve Hızlı Satış | Çorlu, Tekirdağ')
+@section('meta_description', 'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli Ön Muhasebe, Hızlı Satış POS, Restoran Adisyon, Üretim, Teknik Servis, Mali Mühür ve E-Fatura.')
+@section('meta_keywords', 'ön muhasebe programı, çorlu ön muhasebe, tekirdağ ön muhasebe, istanbul ön muhasebe, mali mühür, e-fatura, hızlı satış barkod, restoran adisyon, tekstil yönetimi, atia yazılım')
 
 @section('content')
     @php
@@ -551,7 +553,10 @@
         </div>
     </section>
 
-    {{-- 5. Bölüm: Asimetrik Kapanış Bandı --}}
+    {{-- 5. Bölüm: Sıkça Sorulan Sorular (SEO ve Bilgi Bankası) --}}
+    <x-faq-section :faqs="\App\Data\Catalog::homeFaqs()" section-class="bg-surface-canvas border-b border-surface-border py-14 sm:py-16" />
+
+    {{-- 6. Bölüm: Asimetrik Kapanış Bandı --}}
     <section class="bg-surface-bright py-16 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 gsap-reveal">
             <div class="atia-panel p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -559,8 +564,8 @@
                     <h2 class="display-section font-extrabold text-ink">
                         İşletmenizi ATİA ile tanıştırmaya hazır mısınız?
                     </h2>
-                    <p class="mt-3 text-base sm:text-lg text-ink-secondary max-w-2xl leading-relaxed">
-                        Uzman ekibimiz, işletmenizin ihtiyaçlarına özel canlı demo sunumu için hazır.
+                    <p class="mt-3 text-base sm:text-lg text-ink-secondary max-w-[54ch] leading-relaxed">
+                        Çorlu, Tekirdağ, Trakya ve İstanbul başta olmak üzere Türkiye genelindeki ekibimiz, işletmenizin ihtiyaçlarına özel canlı demo ve yerinde kurulum için hazır.
                     </p>
                 </div>
                 <div class="lg:col-span-4 flex lg:justify-end">
