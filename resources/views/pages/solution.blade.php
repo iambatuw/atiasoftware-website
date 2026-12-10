@@ -1,7 +1,37 @@
 @extends('layouts.app')
 
-@section('title', $solution['name'] . ' | ATİA Yazılım')
-@section('meta_description', $solution['summary'])
+@php
+    $seo = \App\Data\Catalog::solutionSeo($solution);
+    $solSchema = [
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'Service',
+                'name' => $solution['name'],
+                'serviceType' => $solution['name'],
+                'description' => $seo['description'],
+                'url' => route('solution.show', $solution['slug']),
+                'provider' => ['@id' => url('/') . '#business'],
+                'areaServed' => ['Çorlu', 'Tekirdağ', 'İstanbul', 'Türkiye'],
+            ],
+            [
+                '@type' => 'BreadcrumbList',
+                'itemListElement' => [
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => 'Ana Sayfa', 'item' => route('home')],
+                    ['@type' => 'ListItem', 'position' => 2, 'name' => $solution['name'], 'item' => route('solution.show', $solution['slug'])],
+                ],
+            ],
+        ],
+    ];
+@endphp
+
+@section('title', $seo['title'])
+@section('meta_description', $seo['description'])
+@section('meta_keywords', $seo['keywords'])
+
+@push('structured_data')
+    <script type="application/ld+json">{!! json_encode($solSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+@endpush
 
 @section('content')
     @php $company = \App\Data\Catalog::COMPANY; @endphp
@@ -56,7 +86,9 @@
         </div>
     </section>
 
-    <section class="py-14 sm:py-16 bg-surface-soft">
+    <x-faq-section :faqs="$seo['faqs']" :title="$solution['name'] . ' Hakkında Sıkça Sorulanlar'" />
+
+    <section class="py-14 sm:py-16 bg-surface-soft border-t border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <h2 class="text-xl font-bold text-ink">Diğer Çözümlerimiz</h2>
             <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
