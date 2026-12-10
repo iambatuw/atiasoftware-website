@@ -175,6 +175,109 @@
             ['icon' => 'tekstil', 'label' => 'Tekstil Yönetimi', 'badge_bg' => '#355872', 'url' => route('product.show', 'tekstil-yonetimi')],
             ['icon' => 'barkod', 'label' => 'Barkod Sistemleri', 'badge_bg' => '#784B8A', 'url' => route('solution.show', 'donanim-satisi')],
         ];
+
+        $heroSlides = [
+            [
+                'nav' => 'Ön Muhasebe',
+                'top_title' => 'Ön Muhasebe ve Finans',
+                'top_badge' => 'GİB Uyumlu',
+                'footer_label' => 'E-Fatura Altyapısı',
+                'footer_value' => 'Doğrudan GİB Bağlantısı',
+                'eyebrow' => 'Finansal Özet',
+                'title' => 'Nakit Akışı ve E-Fatura',
+                'chart_title' => 'Haftalık Tahsilat Akışı',
+                'chart_badge' => '7 Gün',
+                'bars' => ['h-[44%]', 'h-[62%]', 'h-[54%]', 'h-[76%]', 'h-[92%]', 'h-[82%]', 'h-[98%]'],
+                'days' => ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'],
+                'feed_title' => 'Son İşlemler',
+                'rows' => [
+                    ['title' => 'E-Fatura #4821', 'meta' => 'Onaylandı', 'val' => '42.800 ₺', 'accent' => true],
+                    ['title' => 'POS Kasa #02', 'meta' => 'Gün Sonu', 'val' => '18.450 ₺', 'accent' => false],
+                    ['title' => 'Tekstil Parti #19', 'meta' => 'Sevkiyat', 'val' => '1.200 Adet', 'accent' => false],
+                ],
+                'url' => route('product.show', 'on-muhasebe'),
+            ],
+            [
+                'nav' => 'Hızlı Satış',
+                'top_title' => 'Hızlı Satış ve Kasa POS',
+                'top_badge' => 'Çevrimdışı Hazır',
+                'footer_label' => 'Donanım Bağlantısı',
+                'footer_value' => 'Terazi, ÖKC & Paygo',
+                'eyebrow' => 'Anlık Kasa Akışı',
+                'title' => 'Barkodlu Satış ve Terazi',
+                'chart_title' => 'Günlük Kasa Yoğunluğu',
+                'chart_badge' => 'Canlı',
+                'bars' => ['h-[52%]', 'h-[68%]', 'h-[84%]', 'h-[72%]', 'h-[96%]', 'h-[88%]', 'h-[64%]'],
+                'days' => ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00'],
+                'feed_title' => 'Kasa Hareketleri',
+                'rows' => [
+                    ['title' => 'Market Kasa #01', 'meta' => '218 Fiş • Aktif', 'val' => '64.890 ₺', 'accent' => true],
+                    ['title' => 'Terazi Gramaj', 'meta' => '0,640 kg Otomatik', 'val' => '243,20 ₺', 'accent' => false],
+                    ['title' => 'Paygo / Hugin POS', 'meta' => 'GMP3 Onaylı', 'val' => '421,20 ₺', 'accent' => false],
+                ],
+                'url' => route('product.show', 'hizli-satis'),
+            ],
+            [
+                'nav' => 'Adisyon Takip',
+                'top_title' => 'Restoran & Kafe Adisyon',
+                'top_badge' => 'Caller ID Aktif',
+                'footer_label' => 'Sipariş Yönlendirme',
+                'footer_value' => 'Mutfak & Bar Yazıcısı',
+                'eyebrow' => 'Salon ve Paket',
+                'title' => 'Masa Düzeni ve Kurye',
+                'chart_title' => 'Servis ve Masa Dağılımı',
+                'chart_badge' => '14 Masa',
+                'bars' => ['h-[38%]', 'h-[58%]', 'h-[86%]', 'h-[66%]', 'h-[78%]', 'h-[94%]', 'h-[90%]'],
+                'days' => ['Öğle', '14:00', '16:00', '18:00', '19:00', '20:00', '22:00'],
+                'feed_title' => 'Açık Siparişler',
+                'rows' => [
+                    ['title' => 'Bahçe Masa #04', 'meta' => '4 Kişi • Mutfak Hazır', 'val' => '1.480 ₺', 'accent' => true],
+                    ['title' => 'Salon Masa #02', 'meta' => 'Hesap İstendi', 'val' => '860 ₺', 'accent' => false],
+                    ['title' => 'Paket • Caller ID', 'meta' => 'Kurye Yolda', 'val' => '540 ₺', 'accent' => false],
+                ],
+                'url' => route('product.show', 'adisyon-takip'),
+            ],
+            [
+                'nav' => 'Üretim ve Tekstil',
+                'top_title' => 'Üretim, MRP & Tekstil',
+                'top_badge' => 'Reçete & Fason',
+                'footer_label' => 'Maliyet Kontrolü',
+                'footer_value' => 'Fire ve Parti/Lot Takibi',
+                'eyebrow' => 'Atölye Planlama',
+                'title' => 'İş Emri ve Renk-Beden',
+                'chart_title' => 'Haftalık Üretim Hacmi',
+                'chart_badge' => '%84 Bitti',
+                'bars' => ['h-[60%]', 'h-[74%]', 'h-[80%]', 'h-[68%]', 'h-[90%]', 'h-[86%]', 'h-[72%]'],
+                'days' => ['Kesim', 'Dikim', 'Baskı', 'Ütü', 'Paket', 'Kalite', 'Sevk'],
+                'feed_title' => 'Aktif Emirler',
+                'rows' => [
+                    ['title' => 'İş Emri #2045', 'meta' => 'Montaj • %75 Tamam', 'val' => '124.500 ₺', 'accent' => true],
+                    ['title' => 'Tekstil Fason #118', 'meta' => '4 Renk • S/M/L/XL', 'val' => '4.800 Adet', 'accent' => false],
+                    ['title' => 'Çeki Listesi #044', 'meta' => '32 Koli • Onaylı', 'val' => 'Sevk Hazır', 'accent' => false],
+                ],
+                'url' => route('product.show', 'uretim'),
+            ],
+            [
+                'nav' => 'E-Dönüşüm',
+                'top_title' => 'GİB E-Dönüşüm Merkezi',
+                'top_badge' => 'Mali Mühür & E-İmza',
+                'footer_label' => 'Resmi Saklama',
+                'footer_value' => 'TÜBİTAK Kamu SM Uyumlu',
+                'eyebrow' => 'Dijital Mevzuat',
+                'title' => 'E-Fatura, E-Arşiv & Berat',
+                'chart_title' => 'Aylık Belge İletimi',
+                'chart_badge' => '10 Yıl Arşiv',
+                'bars' => ['h-[56%]', 'h-[70%]', 'h-[78%]', 'h-[84%]', 'h-[92%]', 'h-[88%]', 'h-[95%]'],
+                'days' => ['E-Fat', 'E-Arş', 'E-İrs', 'E-Def', 'M.Müh', 'E-İmz', 'KEP'],
+                'feed_title' => 'Son Belgeler',
+                'rows' => [
+                    ['title' => 'GİB E-Fatura Onayı', 'meta' => 'Otomatik Cari İşlendi', 'val' => 'İletildi', 'accent' => true],
+                    ['title' => 'E-Defter Beratı', 'meta' => 'Mali Mühür Onaylı', 'val' => 'Arşivlendi', 'accent' => false],
+                    ['title' => 'Toplu E-Mutabakat', 'meta' => 'BA/BS Gönderimi', 'val' => '%100 Uyum', 'accent' => false],
+                ],
+                'url' => route('edonusum.index'),
+            ],
+        ];
     @endphp
 
     {{-- 1. Bölüm: Sola Hizalı Asimetrik Hero ve Çoklu Cihaz Vitrini --}}
@@ -200,100 +303,100 @@
                     </div>
                 </div>
 
-                {{-- Sağ Sütun: Odaklı Ürün Vitrini --}}
+                {{-- Sağ Sütun: Odaklı Ürün Vitrini (Otomatik Sırayla Geçişli) --}}
                 <div class="lg:col-span-7 hero-stage-motion">
-                    <div class="rounded-2xl border border-surface-border bg-surface-card shadow-2xl shadow-slate-900/10 overflow-hidden">
+                    <div data-hero-showcase class="rounded-2xl border border-surface-border bg-surface-card shadow-2xl shadow-slate-900/10 overflow-hidden">
                         <div class="flex items-center justify-between border-b border-surface-border bg-surface-soft px-5 py-3.5">
-                            <span class="text-sm font-bold text-ink">
-                                Ön Muhasebe ve Finans
+                            <span data-hero-top-title class="text-sm font-bold text-ink">
+                                {{ $heroSlides[0]['top_title'] }}
                             </span>
-                            <span class="rounded-full bg-atia-100 border border-atia-200 px-3 py-0.5 text-xs font-semibold text-atia-700">
-                                GİB Uyumlu
+                            <span data-hero-top-badge class="rounded-full bg-atia-100 border border-atia-200 px-3 py-0.5 text-xs font-semibold text-atia-700">
+                                {{ $heroSlides[0]['top_badge'] }}
                             </span>
                         </div>
 
                         <div class="grid grid-cols-12 bg-surface-card">
                             {{-- Kenar Çubuğu --}}
                             <div class="hidden sm:flex col-span-4 flex-col justify-between border-r border-surface-border bg-surface-soft p-4">
-                                <div class="space-y-1">
+                                <div class="space-y-1" role="tablist" aria-label="Vitrin Modül Geçişi">
                                     <div class="px-3 pb-2 text-xs font-bold text-ink-secondary">Modüller</div>
-                                    <a href="{{ route('product.show', 'on-muhasebe') }}" class="flex items-center rounded-xl bg-atia-100 px-3 py-2 text-sm font-semibold text-atia-700">
-                                        <span>Ön Muhasebe</span>
-                                    </a>
-                                    <a href="{{ route('product.show', 'hizli-satis') }}" class="flex items-center rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
-                                        <span>Hızlı Satış</span>
-                                    </a>
-                                    <a href="{{ route('product.show', 'adisyon-takip') }}" class="flex items-center rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
-                                        <span>Adisyon Takip</span>
-                                    </a>
-                                    <a href="{{ route('product.show', 'uretim') }}" class="flex items-center rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
-                                        <span>Üretim ve Tekstil</span>
-                                    </a>
-                                    <a href="{{ route('edonusum.index') }}" class="flex items-center rounded-xl px-3 py-2 text-sm font-medium text-ink-secondary hover:bg-atia-100 hover:text-ink transition-colors">
-                                        <span>E-Dönüşüm</span>
-                                    </a>
+                                    @foreach($heroSlides as $sIdx => $slide)
+                                        @php $isFirstSlide = $sIdx === 0; @endphp
+                                        <button type="button"
+                                            role="tab"
+                                            aria-selected="{{ $isFirstSlide ? 'true' : 'false' }}"
+                                            data-hero-tab="{{ $sIdx }}"
+                                            data-top-title="{{ $slide['top_title'] }}"
+                                            data-top-badge="{{ $slide['top_badge'] }}"
+                                            data-footer-label="{{ $slide['footer_label'] }}"
+                                            data-footer-value="{{ $slide['footer_value'] }}"
+                                            class="w-full text-left flex items-center rounded-xl px-3 py-2 text-sm transition-colors cursor-pointer {{ $isFirstSlide ? 'bg-atia-100 text-atia-700 font-semibold' : 'text-ink-secondary font-medium hover:bg-atia-100 hover:text-ink' }}">
+                                            <span>{{ $slide['nav'] }}</span>
+                                        </button>
+                                    @endforeach
                                 </div>
 
                                 <div class="mt-5 pt-3 border-t border-surface-border">
-                                    <div class="text-xs text-ink-secondary">E-Fatura Altyapısı</div>
-                                    <div class="mt-1 text-xs font-semibold text-ink">Doğrudan GİB Bağlantısı</div>
+                                    <div data-hero-footer-label class="text-xs text-ink-secondary">{{ $heroSlides[0]['footer_label'] }}</div>
+                                    <div data-hero-footer-value class="mt-1 text-xs font-semibold text-ink">{{ $heroSlides[0]['footer_value'] }}</div>
                                 </div>
                             </div>
 
                             {{-- Ana Çalışma Alanı --}}
                             <div class="col-span-12 sm:col-span-8 p-5 sm:p-6">
-                                <div class="text-xs font-semibold text-atia-600">Finansal Özet</div>
-                                <div class="text-lg font-extrabold text-ink mt-0.5">Nakit Akışı ve E-Fatura</div>
+                                @foreach($heroSlides as $sIdx => $slide)
+                                    @php $isFirstSlide = $sIdx === 0; @endphp
+                                    <div data-hero-panel="{{ $sIdx }}" class="{{ $isFirstSlide ? '' : 'hidden' }}">
+                                        <div class="flex items-start justify-between gap-3">
+                                            <div>
+                                                <div class="text-xs font-semibold text-atia-600">{{ $slide['eyebrow'] }}</div>
+                                                <div class="text-lg font-extrabold text-ink mt-0.5">{{ $slide['title'] }}</div>
+                                            </div>
+                                            <a href="{{ $slide['url'] }}" class="shrink-0 text-xs font-bold text-atia-600 hover:text-atia-700 transition-colors">
+                                                İncele ›
+                                            </a>
+                                        </div>
 
-                                <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-5 border-t border-surface-border pt-4">
-                                    {{-- Haftalık Tahsilat Grafiği --}}
-                                    <div class="sm:col-span-7 sm:pr-4 sm:border-r border-surface-border">
-                                        <div class="flex items-center justify-between mb-3">
-                                            <span class="text-xs font-semibold text-ink">Haftalık Tahsilat Akışı</span>
-                                            <span class="rounded-full bg-atia-100 px-2.5 py-0.5 text-xs font-semibold text-atia-700">7 Gün</span>
-                                        </div>
-                                        <div class="h-28 flex items-end justify-between gap-2 pt-2" aria-hidden="true">
-                                            <div class="hero-bar origin-bottom w-full rounded-t-lg bg-surface-border/75 h-[44%]"></div>
-                                            <div class="hero-bar origin-bottom w-full rounded-t-lg bg-surface-border h-[62%]"></div>
-                                            <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-200 h-[54%]"></div>
-                                            <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-300 h-[76%]"></div>
-                                            <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-500 h-[92%]"></div>
-                                            <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-400 h-[82%]"></div>
-                                            <div class="hero-bar origin-bottom w-full rounded-t-lg bg-atia-600 h-[98%]"></div>
-                                        </div>
-                                        <div class="mt-2 flex justify-between text-xs font-semibold text-ink-secondary">
-                                            <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
+                                        <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-5 border-t border-surface-border pt-4">
+                                            {{-- Haftalık / Günlük Grafik --}}
+                                            <div class="sm:col-span-7 sm:pr-4 sm:border-r border-surface-border">
+                                                <div class="flex items-center justify-between mb-3">
+                                                    <span class="text-xs font-semibold text-ink">{{ $slide['chart_title'] }}</span>
+                                                    <span class="rounded-full bg-atia-100 px-2.5 py-0.5 text-xs font-semibold text-atia-700">{{ $slide['chart_badge'] }}</span>
+                                                </div>
+                                                <div class="h-28 flex items-end justify-between gap-2 pt-2" aria-hidden="true">
+                                                    @php
+                                                        $barColors = ['bg-surface-border/75', 'bg-surface-border', 'bg-atia-200', 'bg-atia-300', 'bg-atia-500', 'bg-atia-400', 'bg-atia-600'];
+                                                    @endphp
+                                                    @foreach($slide['bars'] as $bIdx => $barHeight)
+                                                        <div class="hero-bar origin-bottom w-full rounded-t-lg {{ $barColors[$bIdx] ?? 'bg-atia-500' }} {{ $barHeight }}"></div>
+                                                    @endforeach
+                                                </div>
+                                                <div class="mt-2 flex justify-between text-[11px] font-semibold text-ink-secondary">
+                                                    @foreach($slide['days'] as $dayLabel)
+                                                        <span>{{ $dayLabel }}</span>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+
+                                            {{-- Son İşlem Hareketleri --}}
+                                            <div class="sm:col-span-5">
+                                                <div class="text-xs font-semibold text-ink mb-3">{{ $slide['feed_title'] }}</div>
+                                                <div class="space-y-2.5">
+                                                    @foreach($slide['rows'] as $rIdx => $r)
+                                                        <div class="hero-feed-row flex items-center justify-between gap-2 {{ $rIdx < 2 ? 'pb-2 border-b border-surface-border' : '' }}">
+                                                            <div class="min-w-0">
+                                                                <div class="text-xs font-bold text-ink truncate">{{ $r['title'] }}</div>
+                                                                <div class="text-xs text-ink-secondary truncate">{{ $r['meta'] }}</div>
+                                                            </div>
+                                                            <span class="text-xs font-bold shrink-0 tabular-nums {{ !empty($r['accent']) ? 'text-atia-600' : 'text-ink' }}">{{ $r['val'] }}</span>
+                                                        </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-
-                                    {{-- Son İşlem Hareketleri --}}
-                                    <div class="sm:col-span-5">
-                                        <div class="text-xs font-semibold text-ink mb-3">Son İşlemler</div>
-                                        <div class="space-y-2.5">
-                                            <div class="hero-feed-row flex items-center justify-between pb-2 border-b border-surface-border">
-                                                <div>
-                                                    <div class="text-xs font-bold text-ink">E-Fatura #4821</div>
-                                                    <div class="text-xs text-ink-secondary">Onaylandı</div>
-                                                </div>
-                                                <span class="text-xs font-bold text-atia-600 tabular-nums">42.800 ₺</span>
-                                            </div>
-                                            <div class="hero-feed-row flex items-center justify-between pb-2 border-b border-surface-border">
-                                                <div>
-                                                    <div class="text-xs font-bold text-ink">POS Kasa #02</div>
-                                                    <div class="text-xs text-ink-secondary">Gün Sonu</div>
-                                                </div>
-                                                <span class="text-xs font-bold text-ink tabular-nums">18.450 ₺</span>
-                                            </div>
-                                            <div class="hero-feed-row flex items-center justify-between">
-                                                <div>
-                                                    <div class="text-xs font-bold text-ink">Tekstil Parti #19</div>
-                                                    <div class="text-xs text-ink-secondary">Sevkiyat</div>
-                                                </div>
-                                                <span class="text-xs font-bold text-ink tabular-nums">1.200 Adet</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                @endforeach
                             </div>
                         </div>
                     </div>
