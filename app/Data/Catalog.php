@@ -7,8 +7,8 @@ class Catalog
     public const COMPANY = [
         'brand' => 'ATİA Yazılım',
         'legal_name' => 'Aksiyon Bilişim İletişim Özel Eğitim ve Mimarlık Hizmetleri San. Tic. Ltd. Şti.',
-        'phone_display' => '+90 (212) 909 49 56',
-        'phone_href' => 'tel:+902129094956',
+        'phone_display' => '+90 (282) 654 23 93',
+        'phone_href' => 'tel:+902826542393',
         'email' => 'info@atiasoft.net',
         'address' => 'Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ',
         'maps_place_name' => 'Aksiyon Bilişim',
