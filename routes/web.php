@@ -27,10 +27,13 @@ foreach ([
 }
 
 // Çözümler
+Route::redirect('/cozumler/paygo-odeme-sistemleri', '/cozumler/pos-cozumleri', 301);
+Route::redirect('/paygo-odeme-sistemleri', '/cozumler/pos-cozumleri', 301);
+Route::redirect('/hugin', '/cozumler/pos-cozumleri', 301);
 Route::get('/cozumler/{slug}', [PageController::class, 'solution'])
     ->where('slug', '[a-z0-9-]+')
     ->name('solution.show');
-foreach (['donanim-satisi', 'bulut-yedekleme', 'internet-guvenligi', 'paygo-odeme-sistemleri'] as $solSlug) {
+foreach (['donanim-satisi', 'bulut-yedekleme', 'internet-guvenligi', 'pos-cozumleri'] as $solSlug) {
     Route::get('/' . $solSlug, fn () => app(PageController::class)->solution($solSlug))->name('legacy.' . $solSlug);
 }
 
