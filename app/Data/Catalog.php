@@ -10,7 +10,13 @@ class Catalog
         'phone_display' => '+90 (212) 909 49 56',
         'phone_href' => 'tel:+902129094956',
         'email' => 'info@atiasoft.net',
-        'address' => 'Hacı Salih Sk. No:6, 59850 Çorlu / Tekirdağ',
+        'address' => 'Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ',
+        'maps_place_name' => 'Aksiyon Bilişim',
+        'maps_url' => 'https://www.google.com/maps/search/?api=1&query=Aksiyon+Bili%C5%9Fim+%C5%9Eeyh+Sinan+Hac%C4%B1+Salih+Sk.+8B+59850+%C3%87orlu+Tekirda%C4%9F',
+        'geo' => [
+            'lat' => '41.160841',
+            'lng' => '27.800036',
+        ],
         'founded_year' => 2003,
     ];
 
