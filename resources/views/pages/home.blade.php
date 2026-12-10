@@ -206,11 +206,15 @@
                 'footer_value' => 'Terazi, ÖKC & Paygo',
                 'eyebrow' => 'Anlık Kasa Akışı',
                 'title' => 'Barkodlu Satış ve Terazi',
-                'visual_type' => 'bars',
-                'chart_title' => 'Günlük Kasa Yoğunluğu',
-                'chart_badge' => 'Canlı',
-                'bars' => ['h-[52%]', 'h-[68%]', 'h-[84%]', 'h-[72%]', 'h-[96%]', 'h-[88%]', 'h-[64%]'],
-                'days' => ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00', '21:00'],
+                'visual_type' => 'pos_grid',
+                'chart_title' => 'Kasa & Donanım',
+                'chart_badge' => '4 Cihaz',
+                'devices' => [
+                    ['icon' => 'kasa', 'name' => 'Kasa #01', 'state' => '218 Fiş • Aktif', 'active' => true],
+                    ['icon' => 'barkod', 'name' => 'Barkod', 'state' => 'Seri Tarama', 'active' => true],
+                    ['icon' => 'terazi', 'name' => 'Terazi', 'state' => '0,64 kg Tartım', 'active' => true],
+                    ['icon' => 'okc', 'name' => 'Paygo ÖKC', 'state' => 'GMP3 Hazır', 'active' => false],
+                ],
                 'feed_title' => 'Kasa Hareketleri',
                 'rows' => [
                     ['title' => 'Market Kasa #01', 'meta' => '218 Fiş • Aktif', 'val' => '64.890 ₺', 'accent' => true],
@@ -231,10 +235,10 @@
                 'chart_title' => 'Aktif Masa Durumu',
                 'chart_badge' => '14 / 24 Dolu',
                 'tables' => [
-                    ['name' => 'Bahçe 01', 'state' => 'Açık • 640 ₺', 'active' => true],
-                    ['name' => 'Bahçe 04', 'state' => 'Hazır • 1.480 ₺', 'active' => true],
-                    ['name' => 'Salon 02', 'state' => 'Hesap • 860 ₺', 'active' => true],
-                    ['name' => 'Salon 05', 'state' => 'Müsait', 'active' => false],
+                    ['icon' => 'masa', 'name' => 'Bahçe 01', 'state' => 'Açık • 640 ₺', 'active' => true],
+                    ['icon' => 'masa', 'name' => 'Bahçe 04', 'state' => 'Hazır • 1.480 ₺', 'active' => true],
+                    ['icon' => 'masa', 'name' => 'Salon 02', 'state' => 'Hesap • 860 ₺', 'active' => true],
+                    ['icon' => 'masa', 'name' => 'Salon 05', 'state' => 'Müsait', 'active' => false],
                 ],
                 'feed_title' => 'Açık Siparişler',
                 'rows' => [
@@ -252,13 +256,16 @@
                 'footer_value' => 'Fire ve Parti/Lot Takibi',
                 'eyebrow' => 'Atölye Planlama',
                 'title' => 'İş Emri ve Renk-Beden',
-                'visual_type' => 'progress',
-                'chart_title' => 'Hat & Atölye İlerlemesi',
+                'visual_type' => 'production',
+                'chart_title' => 'Kumaş & Depo Durumu',
                 'chart_badge' => '4.800 Adet',
+                'facilities' => [
+                    ['icon' => 'kumas', 'name' => 'Kumaş Stoku', 'meta' => '24 Top Kumaş'],
+                    ['icon' => 'depo', 'name' => 'Merkez Depo', 'meta' => 'Raf B-12 • Hazır'],
+                ],
                 'stages' => [
-                    ['label' => 'Kesimhane & Pastal', 'pct' => 'w-full', 'val' => '%100'],
-                    ['label' => 'Fason Dikim Bandı', 'pct' => 'w-[82%]', 'val' => '%82'],
-                    ['label' => 'Ütü, Paket & Çeki', 'pct' => 'w-[64%]', 'val' => '%64'],
+                    ['label' => 'Kesim & Dikim Bandı', 'pct' => 'w-[86%]', 'val' => '%86'],
+                    ['label' => 'Ütü, Paket & Çeki', 'pct' => 'w-[68%]', 'val' => '%68'],
                 ],
                 'feed_title' => 'Aktif Emirler',
                 'rows' => [
@@ -280,10 +287,10 @@
                 'chart_title' => 'Aktif GİB Modülleri',
                 'chart_badge' => '10 Yıl Arşiv',
                 'statuses' => [
-                    ['name' => 'E-Fatura', 'state' => 'Doğrudan GİB'],
-                    ['name' => 'Mali Mühür', 'state' => 'Token Aktif'],
-                    ['name' => 'E-İrsaliye', 'state' => 'QR & Berat'],
-                    ['name' => 'E-Mutabakat', 'state' => 'BA/BS Hazır'],
+                    ['icon' => 'efatura', 'name' => 'E-Fatura', 'state' => 'GİB Onaylı'],
+                    ['icon' => 'mali-muhur', 'name' => 'Mali Mühür', 'state' => 'Token Aktif'],
+                    ['icon' => 'eirsaliye', 'name' => 'E-İrsaliye', 'state' => 'QR & Berat'],
+                    ['icon' => 'emutabakat', 'name' => 'E-Mutabakat', 'state' => 'BA/BS Hazır'],
                 ],
                 'feed_title' => 'Belge Durumları',
                 'rows' => [
@@ -395,38 +402,64 @@
                                                             <span>{{ $dayLabel }}</span>
                                                         @endforeach
                                                     </div>
-                                                @elseif($slide['visual_type'] === 'tables')
-                                                    <div class="grid grid-cols-2 gap-2.5 pt-1">
-                                                        @foreach($slide['tables'] as $tbl)
-                                                            <div class="hero-visual-item rounded-xl border px-3 py-2.5 {{ $tbl['active'] ? 'border-atia-300 bg-atia-100/70' : 'border-surface-border bg-surface-soft' }}">
-                                                                <div class="text-xs font-bold text-ink">{{ $tbl['name'] }}</div>
-                                                                <div class="mt-0.5 text-[11px] font-medium {{ $tbl['active'] ? 'text-atia-700' : 'text-ink-secondary' }}">{{ $tbl['state'] }}</div>
+                                                @elseif(in_array($slide['visual_type'], ['pos_grid', 'tables'], true))
+                                                    @php
+                                                        $cards = $slide['devices'] ?? $slide['tables'] ?? [];
+                                                    @endphp
+                                                    <div class="grid grid-cols-2 gap-2 pt-1">
+                                                        @foreach($cards as $card)
+                                                            <div class="hero-visual-item rounded-xl border px-2.5 py-2 {{ !empty($card['active']) ? 'border-atia-300 bg-atia-100/70' : 'border-surface-border bg-surface-soft' }}">
+                                                                <div class="flex items-center justify-between gap-2">
+                                                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-surface-card border border-surface-border/70">
+                                                                        <x-hero-icon :name="$card['icon']" class="h-4 w-4" />
+                                                                    </span>
+                                                                    <span class="h-1.5 w-1.5 rounded-full {{ !empty($card['active']) ? 'bg-atia-500' : 'bg-surface-border' }}"></span>
+                                                                </div>
+                                                                <div class="mt-1.5 text-xs font-bold text-ink truncate">{{ $card['name'] }}</div>
+                                                                <div class="mt-0.5 text-[11px] font-medium truncate {{ !empty($card['active']) ? 'text-atia-700' : 'text-ink-secondary' }}">{{ $card['state'] }}</div>
                                                             </div>
                                                         @endforeach
                                                     </div>
-                                                @elseif($slide['visual_type'] === 'progress')
-                                                    <div class="space-y-3 pt-1">
+                                                @elseif($slide['visual_type'] === 'production')
+                                                    <div class="grid grid-cols-2 gap-2 pt-1">
+                                                        @foreach($slide['facilities'] as $fac)
+                                                            <div class="hero-visual-item rounded-xl border border-surface-border bg-surface-soft px-2.5 py-2">
+                                                                <div class="flex items-center justify-between gap-2">
+                                                                    <span class="flex h-8 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-card border border-surface-border/80">
+                                                                        <x-hero-icon :name="$fac['icon']" class="h-5 w-6" />
+                                                                    </span>
+                                                                    <span class="rounded-full bg-atia-100 px-1.5 py-0.5 text-[10px] font-bold text-atia-700">Aktif</span>
+                                                                </div>
+                                                                <div class="mt-1.5 text-xs font-bold text-ink truncate">{{ $fac['name'] }}</div>
+                                                                <div class="mt-0.5 text-[11px] font-medium text-atia-700 truncate">{{ $fac['meta'] }}</div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                    <div class="space-y-2 mt-2.5">
                                                         @foreach($slide['stages'] as $stg)
                                                             <div class="hero-visual-item">
                                                                 <div class="flex items-center justify-between text-xs mb-1">
                                                                     <span class="font-semibold text-ink">{{ $stg['label'] }}</span>
                                                                     <span class="font-bold text-atia-600 tabular-nums">{{ $stg['val'] }}</span>
                                                                 </div>
-                                                                <div class="h-2 w-full rounded-full bg-surface-soft overflow-hidden">
+                                                                <div class="h-1.5 w-full rounded-full bg-surface-soft overflow-hidden">
                                                                     <div class="h-full rounded-full bg-atia-600 {{ $stg['pct'] }}"></div>
                                                                 </div>
                                                             </div>
                                                         @endforeach
                                                     </div>
                                                 @elseif($slide['visual_type'] === 'statuses')
-                                                    <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                                    <div class="grid grid-cols-2 gap-2 pt-1">
                                                         @foreach($slide['statuses'] as $st)
-                                                            <div class="hero-visual-item rounded-xl border border-surface-border bg-surface-soft px-3 py-2.5">
-                                                                <div class="text-xs font-bold text-ink">{{ $st['name'] }}</div>
-                                                                <div class="mt-1 inline-flex items-center gap-1.5 text-[11px] font-semibold text-atia-700">
-                                                                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-atia-500"></span>
-                                                                    <span>{{ $st['state'] }}</span>
+                                                            <div class="hero-visual-item rounded-xl border border-surface-border bg-surface-soft px-2.5 py-2">
+                                                                <div class="flex items-center justify-between gap-2">
+                                                                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-surface-card border border-surface-border/70">
+                                                                        <x-hero-icon :name="$st['icon']" class="h-4 w-4" />
+                                                                    </span>
+                                                                    <span class="h-1.5 w-1.5 rounded-full bg-atia-500"></span>
                                                                 </div>
+                                                                <div class="mt-1.5 text-xs font-bold text-ink truncate">{{ $st['name'] }}</div>
+                                                                <div class="mt-0.5 text-[11px] font-semibold text-atia-700 truncate">{{ $st['state'] }}</div>
                                                             </div>
                                                         @endforeach
                                                     </div>
