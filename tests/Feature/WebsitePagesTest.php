@@ -263,6 +263,10 @@ class WebsitePagesTest extends TestCase
         $onMuhasebe->assertSee('SoftwareApplication');
         $onMuhasebe->assertSee('hreflang="tr-TR"', false);
         $onMuhasebe->assertSee('llms.txt', false);
+        $onMuhasebe->assertSee('Masaüstü Uygulama (İnternetsiz)');
+        $onMuhasebe->assertSee('Web Sürümü (İnternetli)');
+        $onMuhasebe->assertSee('on-muhasebe-masaustu.jpg', false);
+        $onMuhasebe->assertSee('on-muhasebe-web.jpg', false);
 
         $this->assertFileExists(public_path('llms.txt'));
         $this->assertFileExists(public_path('llms-full.txt'));
