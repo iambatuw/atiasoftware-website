@@ -6,7 +6,7 @@
 @section('content')
     @php $company = \App\Data\Catalog::COMPANY; @endphp
 
-    <section class="bg-gradient-to-b from-[#e5eef8] to-surface-canvas pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-surface-border">
+    <section class="bg-gradient-to-b from-[#dde5ec] to-surface-canvas pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-surface-border">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <nav class="mb-6 flex items-center gap-2 text-xs font-medium text-ink-secondary" aria-label="Sayfa Yolu">
                 <a href="{{ route('home') }}" class="hover:text-atia-600 transition-colors">Ana Sayfa</a>
