@@ -88,6 +88,7 @@
                     'knowsAbout' => [
                         'Ön Muhasebe Programı',
                         'Hızlı Satış ve Barkodlu POS Sistemleri',
+                        'POS Çözümleri (Paygo ve Hugin ÖKC)',
                         'Restoran Adisyon Otomasyonu',
                         'Üretim ve Maliyet Takip Yazılımı (MRP)',
                         'Teknik Servis Takip Programı',
