@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initWorkflowStory();
     initFaqAccordions();
     initCopyButtons();
+    initImageLightbox();
 });
 
 function initMotion() {
@@ -488,5 +489,63 @@ function initCopyButtons() {
                 // Tarayıcı pano izni yoksa sessizce yoksay
             }
         });
+    });
+}
+
+function initImageLightbox() {
+    const triggers = document.querySelectorAll('[data-lightbox-src]');
+    if (!triggers.length) return;
+
+    const modal = document.createElement('div');
+    modal.className = 'hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs p-3 sm:p-6 flex items-center justify-center';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Büyütülmüş Ekran Görüntüsü');
+
+    modal.innerHTML = `
+        <div class="relative w-full max-w-6xl rounded-2xl border border-surface-border bg-surface-card p-2 sm:p-4 shadow-2xl">
+            <div class="flex items-center justify-between gap-3 px-2 pb-2.5">
+                <p data-lightbox-caption class="text-xs sm:text-sm font-semibold text-ink truncate"></p>
+                <button type="button" data-lightbox-close class="touch-target shrink-0 rounded-full border border-surface-border bg-surface-soft px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-atia-100 cursor-pointer">
+                    Kapat ✕
+                </button>
+            </div>
+            <div class="overflow-auto max-h-[82vh] rounded-xl border border-surface-border bg-white">
+                <img data-lightbox-img src="" alt="" class="w-full min-w-[780px] sm:min-w-0 h-auto block">
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(modal);
+    const imgEl = modal.querySelector('[data-lightbox-img]');
+    const captionEl = modal.querySelector('[data-lightbox-caption]');
+    const closeBtn = modal.querySelector('[data-lightbox-close]');
+
+    const closeModal = () => {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+    };
+
+    triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const src = btn.getAttribute('data-lightbox-src');
+            const alt = btn.getAttribute('data-lightbox-alt') || '';
+            if (!src) return;
+            imgEl.setAttribute('src', src);
+            imgEl.setAttribute('alt', alt);
+            captionEl.textContent = alt;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        });
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal();
+        }
     });
 }
