@@ -432,7 +432,7 @@
             </span>
         </a>
     </div>
-    <!-- #batuhan -->
+    <!-- batuhan -->
     <!-- https://github.com/iambatuw -->
 </body>
 </html>
