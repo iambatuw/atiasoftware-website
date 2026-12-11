@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'ATİA Ön Muhasebe, Mali Mühür ve Hızlı Satış | Çorlu, Tekirdağ')
+@section('title', 'ATIA Ön Muhasebe, Mali Mühür ve Hızlı Satış | Çorlu, Tekirdağ')
 @section('meta_description', 'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli Ön Muhasebe, Hızlı Satış POS, Restoran Adisyon, Üretim, Teknik Servis, Mali Mühür ve E-Fatura.')
 @section('meta_keywords', 'ön muhasebe programı, çorlu ön muhasebe, tekirdağ ön muhasebe, istanbul ön muhasebe, mali mühür, e-fatura, hızlı satış barkod, restoran adisyon, tekstil yönetimi, atia yazılım')
 
@@ -210,7 +210,7 @@
                 'chart_title' => 'Kasa & Donanım İstasyonu',
                 'chart_badge' => 'Canlı Bağlantı',
                 'photo' => 'images/hero-pos.jpg',
-                'photo_alt' => 'ATİA Hızlı Satış POS kasası, barkod okuyucu, dijital terazi ve yazarkasa POS donanımı',
+                'photo_alt' => 'ATIA Hızlı Satış POS kasası, barkod okuyucu, dijital terazi ve yazarkasa POS donanımı',
                 'highlights' => [
                     ['title' => 'Barkod & Terazi', 'meta' => '0,64 kg • Anlık Tartım', 'active' => true],
                     ['title' => 'Paygo / Hugin ÖKC', 'meta' => 'GMP3 Çevrimdışı', 'active' => false],
@@ -312,7 +312,7 @@
                         İşletmenizin tüm ritmi tek platformda.
                     </h1>
                     <p class="mt-5 text-base sm:text-lg text-ink-secondary max-w-xl leading-relaxed hero-stagger">
-                        ATİA Yazılım; ön muhasebe, hızlı satış, adisyon, üretim ve e-dönüşüm süreçlerinizi tek sade ekosistemde birleştirir.
+                        ATIA Yazılım; ön muhasebe, hızlı satış, adisyon, üretim ve e-dönüşüm süreçlerinizi tek sade ekosistemde birleştirir.
                     </p>
                     <div class="mt-8 flex flex-wrap items-center gap-4 hero-stagger">
                         <a href="{{ route('demo') }}" class="touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-slate-900/12 hover:bg-atia-700 hover:-translate-y-0.5 active:scale-[0.98] transition-all">
@@ -706,7 +706,7 @@
             <div class="atia-panel p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-8 text-left">
                     <h2 class="display-section font-extrabold text-ink">
-                        İşletmenizi ATİA ile tanıştırmaya hazır mısınız?
+                        İşletmenizi ATIA ile tanıştırmaya hazır mısınız?
                     </h2>
                     <p class="mt-3 text-base sm:text-lg text-ink-secondary max-w-[54ch] leading-relaxed">
                         Çorlu, Tekirdağ, Trakya ve İstanbul başta olmak üzere Türkiye genelindeki ekibimiz, işletmenizin ihtiyaçlarına özel canlı demo ve yerinde kurulum için hazır.
