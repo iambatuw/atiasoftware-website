@@ -111,7 +111,7 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'efe.ertan@atiasoft.net'),
+        'address' => env('MAIL_FROM_ADDRESS', 'aksiyonbilisim403@gmail.com'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'ATIA Yazılım')),
     ],
 
