@@ -333,31 +333,46 @@
                                     <div>
                                         <label for="c_name" class="block text-sm font-semibold text-ink">Ad Soyad *</label>
                                         <input type="text" id="c_name" name="full_name" value="{{ old('full_name') }}" required
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none">
+                                            aria-invalid="{{ $errors->has('full_name') ? 'true' : 'false' }}"
+                                            class="mt-1.5 block w-full rounded-xl border {{ $errors->has('full_name') ? 'border-red-500 bg-red-50/40' : 'border-surface-border bg-[#dce2e8]' }} px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
+                                            placeholder="Örn. Ahmet Yılmaz">
+                                        @error('full_name')
+                                            <p class="mt-1 text-xs font-medium text-red-700" role="alert">{{ $message }}</p>
+                                        @enderror
                                     </div>
-                                    <div>
-                                        <label for="c_phone" class="block text-sm font-semibold text-ink">Telefon *</label>
-                                        <input type="tel" id="c_phone" name="phone" value="{{ old('phone') }}" required
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none tabular-nums">
-                                    </div>
+                                    <x-phone-input id="c_phone" label="Telefon *" />
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label for="c_email" class="block text-sm font-semibold text-ink">E-Posta</label>
                                         <input type="email" id="c_email" name="email" value="{{ old('email') }}"
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none">
+                                            aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
+                                            class="mt-1.5 block w-full rounded-xl border {{ $errors->has('email') ? 'border-red-500 bg-red-50/40' : 'border-surface-border bg-[#dce2e8]' }} px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
+                                            placeholder="adiniz@firma.com">
+                                        @error('email')
+                                            <p class="mt-1 text-xs font-medium text-red-700" role="alert">{{ $message }}</p>
+                                        @enderror
                                     </div>
                                     <div>
                                         <label for="c_subject" class="block text-sm font-semibold text-ink">Konu *</label>
                                         <input type="text" id="c_subject" name="subject" value="{{ old('subject') }}" required
-                                            class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
+                                            aria-invalid="{{ $errors->has('subject') ? 'true' : 'false' }}"
+                                            class="mt-1.5 block w-full rounded-xl border {{ $errors->has('subject') ? 'border-red-500 bg-red-50/40' : 'border-surface-border bg-[#dce2e8]' }} px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
                                             placeholder="Satış, destek, bayilik...">
+                                        @error('subject')
+                                            <p class="mt-1 text-xs font-medium text-red-700" role="alert">{{ $message }}</p>
+                                        @enderror
                                     </div>
                                 </div>
                                 <div>
                                     <label for="c_message" class="block text-sm font-semibold text-ink">Mesajınız *</label>
                                     <textarea id="c_message" name="message" rows="4" required
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none">{{ old('message') }}</textarea>
+                                        aria-invalid="{{ $errors->has('message') ? 'true' : 'false' }}"
+                                        class="mt-1.5 block w-full rounded-xl border {{ $errors->has('message') ? 'border-red-500 bg-red-50/40' : 'border-surface-border bg-[#dce2e8]' }} px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
+                                        placeholder="Talebinizi veya sorunuzu kısaca yazın.">{{ old('message') }}</textarea>
+                                    @error('message')
+                                        <p class="mt-1 text-xs font-medium text-red-700" role="alert">{{ $message }}</p>
+                                    @enderror
                                 </div>
                                 <button type="submit" class="touch-target w-full rounded-full bg-atia-600 px-6 py-3.5 text-base font-semibold text-white hover:bg-atia-700 transition-colors cursor-pointer">
                                     Mesajı Gönder
