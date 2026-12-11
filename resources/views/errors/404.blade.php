@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Sayfa Bulunamadı | ATİA Yazılım')
+@section('title', 'Sayfa Bulunamadı | ATIA Yazılım')
 @section('meta_robots', 'noindex, nofollow')
 
 @section('content')
@@ -10,7 +10,7 @@
                 <div class="text-sm font-bold text-atia-600 tabular-nums">404</div>
                 <h1 class="display-section mt-2 text-ink">Aradığınız sayfa bulunamadı.</h1>
                 <p class="mt-3 max-w-xl text-base text-ink-secondary leading-relaxed">
-                    Bağlantı güncellenmiş veya kaldırılmış olabilir. Ana sayfaya dönerek ATİA ticari yazılımları ve E-Dönüşüm çözümlerini inceleyebilirsiniz.
+                    Bağlantı güncellenmiş veya kaldırılmış olabilir. Ana sayfaya dönerek ATIA ticari yazılımları ve E-Dönüşüm çözümlerini inceleyebilirsiniz.
                 </p>
                 <div class="mt-7 flex flex-wrap gap-3">
                     <a href="{{ route('home') }}" class="touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-7 py-3.5 text-sm font-semibold text-white hover:bg-atia-700 transition-colors">
