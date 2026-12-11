@@ -1,14 +1,14 @@
-# ATİA Yazılım (Aksiyon Bilişim)
+# ATIA Yazılım (Aksiyon Bilişim)
 
-> ATİA Yazılım, 2003 yılından bu yana Çorlu/Tekirdağ merkezli olarak Çorlu, Tekirdağ, Çerkezköy, Ergene, Trakya, İstanbul ve tüm Türkiye genelinde ön muhasebe, hızlı satış POS, restoran adisyon, üretim/MRP, teknik servis, tekstil yönetimi, donanım satışı, Mali Mühür ve GİB uyumlu e-dönüşüm çözümleri geliştiren ticari yazılım firmasıdır.
+> ATIA Yazılım, 2003 yılından bu yana Çorlu/Tekirdağ merkezli olarak Çorlu, Tekirdağ, Çerkezköy, Ergene, Trakya, İstanbul ve tüm Türkiye genelinde ön muhasebe, hızlı satış POS, restoran adisyon, üretim/MRP, teknik servis, tekstil yönetimi, donanım satışı, Mali Mühür ve GİB uyumlu e-dönüşüm çözümleri geliştiren ticari yazılım firmasıdır.
 
 - Resmi Unvan: Aksiyon Bilişim İletişim Özel Eğitim ve Mimarlık Hizmetleri San. Tic. Ltd. Şti.
-- Marka Adı: ATİA Yazılım / ATİA
+- Marka Adı: ATIA Yazılım / ATIA
 - Adres: Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ, Türkiye
 - Telefon: +90 (212) 909 46 56
 - E-Posta: info@atiasoft.net
 - Hizmet Bölgeleri: Çorlu, Tekirdağ, Ergene, Çerkezköy, Kapaklı, Süleymanpaşa, Silivri, İstanbul ve tüm Türkiye (yerinde kurulum + uzaktan destek)
-- Ayrıntılı Bilgi Dosyası: [ATİA Tam Ürün ve Hizmet Özeti](/llms-full.txt)
+- Ayrıntılı Bilgi Dosyası: [ATIA Tam Ürün ve Hizmet Özeti](/llms-full.txt)
 
 ## Ticari Yazılım Modülleri
 
@@ -23,7 +23,7 @@
 
 - [E-Dönüşüm Çözümleri Ana Sayfası](/e-donusum): GİB uyumlu tüm elektronik belge ve imza çözümleri.
 - [Mali Mühür Başvuru ve Kurulumu](/e-donusum/mali-muhur): Limited ve Anonim şirketler için TÜBİTAK Kamu SM Mali Mühür başvurusu, kart okuyucu sürücü kurulumu ve E-Fatura/E-Defter aktivasyonu.
-- [E-Fatura](/e-donusum/e-fatura): ATİA Ön Muhasebe içinde doğrudan GİB uyumlu E-Fatura kesme, alma ve 10 yıl dijital arşivleme.
+- [E-Fatura](/e-donusum/e-fatura): ATIA Ön Muhasebe içinde doğrudan GİB uyumlu E-Fatura kesme, alma ve 10 yıl dijital arşivleme.
 - [E-Arşiv Fatura](/e-donusum/e-arsiv-fatura): Son tüketici ve e-fatura dışı alıcılara e-posta/SMS destekli hızlı E-Arşiv fatura.
 - [E-İrsaliye](/e-donusum/e-irsaliye): Sevkiyatlarda QR kodlu dijital irsaliye ve tek tuşla faturalama.
 - [E-Defter](/e-donusum/e-defter): Mali Mühür veya E-İmza ile GİB Yevmiye ve Kebir berat gönderimi.
@@ -45,6 +45,6 @@
 
 - [Ücretsiz Demo Talebi](/demo): Çorlu, Tekirdağ, İstanbul yerinde veya Türkiye geneli online canlı demo randevusu.
 - [İletişim ve Adres Bilgileri](/iletisim): +90 (212) 909 46 56 | Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ.
-- [Hakkımızda](/hakkimizda): 2003'ten bugüne ATİA Yazılım hikayesi.
-- [ATİA Bayisi Olun](/atia-bayisi-olun): Trakya, İstanbul ve Türkiye geneli bayilik başvurusu.
+- [Hakkımızda](/hakkimizda): 2003'ten bugüne ATIA Yazılım hikayesi.
+- [ATIA Bayisi Olun](/atia-bayisi-olun): Trakya, İstanbul ve Türkiye geneli bayilik başvurusu.
 - [Dokümantasyon ve Yardım](/dokumantasyon): Kurulum, E-Fatura ve Mali Mühür rehberleri.
