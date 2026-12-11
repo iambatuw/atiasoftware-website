@@ -13,7 +13,7 @@
         '@graph' => [
             [
                 '@type' => $pageType,
-                'name' => $page['title'] . ' | ATİA Yazılım',
+                'name' => $page['title'] . ' | ATIA Yazılım',
                 'description' => $page['subtitle'] . ' Çorlu, Tekirdağ, İstanbul ve Türkiye geneli hizmet.',
                 'url' => route('page.' . $slug),
                 'about' => ['@id' => url('/') . '#business'],
@@ -29,7 +29,7 @@
     ];
 @endphp
 
-@section('title', $page['title'] . ' — Çorlu, Tekirdağ, İstanbul | ATİA Yazılım')
+@section('title', $page['title'] . ' — Çorlu, Tekirdağ, İstanbul | ATIA Yazılım')
 @section('meta_description', $page['subtitle'] . ' Çorlu, Tekirdağ, İstanbul ve Türkiye geneli destek.')
 @section('meta_keywords', mb_strtolower($page['title']) . ', atia yazılım, aksiyon bilişim çorlu, tekirdağ yazılım firması, istanbul ön muhasebe, mali mühür destek')
 
@@ -61,7 +61,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     <div class="lg:col-span-7 max-w-[65ch] space-y-5 text-base text-ink-secondary leading-relaxed">
                         <p>
-                            <strong class="text-ink">ATİA Yazılım</strong>, 2003 yılından bu yana {{ $company['legal_name'] }} bünyesinde ticari yazılım, barkod otomasyonu, üretim takibi ve e-dönüşüm çözümleri geliştiren teknoloji firmasıdır.
+                            <strong class="text-ink">ATIA Yazılım</strong>, 2003 yılından bu yana {{ $company['legal_name'] }} bünyesinde ticari yazılım, barkod otomasyonu, üretim takibi ve e-dönüşüm çözümleri geliştiren teknoloji firmasıdır.
                         </p>
                         <p>
                             Çorlu/Tekirdağ merkezli ekibimizle Çerkezköy, Ergene, Kapaklı, Trakya ve İstanbul başta olmak üzere Türkiye genelindeki KOBİ'lere, perakende mağazalarına, restoranlara, teknik servislere ve tekstil üreticilerine saha gerçeklerine uygun, hızlı ve uzun ömürlü yazılımlar sunuyoruz.
@@ -78,9 +78,9 @@
             @elseif($slug === 'atia-bayisi-olun')
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                     <div class="lg:col-span-6 space-y-4">
-                        <h2 class="text-2xl font-bold text-ink">Bölgenizde ATİA Çözüm Ortağı Olun</h2>
+                        <h2 class="text-2xl font-bold text-ink">Bölgenizde ATIA Çözüm Ortağı Olun</h2>
                         <p class="text-base text-ink-secondary leading-relaxed">
-                            Bilgisayar, barkod donanımı, yazarkasa POS veya muhasebe danışmanlığı alanında faaliyet gösteriyorsanız ATİA bayilik ağına katılarak müşterilerinize anahtar teslim ticari yazılım ve e-dönüşüm hizmeti sunabilirsiniz.
+                            Bilgisayar, barkod donanımı, yazarkasa POS veya muhasebe danışmanlığı alanında faaliyet gösteriyorsanız ATIA bayilik ağına katılarak müşterilerinize anahtar teslim ticari yazılım ve e-dönüşüm hizmeti sunabilirsiniz.
                         </p>
                         <ul class="space-y-3 pt-2 text-sm sm:text-base text-ink">
                             <li class="flex items-start gap-2.5">
@@ -157,7 +157,7 @@
                             </div>
                             <div class="p-6 text-sm text-ink-secondary leading-relaxed">
                                 <p class="max-w-[60ch]">
-                                    İşbu aydınlatma metni, <strong class="text-ink">ATİA Yazılım</strong> tarafından 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ ile Kanun'un 2024–2026 güncel değişiklikleri çerçevesinde ilgili kişileri bilgilendirmek amacıyla hazırlanmıştır.
+                                    İşbu aydınlatma metni, <strong class="text-ink">ATIA Yazılım</strong> tarafından 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 10. maddesi ve Aydınlatma Yükümlülüğünün Yerine Getirilmesinde Uyulacak Usul ve Esaslar Hakkında Tebliğ ile Kanun'un 2024–2026 güncel değişiklikleri çerçevesinde ilgili kişileri bilgilendirmek amacıyla hazırlanmıştır.
                                 </p>
                             </div>
                         </div>
@@ -240,7 +240,7 @@
                     <div class="lg:col-span-7">
                         @php
                             $faqs = [
-                                ['q' => 'ATİA Ön Muhasebe verilerim E-Fatura ile nasıl eşleşir?', 'a' => 'Gelen ve giden faturalarınız vergi numarası ve stok koduna göre otomatik eşleştirilir. Tek onayla cari ve stok kartlarınıza işlenir.'],
+                                ['q' => 'ATIA Ön Muhasebe verilerim E-Fatura ile nasıl eşleşir?', 'a' => 'Gelen ve giden faturalarınız vergi numarası ve stok koduna göre otomatik eşleştirilir. Tek onayla cari ve stok kartlarınıza işlenir.'],
                                 ['q' => 'İnternet kesildiğinde Hızlı Satış kasam çalışmaya devam eder mi?', 'a' => 'Evet. Hızlı Satış modülü yerel veritabanıyla kesintisiz çalışır; internet geri geldiğinde satış hareketleri merkeze otomatik aktarılır.'],
                                 ['q' => 'Çoklu şube veya depo takibi yapabilir miyim?', 'a' => 'Evet. Merkez ve şubeler arasındaki stok transferlerini, şube bazlı kasa ve ciro raporlarını tek panelden izleyebilirsiniz.'],
                                 ['q' => 'Kurulum ve kullanıcı eğitimi nasıl sağlanıyor?', 'a' => 'Lisans aktivasyonu sonrasında uzak bağlantı veya yerinde kurulum ile veritabanı ayarlarınız yapılır ve ekibinize kullanım eğitimi verilir.'],
@@ -280,7 +280,7 @@
                     <div class="atia-card p-6 flex flex-col justify-between">
                         <div>
                             <div class="text-xs font-semibold text-atia-600">Lisanslı Kullanıcılar • Sürüm Doğrulama</div>
-                            <h2 class="mt-1.5 text-lg font-bold text-ink">ATİA Güncel Kurulum Paketi</h2>
+                            <h2 class="mt-1.5 text-lg font-bold text-ink">ATIA Güncel Kurulum Paketi</h2>
                             <p class="mt-2 text-sm text-ink-secondary leading-relaxed">Mevcut lisanslı işletmeler için veritabanı, barkod okuyucu ve terazi sürücülerini içeren güncel paket.</p>
                         </div>
                         <a href="{{ route('page.iletisim') }}" class="mt-5 touch-target inline-flex items-center justify-center rounded-xl border border-surface-border bg-surface-canvas px-4 py-2.5 text-sm font-semibold text-ink hover:bg-atia-100 transition-colors">
