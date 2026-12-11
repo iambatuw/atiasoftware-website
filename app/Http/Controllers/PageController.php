@@ -103,13 +103,16 @@ class PageController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
+        $catalogItems = Catalog::products() + Catalog::eTransformation() + Catalog::solutions();
+        $moduleLabel = $catalogItems[$demo->product]['title'] ?? $demo->product;
+
         $this->dispatchLeadMail('Demo Talebi', [
             'Kayıt No' => (string) $demo->id,
             'Ad Soyad' => $demo->full_name,
             'Firma' => $demo->company,
             'Telefon' => $demo->phone,
             'E-Posta' => $demo->email,
-            'Modül' => $demo->product,
+            'Modül' => $moduleLabel,
             'Not' => $demo->notes,
         ]);
 
