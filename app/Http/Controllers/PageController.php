@@ -116,7 +116,7 @@ class PageController extends Controller
             'Not' => $demo->notes,
         ]);
 
-        return back()->with('demo_success', 'Demo talebiniz alındı. Ekibimiz mesai saatleri içinde ' . e($validated['phone']) . ' numarasından sizinle iletişime geçecektir.');
+        return back()->with('demo_success', 'Demo talebiniz alındı. Ekibimiz mesai saatleri içinde ' . e($validated['phone']) . ' numaralı telefonunuz üzerinden sizinle iletişime geçecektir.');
     }
 
     public function submitContact(StoreContactRequest $request): RedirectResponse
