@@ -206,12 +206,15 @@
                 'footer_value' => 'Terazi, ÖKC & Paygo',
                 'eyebrow' => 'Anlık Kasa Akışı',
                 'title' => 'Barkodlu Satış ve Terazi',
-                'visual_type' => 'pos_photo',
+                'visual_type' => 'photo_showcase',
                 'chart_title' => 'Kasa & Donanım İstasyonu',
                 'chart_badge' => 'Canlı Bağlantı',
                 'photo' => 'images/hero-pos.jpg',
                 'photo_alt' => 'ATİA Hızlı Satış POS kasası, barkod okuyucu, dijital terazi ve yazarkasa POS donanımı',
-                'chips' => ['Barkod Okuyucu', 'Dijital Terazi • 0,64 kg', 'Paygo & Hugin ÖKC'],
+                'highlights' => [
+                    ['title' => 'Barkod & Terazi', 'meta' => '0,64 kg • Anlık Tartım', 'active' => true],
+                    ['title' => 'Paygo / Hugin ÖKC', 'meta' => 'GMP3 Çevrimdışı', 'active' => false],
+                ],
                 'feed_title' => 'Kasa Hareketleri',
                 'rows' => [
                     ['title' => 'Market Kasa #01', 'meta' => '218 Fiş • Aktif', 'val' => '64.890 ₺', 'accent' => true],
@@ -228,16 +231,14 @@
                 'footer_value' => 'Mutfak & Bar Yazıcısı',
                 'eyebrow' => 'Salon ve Paket',
                 'title' => 'Masa Düzeni ve Kurye',
-                'visual_type' => 'photo_tables',
-                'chart_title' => 'Aktif Masa Görünümü',
+                'visual_type' => 'photo_showcase',
+                'chart_title' => 'Salon & Masa Yönetimi',
                 'chart_badge' => '14 / 24 Dolu',
                 'photo' => 'images/hero-adisyon.jpg',
-                'photo_alt' => 'Restoran ve kafe salon masa düzeni görünümü',
-                'tables' => [
-                    ['name' => 'Bahçe 01', 'state' => 'Açık • 640 ₺', 'active' => true],
-                    ['name' => 'Bahçe 04', 'state' => 'Hazır • 1.480 ₺', 'active' => true],
-                    ['name' => 'Salon 02', 'state' => 'Hesap • 860 ₺', 'active' => true],
-                    ['name' => 'Salon 05', 'state' => 'Müsait', 'active' => false],
+                'photo_alt' => 'Modern kafe ve restoran masası ile tablet adisyon POS standı',
+                'highlights' => [
+                    ['title' => 'Bahçe & Salon', 'meta' => 'Bahçe 04 • 1.480 ₺', 'active' => true],
+                    ['title' => 'Caller ID & Kurye', 'meta' => 'Mutfak Yazıcısı Aktif', 'active' => false],
                 ],
                 'feed_title' => 'Açık Siparişler',
                 'rows' => [
@@ -255,16 +256,14 @@
                 'footer_value' => 'Fire ve Parti/Lot Takibi',
                 'eyebrow' => 'Atölye Planlama',
                 'title' => 'İş Emri ve Renk-Beden',
-                'visual_type' => 'production',
-                'chart_title' => 'Kumaş & Depo Durumu',
+                'visual_type' => 'photo_showcase',
+                'chart_title' => 'Kumaş & Depo Yönetimi',
                 'chart_badge' => '4.800 Adet',
-                'facilities' => [
-                    ['image' => 'images/hero-kumas.jpg', 'alt' => 'Renkli kumaş topları ve tekstil stoğu', 'name' => 'Kumaş Stoku', 'meta' => '24 Top • 1.840 m'],
-                    ['image' => 'images/hero-depo.jpg', 'alt' => 'Endüstriyel depo rafları ve sevkiyat kolileri', 'name' => 'Merkez Depo', 'meta' => 'Raf B-12 • Hazır'],
-                ],
-                'stages' => [
-                    ['label' => 'Kesim & Dikim Bandı', 'pct' => 'w-[86%]', 'val' => '%86'],
-                    ['label' => 'Ütü, Paket & Çeki', 'pct' => 'w-[68%]', 'val' => '%68'],
+                'photo' => 'images/hero-uretim.jpg',
+                'photo_alt' => 'Düzenli kumaş topları ve sevkiyata hazır endüstriyel depo rafları',
+                'highlights' => [
+                    ['title' => 'Kumaş & Pastal', 'meta' => '24 Top • %86 Bitti', 'active' => true],
+                    ['title' => 'Merkez Depo', 'meta' => 'Raf B-12 • Sevk Hazır', 'active' => false],
                 ],
                 'feed_title' => 'Aktif Emirler',
                 'rows' => [
@@ -282,16 +281,14 @@
                 'footer_value' => 'TÜBİTAK Kamu SM Uyumlu',
                 'eyebrow' => 'Dijital Mevzuat',
                 'title' => 'E-Fatura, E-Arşiv & Mali Mühür',
-                'visual_type' => 'edonusum_photo',
+                'visual_type' => 'photo_showcase',
                 'chart_title' => 'Mali Mühür & GİB Modülleri',
                 'chart_badge' => '10 Yıl Arşiv',
                 'photo' => 'images/hero-mali-muhur.jpg',
                 'photo_alt' => 'TÜBİTAK Kamu SM uyumlu Mali Mühür USB token ve akıllı kart donanımı',
-                'statuses' => [
-                    ['name' => 'Mali Mühür', 'state' => 'Token Aktif', 'active' => true],
-                    ['name' => 'E-Fatura', 'state' => 'GİB Onaylı', 'active' => true],
-                    ['name' => 'E-İrsaliye', 'state' => 'QR & Berat', 'active' => true],
-                    ['name' => 'E-Mutabakat', 'state' => 'BA/BS Hazır', 'active' => false],
+                'highlights' => [
+                    ['title' => 'Mali Mühür Token', 'meta' => 'TÜBİTAK Kamu SM Aktif', 'active' => true],
+                    ['title' => 'E-Fatura & İrsaliye', 'meta' => 'GİB Onaylı • BA/BS', 'active' => false],
                 ],
                 'feed_title' => 'Belge Durumları',
                 'rows' => [
@@ -403,67 +400,18 @@
                                                             <span>{{ $dayLabel }}</span>
                                                         @endforeach
                                                     </div>
-                                                @elseif($slide['visual_type'] === 'pos_photo')
-                                                    <div class="hero-visual-item rounded-xl border border-surface-border bg-surface-soft overflow-hidden">
-                                                        <img src="{{ asset($slide['photo']) }}" alt="{{ $slide['photo_alt'] }}" class="h-32 w-full object-cover" loading="lazy" decoding="async" />
+                                                @elseif($slide['visual_type'] === 'photo_showcase')
+                                                    <div class="hero-visual-item rounded-xl border border-surface-border bg-surface-soft overflow-hidden shadow-2xs">
+                                                        <img src="{{ asset($slide['photo']) }}" alt="{{ $slide['photo_alt'] }}" class="aspect-[16/9] w-full object-cover" loading="lazy" decoding="async" />
                                                     </div>
-                                                    <div class="mt-2.5 flex flex-wrap gap-1.5">
-                                                        @foreach($slide['chips'] as $chip)
-                                                            <span class="hero-visual-item rounded-lg border border-surface-border bg-surface-soft px-2.5 py-1 text-[11px] font-semibold text-ink">{{ $chip }}</span>
-                                                        @endforeach
-                                                    </div>
-                                                @elseif($slide['visual_type'] === 'photo_tables')
-                                                    <div class="hero-visual-item rounded-xl border border-surface-border bg-surface-soft overflow-hidden">
-                                                        <img src="{{ asset($slide['photo']) }}" alt="{{ $slide['photo_alt'] }}" class="h-24 w-full object-cover" loading="lazy" decoding="async" />
-                                                    </div>
-                                                    <div class="grid grid-cols-2 gap-2 mt-2.5">
-                                                        @foreach($slide['tables'] as $tbl)
-                                                            <div class="hero-visual-item rounded-lg border px-2.5 py-1.5 {{ !empty($tbl['active']) ? 'border-atia-300 bg-atia-100/70' : 'border-surface-border bg-surface-soft' }}">
+                                                    <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+                                                        @foreach($slide['highlights'] as $hl)
+                                                            <div class="hero-visual-item rounded-xl border px-3 py-2 {{ !empty($hl['active']) ? 'border-atia-300 bg-atia-100/70' : 'border-surface-border bg-surface-soft' }}">
                                                                 <div class="flex items-center justify-between gap-1.5">
-                                                                    <span class="text-xs font-bold text-ink">{{ $tbl['name'] }}</span>
-                                                                    <span class="h-1.5 w-1.5 shrink-0 rounded-full {{ !empty($tbl['active']) ? 'bg-atia-500' : 'bg-surface-border' }}"></span>
+                                                                    <span class="text-xs font-bold text-ink">{{ $hl['title'] }}</span>
+                                                                    <span class="h-1.5 w-1.5 shrink-0 rounded-full {{ !empty($hl['active']) ? 'bg-atia-500' : 'bg-surface-border' }}"></span>
                                                                 </div>
-                                                                <div class="mt-0.5 text-[11px] font-medium {{ !empty($tbl['active']) ? 'text-atia-700' : 'text-ink-secondary' }}">{{ $tbl['state'] }}</div>
-                                                            </div>
-                                                        @endforeach
-                                                    </div>
-                                                @elseif($slide['visual_type'] === 'production')
-                                                    <div class="grid grid-cols-2 gap-2.5 pt-1">
-                                                        @foreach($slide['facilities'] as $fac)
-                                                            <div class="hero-visual-item rounded-xl border border-surface-border bg-surface-card overflow-hidden shadow-2xs">
-                                                                <img src="{{ asset($fac['image']) }}" alt="{{ $fac['alt'] }}" class="h-24 w-full object-cover" loading="lazy" decoding="async" />
-                                                                <div class="px-2.5 py-2 border-t border-surface-border bg-surface-soft">
-                                                                    <div class="text-xs font-bold text-ink leading-snug">{{ $fac['name'] }}</div>
-                                                                    <div class="mt-0.5 text-[11px] font-medium text-atia-700 leading-snug">{{ $fac['meta'] }}</div>
-                                                                </div>
-                                                            </div>
-                                                        @endforeach
-                                                    </div>
-                                                    <div class="space-y-2 mt-2.5">
-                                                        @foreach($slide['stages'] as $stg)
-                                                            <div class="hero-visual-item">
-                                                                <div class="flex items-center justify-between text-xs mb-1">
-                                                                    <span class="font-semibold text-ink">{{ $stg['label'] }}</span>
-                                                                    <span class="font-bold text-atia-600 tabular-nums">{{ $stg['val'] }}</span>
-                                                                </div>
-                                                                <div class="h-1.5 w-full rounded-full bg-surface-soft overflow-hidden">
-                                                                    <div class="h-full rounded-full bg-atia-600 {{ $stg['pct'] }}"></div>
-                                                                </div>
-                                                            </div>
-                                                        @endforeach
-                                                    </div>
-                                                @elseif($slide['visual_type'] === 'edonusum_photo')
-                                                    <div class="hero-visual-item rounded-xl border border-surface-border bg-surface-soft overflow-hidden">
-                                                        <img src="{{ asset($slide['photo']) }}" alt="{{ $slide['photo_alt'] }}" class="h-24 w-full object-cover" loading="lazy" decoding="async" />
-                                                    </div>
-                                                    <div class="grid grid-cols-2 gap-2 mt-2.5">
-                                                        @foreach($slide['statuses'] as $st)
-                                                            <div class="hero-visual-item rounded-lg border px-2.5 py-1.5 {{ !empty($st['active']) ? 'border-atia-300 bg-atia-100/70' : 'border-surface-border bg-surface-soft' }}">
-                                                                <div class="flex items-center justify-between gap-1.5">
-                                                                    <span class="text-xs font-bold text-ink">{{ $st['name'] }}</span>
-                                                                    <span class="h-1.5 w-1.5 shrink-0 rounded-full {{ !empty($st['active']) ? 'bg-atia-500' : 'bg-surface-border' }}"></span>
-                                                                </div>
-                                                                <div class="mt-0.5 text-[11px] font-medium {{ !empty($st['active']) ? 'text-atia-700' : 'text-ink-secondary' }}">{{ $st['state'] }}</div>
+                                                                <div class="mt-0.5 text-[11px] font-medium {{ !empty($hl['active']) ? 'text-atia-700' : 'text-ink-secondary' }}">{{ $hl['meta'] }}</div>
                                                             </div>
                                                         @endforeach
                                                     </div>
