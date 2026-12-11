@@ -739,4 +739,84 @@ class Catalog
             ],
         ];
     }
+
+    /**
+     * Telefon alan kodu seçici için ülke listesi.
+     *
+     * @return array<string, array{iso:string, name:string, dial:string, placeholder:string, min:int, max:int}>
+     */
+    public static function phoneCountries(): array
+    {
+        return [
+            'TR' => ['iso' => 'TR', 'name' => 'Türkiye', 'dial' => '+90', 'placeholder' => '5XX XXX XX XX', 'min' => 10, 'max' => 10],
+            'CY' => ['iso' => 'CY', 'name' => 'KKTC', 'dial' => '+90', 'placeholder' => '5XX XXX XX XX', 'min' => 10, 'max' => 10],
+            'AZ' => ['iso' => 'AZ', 'name' => 'Azerbaycan', 'dial' => '+994', 'placeholder' => '50 XXX XX XX', 'min' => 9, 'max' => 9],
+            'DE' => ['iso' => 'DE', 'name' => 'Almanya', 'dial' => '+49', 'placeholder' => '1512 3456789', 'min' => 7, 'max' => 12],
+            'GB' => ['iso' => 'GB', 'name' => 'Birleşik Krallık', 'dial' => '+44', 'placeholder' => '7700 900123', 'min' => 9, 'max' => 11],
+            'US' => ['iso' => 'US', 'name' => 'ABD', 'dial' => '+1', 'placeholder' => '555 234 5678', 'min' => 10, 'max' => 10],
+            'NL' => ['iso' => 'NL', 'name' => 'Hollanda', 'dial' => '+31', 'placeholder' => '6 12345678', 'min' => 8, 'max' => 10],
+            'FR' => ['iso' => 'FR', 'name' => 'Fransa', 'dial' => '+33', 'placeholder' => '6 12 34 56 78', 'min' => 9, 'max' => 9],
+            'BE' => ['iso' => 'BE', 'name' => 'Belçika', 'dial' => '+32', 'placeholder' => '470 12 34 56', 'min' => 8, 'max' => 10],
+            'AT' => ['iso' => 'AT', 'name' => 'Avusturya', 'dial' => '+43', 'placeholder' => '664 1234567', 'min' => 7, 'max' => 12],
+            'CH' => ['iso' => 'CH', 'name' => 'İsviçre', 'dial' => '+41', 'placeholder' => '79 123 45 67', 'min' => 9, 'max' => 10],
+            'BG' => ['iso' => 'BG', 'name' => 'Bulgaristan', 'dial' => '+359', 'placeholder' => '88 123 4567', 'min' => 8, 'max' => 10],
+            'GR' => ['iso' => 'GR', 'name' => 'Yunanistan', 'dial' => '+30', 'placeholder' => '691 234 5678', 'min' => 10, 'max' => 10],
+            'RO' => ['iso' => 'RO', 'name' => 'Romanya', 'dial' => '+40', 'placeholder' => '712 345 678', 'min' => 9, 'max' => 10],
+            'AE' => ['iso' => 'AE', 'name' => 'BAE', 'dial' => '+971', 'placeholder' => '50 123 4567', 'min' => 9, 'max' => 9],
+            'SA' => ['iso' => 'SA', 'name' => 'Suudi Arabistan', 'dial' => '+966', 'placeholder' => '50 123 4567', 'min' => 9, 'max' => 9],
+            'RU' => ['iso' => 'RU', 'name' => 'Rusya', 'dial' => '+7', 'placeholder' => '912 345 67 89', 'min' => 10, 'max' => 10],
+            'UA' => ['iso' => 'UA', 'name' => 'Ukrayna', 'dial' => '+380', 'placeholder' => '50 123 45 67', 'min' => 9, 'max' => 9],
+            'IT' => ['iso' => 'IT', 'name' => 'İtalya', 'dial' => '+39', 'placeholder' => '312 345 6789', 'min' => 8, 'max' => 11],
+            'ES' => ['iso' => 'ES', 'name' => 'İspanya', 'dial' => '+34', 'placeholder' => '612 34 56 78', 'min' => 9, 'max' => 9],
+            'PL' => ['iso' => 'PL', 'name' => 'Polonya', 'dial' => '+48', 'placeholder' => '512 345 678', 'min' => 9, 'max' => 9],
+            'SE' => ['iso' => 'SE', 'name' => 'İsveç', 'dial' => '+46', 'placeholder' => '70 123 45 67', 'min' => 7, 'max' => 10],
+            'NO' => ['iso' => 'NO', 'name' => 'Norveç', 'dial' => '+47', 'placeholder' => '412 34 567', 'min' => 8, 'max' => 8],
+            'DK' => ['iso' => 'DK', 'name' => 'Danimarka', 'dial' => '+45', 'placeholder' => '20 12 34 56', 'min' => 8, 'max' => 8],
+            'CA' => ['iso' => 'CA', 'name' => 'Kanada', 'dial' => '+1', 'placeholder' => '416 555 0199', 'min' => 10, 'max' => 10],
+            'AU' => ['iso' => 'AU', 'name' => 'Avustralya', 'dial' => '+61', 'placeholder' => '412 345 678', 'min' => 9, 'max' => 9],
+            'JP' => ['iso' => 'JP', 'name' => 'Japonya', 'dial' => '+81', 'placeholder' => '90 1234 5678', 'min' => 9, 'max' => 11],
+            'CN' => ['iso' => 'CN', 'name' => 'Çin', 'dial' => '+86', 'placeholder' => '138 0013 8000', 'min' => 10, 'max' => 11],
+            'KR' => ['iso' => 'KR', 'name' => 'Güney Kore', 'dial' => '+82', 'placeholder' => '10 1234 5678', 'min' => 9, 'max' => 11],
+        ];
+    }
+
+    /**
+     * Ülke ISO kodu için çevrimdışı çalışan net SVG bayrak üretir.
+     */
+    public static function countryFlagSvg(string $iso): string
+    {
+        $shapes = match (strtoupper($iso)) {
+            'TR', 'CY' => '<rect width="20" height="14" fill="#E30A17"/><circle cx="8.2" cy="7" r="3.4" fill="#FFF"/><circle cx="9.2" cy="7" r="2.7" fill="#E30A17"/><polygon points="12.2,7 13.7,6.5 13.2,8 14.3,9 12.7,8.7 12.2,10.2 11.7,8.7 10.1,9 11.2,8 10.7,6.5" fill="#FFF" transform="rotate(-18 12.2 7) scale(0.75) translate(4,2.2)"/>',
+            'AZ' => '<rect width="20" height="4.67" fill="#00B5E2"/><rect y="4.67" width="20" height="4.67" fill="#EF3340"/><rect y="9.33" width="20" height="4.67" fill="#509E2F"/><circle cx="9.4" cy="7" r="1.8" fill="#FFF"/><circle cx="9.9" cy="7" r="1.4" fill="#EF3340"/><circle cx="11.5" cy="7" r="0.65" fill="#FFF"/>',
+            'DE' => '<rect width="20" height="4.67" fill="#111827"/><rect y="4.67" width="20" height="4.67" fill="#DD0000"/><rect y="9.33" width="20" height="4.67" fill="#FFCE00"/>',
+            'GB' => '<rect width="20" height="14" fill="#012169"/><path d="M0,0 L20,14 M20,0 L0,14" stroke="#FFF" stroke-width="2.6"/><path d="M0,0 L20,14 M20,0 L0,14" stroke="#C8102E" stroke-width="1.3"/><path d="M10,0 V14 M0,7 H20" stroke="#FFF" stroke-width="4"/><path d="M10,0 V14 M0,7 H20" stroke="#C8102E" stroke-width="2.2"/>',
+            'US' => '<rect width="20" height="14" fill="#FFF"/><path d="M0,1 H20 M0,3 H20 M0,5 H20 M0,7 H20 M0,9 H20 M0,11 H20 M0,13 H20" stroke="#B22234" stroke-width="1"/><rect width="9" height="7.5" fill="#3C3B6E"/>',
+            'NL' => '<rect width="20" height="4.67" fill="#AE1C28"/><rect y="4.67" width="20" height="4.67" fill="#FFF"/><rect y="9.33" width="20" height="4.67" fill="#21468B"/>',
+            'FR' => '<rect width="6.67" height="14" fill="#0055A4"/><rect x="6.67" width="6.67" height="14" fill="#FFF"/><rect x="13.33" width="6.67" height="14" fill="#EF4135"/>',
+            'BE' => '<rect width="6.67" height="14" fill="#111827"/><rect x="6.67" width="6.67" height="14" fill="#FAE042"/><rect x="13.33" width="6.67" height="14" fill="#ED2939"/>',
+            'AT' => '<rect width="20" height="4.67" fill="#ED2939"/><rect y="4.67" width="20" height="4.67" fill="#FFF"/><rect y="9.33" width="20" height="4.67" fill="#ED2939"/>',
+            'CH' => '<rect width="20" height="14" fill="#D52B1E"/><rect x="8.3" y="3" width="3.4" height="8" fill="#FFF"/><rect x="6" y="5.3" width="8" height="3.4" fill="#FFF"/>',
+            'BG' => '<rect width="20" height="4.67" fill="#FFF"/><rect y="4.67" width="20" height="4.67" fill="#00966E"/><rect y="9.33" width="20" height="4.67" fill="#D62612"/>',
+            'GR' => '<rect width="20" height="14" fill="#0D5EAF"/><path d="M0,2.3 H20 M0,5.4 H20 M0,8.6 H20 M0,11.7 H20" stroke="#FFF" stroke-width="1.5"/><rect width="8" height="7.5" fill="#0D5EAF"/><path d="M4,0 V7.5 M0,3.75 H8" stroke="#FFF" stroke-width="1.6"/>',
+            'RO' => '<rect width="6.67" height="14" fill="#002B7F"/><rect x="6.67" width="6.67" height="14" fill="#FCD116"/><rect x="13.33" width="6.67" height="14" fill="#CE1126"/>',
+            'AE' => '<rect x="5" width="15" height="4.67" fill="#00732F"/><rect x="5" y="4.67" width="15" height="4.67" fill="#FFF"/><rect x="5" y="9.33" width="15" height="4.67" fill="#111827"/><rect width="5.5" height="14" fill="#FF0000"/>',
+            'SA' => '<rect width="20" height="14" fill="#006C35"/><rect x="4.5" y="5.2" width="11" height="1.6" rx="0.8" fill="#FFF"/><rect x="5" y="8.4" width="10" height="1" fill="#FFF"/>',
+            'RU' => '<rect width="20" height="4.67" fill="#FFF"/><rect y="4.67" width="20" height="4.67" fill="#0039A6"/><rect y="9.33" width="20" height="4.67" fill="#D52B1E"/>',
+            'UA' => '<rect width="20" height="7" fill="#0057B7"/><rect y="7" width="20" height="7" fill="#FFD700"/>',
+            'IT' => '<rect width="6.67" height="14" fill="#009246"/><rect x="6.67" width="6.67" height="14" fill="#FFF"/><rect x="13.33" width="6.67" height="14" fill="#CE2B37"/>',
+            'ES' => '<rect width="20" height="3.5" fill="#AA151B"/><rect y="3.5" width="20" height="7" fill="#F1BF00"/><rect y="10.5" width="20" height="3.5" fill="#AA151B"/>',
+            'PL' => '<rect width="20" height="7" fill="#FFF"/><rect y="7" width="20" height="7" fill="#DC143C"/>',
+            'SE' => '<rect width="20" height="14" fill="#006AA7"/><path d="M7,0 V14 M0,7 H20" stroke="#FECC00" stroke-width="2.6"/>',
+            'NO' => '<rect width="20" height="14" fill="#BA0C2F"/><path d="M7,0 V14 M0,7 H20" stroke="#FFF" stroke-width="3.4"/><path d="M7,0 V14 M0,7 H20" stroke="#00205B" stroke-width="1.8"/>',
+            'DK' => '<rect width="20" height="14" fill="#C60C30"/><path d="M7,0 V14 M0,7 H20" stroke="#FFF" stroke-width="2.4"/>',
+            'CA' => '<rect width="5" height="14" fill="#FF0000"/><rect x="5" width="10" height="14" fill="#FFF"/><rect x="15" width="5" height="14" fill="#FF0000"/><circle cx="10" cy="7" r="2.1" fill="#FF0000"/>',
+            'AU' => '<rect width="20" height="14" fill="#00008B"/><rect width="8" height="6" fill="#012169"/><path d="M0,0 L8,6 M8,0 L0,6" stroke="#FFF" stroke-width="1"/><path d="M4,0 V6 M0,3 H8" stroke="#C8102E" stroke-width="1.1"/><circle cx="14.5" cy="4.5" r="0.9" fill="#FFF"/><circle cx="14.5" cy="9.8" r="1.1" fill="#FFF"/>',
+            'JP' => '<rect width="20" height="14" fill="#FFF"/><circle cx="10" cy="7" r="3.6" fill="#BC002D"/>',
+            'CN' => '<rect width="20" height="14" fill="#DE2910"/><circle cx="4.4" cy="4.2" r="1.6" fill="#FFDE00"/><circle cx="7.4" cy="2.6" r="0.5" fill="#FFDE00"/><circle cx="8.2" cy="4.4" r="0.5" fill="#FFDE00"/><circle cx="7.4" cy="6.2" r="0.5" fill="#FFDE00"/>',
+            'KR' => '<rect width="20" height="14" fill="#FFF"/><circle cx="10" cy="7" r="3.2" fill="#CD2E3A"/><path d="M6.8,7 A3.2,3.2 0 0,0 13.2,7 Z" fill="#0047A0"/>',
+            default => '<rect width="20" height="14" fill="#CBD5E1"/>',
+        };
+
+        return '<svg viewBox="0 0 20 14" width="20" height="14" class="shrink-0 rounded-[2px] ring-1 ring-black/10" aria-hidden="true">' . $shapes . '</svg>';
+    }
 }
