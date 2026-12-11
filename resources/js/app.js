@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCopyButtons();
     initImageLightbox();
     initHeroShowcaseAutoplay();
+    initPhoneInputs();
 });
 
 function initMotion() {
@@ -658,4 +659,203 @@ function initHeroShowcaseAutoplay() {
     showcase.addEventListener('focusout', () => { paused = false; });
 
     startCycle();
+}
+
+function initPhoneInputs() {
+    const fields = document.querySelectorAll('[data-phone-field]');
+    if (!fields.length) return;
+
+    fields.forEach((field) => {
+        const btn = field.querySelector('[data-phone-country-btn]');
+        const dropdown = field.querySelector('[data-phone-dropdown]');
+        const searchInput = field.querySelector('[data-phone-search]');
+        const options = Array.from(field.querySelectorAll('[data-phone-option]'));
+        const localInput = field.querySelector('[data-phone-local]');
+        const fullInput = field.querySelector('[data-phone-full]');
+        const countryInput = field.querySelector('[data-phone-country]');
+        const dialInput = field.querySelector('[data-phone-dial]');
+        const activeFlag = field.querySelector('[data-phone-active-flag]');
+        const activeDial = field.querySelector('[data-phone-active-dial]');
+        const hintEl = field.querySelector('[data-phone-hint]');
+        const errorEl = field.querySelector('[data-phone-error]');
+        const boxEl = field.querySelector('[data-phone-box]');
+
+        if (!btn || !dropdown || !localInput || !fullInput || !countryInput || !dialInput) return;
+
+        let currentMeta = {
+            iso: countryInput.value || 'TR',
+            name: 'Türkiye',
+            dial: dialInput.value || '+90',
+            min: 10,
+            max: 10,
+        };
+
+        const initialOpt = options.find((o) => o.dataset.iso === currentMeta.iso);
+        if (initialOpt) {
+            currentMeta = {
+                iso: initialOpt.dataset.iso,
+                name: initialOpt.dataset.name,
+                dial: initialOpt.dataset.dial,
+                min: Number(initialOpt.dataset.min || 7),
+                max: Number(initialOpt.dataset.max || 15),
+            };
+        }
+
+        const formatLocal = (raw, meta) => {
+            let digits = String(raw || '').replace(/\D+/g, '');
+            if (meta.dial === '+90') {
+                digits = digits.replace(/^0+/, '').slice(0, 10);
+                if (digits.length > 8) return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6, 8)} ${digits.slice(8)}`;
+                if (digits.length > 6) return `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
+                if (digits.length > 3) return `${digits.slice(0, 3)} ${digits.slice(3)}`;
+                return digits;
+            }
+            digits = digits.slice(0, meta.max);
+            return digits.replace(/(\d{3})(?=\d)/g, '$1 ').trim();
+        };
+
+        const showError = (msg) => {
+            if (errorEl) {
+                errorEl.textContent = msg;
+                errorEl.classList.remove('hidden');
+            }
+            localInput.setAttribute('aria-invalid', 'true');
+            if (boxEl) {
+                boxEl.classList.remove('border-surface-border', 'bg-[#dce2e8]');
+                boxEl.classList.add('border-red-500', 'bg-red-50/40');
+            }
+        };
+
+        const clearError = () => {
+            if (errorEl) {
+                errorEl.textContent = '';
+                errorEl.classList.add('hidden');
+            }
+            localInput.setAttribute('aria-invalid', 'false');
+            if (boxEl) {
+                boxEl.classList.remove('border-red-500', 'bg-red-50/40');
+                boxEl.classList.add('border-surface-border', 'bg-[#dce2e8]');
+            }
+        };
+
+        const syncValue = () => {
+            const formatted = formatLocal(localInput.value, currentMeta);
+            localInput.value = formatted;
+            const digits = formatted.replace(/\D+/g, '');
+            fullInput.value = digits ? `${currentMeta.dial} ${formatted}` : '';
+            if (digits.length >= currentMeta.min && digits.length <= currentMeta.max) {
+                clearError();
+            }
+        };
+
+        const closeDropdown = () => {
+            dropdown.classList.add('hidden');
+            btn.setAttribute('aria-expanded', 'false');
+        };
+
+        const openDropdown = () => {
+            dropdown.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+            if (searchInput) {
+                searchInput.value = '';
+                options.forEach((opt) => opt.classList.remove('hidden'));
+                window.setTimeout(() => searchInput.focus(), 20);
+            }
+        };
+
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (dropdown.classList.contains('hidden')) {
+                openDropdown();
+            } else {
+                closeDropdown();
+            }
+        });
+
+        options.forEach((opt) => {
+            opt.addEventListener('click', () => {
+                currentMeta = {
+                    iso: opt.dataset.iso,
+                    name: opt.dataset.name,
+                    dial: opt.dataset.dial,
+                    min: Number(opt.dataset.min || 7),
+                    max: Number(opt.dataset.max || 15),
+                };
+                countryInput.value = currentMeta.iso;
+                dialInput.value = currentMeta.dial;
+                if (activeDial) activeDial.textContent = currentMeta.dial;
+                const optFlag = opt.querySelector('[data-option-flag]');
+                if (activeFlag && optFlag) activeFlag.innerHTML = optFlag.innerHTML;
+                localInput.placeholder = opt.dataset.placeholder || '';
+
+                if (hintEl) {
+                    hintEl.textContent = currentMeta.dial === '+90'
+                        ? 'Başında 0 olmadan 10 hane girin (örn. 5XX XXX XX XX).'
+                        : `${currentMeta.name} (${currentMeta.dial}) formatında numaranızı girin.`;
+                }
+
+                options.forEach((item) => {
+                    const selected = item === opt;
+                    item.setAttribute('aria-selected', selected ? 'true' : 'false');
+                    item.classList.toggle('bg-atia-100', selected);
+                    item.classList.toggle('font-semibold', selected);
+                });
+
+                syncValue();
+                closeDropdown();
+                localInput.focus();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', () => {
+                const q = searchInput.value.trim().toLowerCase();
+                options.forEach((opt) => {
+                    const hay = opt.dataset.search || '';
+                    opt.classList.toggle('hidden', q !== '' && !hay.includes(q));
+                });
+            });
+            searchInput.addEventListener('click', (e) => e.stopPropagation());
+        }
+
+        localInput.addEventListener('input', syncValue);
+        localInput.addEventListener('blur', () => {
+            const digits = localInput.value.replace(/\D+/g, '');
+            if (digits.length > 0 && (digits.length < currentMeta.min || digits.length > currentMeta.max)) {
+                showError(
+                    currentMeta.dial === '+90'
+                        ? `${currentMeta.name} telefon numarası alan kodu hariç 10 haneli olmalıdır (örn. 5XX XXX XX XX).`
+                        : `${currentMeta.name} için ${currentMeta.min}–${currentMeta.max} haneli geçerli bir numara girin.`
+                );
+            }
+        });
+
+        const form = field.closest('form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                syncValue();
+                const digits = localInput.value.replace(/\D+/g, '');
+                if (digits.length < currentMeta.min || digits.length > currentMeta.max) {
+                    e.preventDefault();
+                    showError(
+                        digits.length === 0
+                            ? 'Sizi arayabilmemiz için telefon numaranızı girin.'
+                            : (currentMeta.dial === '+90'
+                                ? `${currentMeta.name} telefon numarası alan kodu hariç 10 haneli olmalıdır (örn. 5XX XXX XX XX).`
+                                : `${currentMeta.name} için ${currentMeta.min}–${currentMeta.max} haneli geçerli bir numara girin.`)
+                    );
+                    localInput.focus();
+                }
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!field.contains(e.target)) closeDropdown();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDropdown();
+        });
+
+        syncValue();
+    });
 }
