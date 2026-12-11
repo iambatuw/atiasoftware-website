@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="public/images/atia-logo.png" alt="ATİA Yazılım" height="56">
-  <h1>ATİA Yazılım Kurumsal Web Uygulaması</h1>
+  <img src="public/images/atia-logo.png" alt="ATIA Yazılım" height="56">
+  <h1>ATIA Yazılım Kurumsal Web Uygulaması</h1>
   <p>Laravel 13, Tailwind CSS v4 ve GSAP tabanlı ticari yazılım, E-Dönüşüm ve kurumsal tanıtım platformu.</p>
 </div>
 
@@ -8,7 +8,7 @@
 
 ## Genel Bakış
 
-Bu depo, **ATİA Yazılım** kurumsal web sitesinin sıfırdan geliştirilen Laravel sürümünü içerir. Ticari yazılım modülleri, GİB uyumlu E-Dönüşüm hizmetleri, sektör çözümleri, demo talep akışı ve kurumsal bilgi sayfaları tek bir responsive mimaride sunulur.
+Bu depo, **ATIA Yazılım** kurumsal web sitesinin sıfırdan geliştirilen Laravel sürümünü içerir. Ticari yazılım modülleri, GİB uyumlu E-Dönüşüm hizmetleri, sektör çözümleri, demo talep akışı ve kurumsal bilgi sayfaları tek bir responsive mimaride sunulur.
 
 ### Kullanılan Teknolojiler
 
