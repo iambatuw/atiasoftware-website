@@ -185,7 +185,7 @@ class WebsitePagesTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('© 2003 - 2027 ATİA Yazılım. Tüm hakları saklıdır.');
+        $response->assertSee('© 2003 - 2027 ATIA Yazılım. Tüm hakları saklıdır.');
     }
 
     public function test_removed_platin_market_routes_return_not_found(): void
