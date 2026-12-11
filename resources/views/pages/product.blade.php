@@ -7,7 +7,7 @@
         '@graph' => [
             [
                 '@type' => 'SoftwareApplication',
-                'name' => 'ATİA ' . $product['name'] . ' Programı',
+                'name' => 'ATIA ' . $product['name'] . ' Programı',
                 'operatingSystem' => 'Windows, Web',
                 'applicationCategory' => $seo['category'],
                 'description' => $seo['description'],
@@ -242,10 +242,10 @@
     {{-- Sıkça Sorulan Sorular --}}
     <x-faq-section :faqs="$seo['faqs']" :title="$product['name'] . ' Hakkında Sıkça Sorulanlar'" />
 
-    {{-- Diğer ATİA Yazılımları --}}
+    {{-- Diğer ATIA Yazılımları --}}
     <section class="bg-surface-soft border-t border-surface-border py-14 sm:py-16">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-ink">Diğer ATİA Yazılımları</h2>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-ink">Diğer ATIA Yazılımları</h2>
             <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                 @foreach($allProducts as $other)
                     @if($other['slug'] !== $product['slug'])
