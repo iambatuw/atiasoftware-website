@@ -5,7 +5,7 @@ namespace App\Data;
 class Catalog
 {
     public const COMPANY = [
-        'brand' => 'ATİA Yazılım',
+        'brand' => 'ATIA Yazılım',
         'legal_name' => 'Aksiyon Bilişim İletişim Özel Eğitim ve Mimarlık Hizmetleri San. Tic. Ltd. Şti.',
         'phone_display' => '+90 (212) 909 46 56',
         'phone_href' => 'tel:+902129094656',
@@ -39,16 +39,16 @@ class Catalog
     {
         return [
             [
-                'q' => 'ATİA Ön Muhasebe ve Hızlı Satış yazılımları hangi bölgelerde kurulum ve destek sunuyor?',
-                'a' => 'ATİA Yazılım (Aksiyon Bilişim), Çorlu/Tekirdağ merkez ofisinden Çorlu, Tekirdağ, Çerkezköy, Ergene, Trakya ve İstanbul başta olmak üzere Türkiye genelindeki işletmelere yerinde kurulum ve anlık uzaktan teknik destek sunmaktadır.',
+                'q' => 'ATIA Ön Muhasebe ve Hızlı Satış yazılımları hangi bölgelerde kurulum ve destek sunuyor?',
+                'a' => 'ATIA Yazılım (Aksiyon Bilişim), Çorlu/Tekirdağ merkez ofisinden Çorlu, Tekirdağ, Çerkezköy, Ergene, Trakya ve İstanbul başta olmak üzere Türkiye genelindeki işletmelere yerinde kurulum ve anlık uzaktan teknik destek sunmaktadır.',
             ],
             [
                 'q' => 'Mali Mühür, E-Fatura, E-Arşiv ve E-İmza süreçlerini tek yerden yönetebilir miyim?',
-                'a' => 'Evet. Mali Mühür ve E-İmza başvuru-kurulum yönlendirmesinden GİB uyumlu E-Fatura, E-Arşiv, E-İrsaliye ve E-Defter entegrasyonuna kadar tüm süreç ATİA Ön Muhasebe içinde tek ekrandan yönetilir.',
+                'a' => 'Evet. Mali Mühür ve E-İmza başvuru-kurulum yönlendirmesinden GİB uyumlu E-Fatura, E-Arşiv, E-İrsaliye ve E-Defter entegrasyonuna kadar tüm süreç ATIA Ön Muhasebe içinde tek ekrandan yönetilir.',
             ],
             [
                 'q' => 'İnternet kesildiğinde Hızlı Satış POS ve barkodlu terazi sistemi çalışmaya devam eder mi?',
-                'a' => 'Evet. ATİA Hızlı Satış yerel veritabanı koruması sayesinde internet bağlantısı kesilse dahi kasa satışları, ÖKC haberleşmesi ve barkodlu terazi okumaları duraksamadan devam eder; bağlantı geldiğinde otomatik senkronize olur.',
+                'a' => 'Evet. ATIA Hızlı Satış yerel veritabanı koruması sayesinde internet bağlantısı kesilse dahi kasa satışları, ÖKC haberleşmesi ve barkodlu terazi okumaları duraksamadan devam eder; bağlantı geldiğinde otomatik senkronize olur.',
             ],
             [
                 'q' => 'Restoran adisyon, üretim, teknik servis veya tekstil yönetimi modülleri sonradan eklenebilir mi?',
@@ -64,18 +64,18 @@ class Catalog
     {
         $map = [
             'on-muhasebe' => [
-                'title' => 'Ön Muhasebe Programı — Çorlu, Tekirdağ, İstanbul | ATİA',
-                'description' => 'Çorlu, Tekirdağ ve İstanbul başta olmak üzere Türkiye geneli KOBİ ve işletmeler için cari, stok, kasa, banka ve GİB E-Fatura uyumlu ATİA Ön Muhasebe.',
+                'title' => 'Ön Muhasebe Programı — Çorlu, Tekirdağ, İstanbul | ATIA',
+                'description' => 'Çorlu, Tekirdağ ve İstanbul başta olmak üzere Türkiye geneli KOBİ ve işletmeler için cari, stok, kasa, banka ve GİB E-Fatura uyumlu ATIA Ön Muhasebe.',
                 'keywords' => 'ön muhasebe programı, çorlu ön muhasebe, tekirdağ ön muhasebe, istanbul ön muhasebe, cari stok takip, e-fatura uyumlu muhasebe, atia yazılım',
                 'category' => 'BusinessApplication',
                 'faqs' => [
-                    ['q' => 'ATİA Ön Muhasebe Programı E-Fatura ve E-Arşiv ile uyumlu mu?', 'a' => 'Evet. Kestiğiniz satış faturalarını doğrudan GİB altyapısına E-Fatura veya E-Arşiv olarak iletir, gelen alış faturalarını otomatik stok ve cariye işler.'],
+                    ['q' => 'ATIA Ön Muhasebe Programı E-Fatura ve E-Arşiv ile uyumlu mu?', 'a' => 'Evet. Kestiğiniz satış faturalarını doğrudan GİB altyapısına E-Fatura veya E-Arşiv olarak iletir, gelen alış faturalarını otomatik stok ve cariye işler.'],
                     ['q' => 'Çorlu, Tekirdağ ve İstanbul\'da yerinde eğitim ve kurulum yapılıyor mu?', 'a' => 'Evet. Çorlu merkez ekibimizle Tekirdağ, Trakya ve İstanbul bölgesinde yerinde kurulum, Türkiye genelinde ise aynı gün uzaktan destek sağlıyoruz.'],
                 ],
             ],
             'hizli-satis' => [
-                'title' => 'Hızlı Satış & Barkod POS — Çorlu, Tekirdağ, İstanbul | ATİA',
-                'description' => 'Market ve mağazalar için barkodlu terazi ve ÖKC uyumlu, çevrimdışı çalışan ATİA Hızlı Satış POS programı. Çorlu, Tekirdağ, İstanbul.',
+                'title' => 'Hızlı Satış & Barkod POS — Çorlu, Tekirdağ, İstanbul | ATIA',
+                'description' => 'Market ve mağazalar için barkodlu terazi ve ÖKC uyumlu, çevrimdışı çalışan ATIA Hızlı Satış POS programı. Çorlu, Tekirdağ, İstanbul.',
                 'keywords' => 'hızlı satış programı, barkodlu satış sistemi, çorlu barkod sistemi, tekirdağ hızlı satış, istanbul market otomasyonu, terazi ökc uyumlu pos',
                 'category' => 'BusinessApplication',
                 'faqs' => [
@@ -84,8 +84,8 @@ class Catalog
                 ],
             ],
             'adisyon-takip' => [
-                'title' => 'Restoran Adisyon ve Kafe Otomasyonu — Çorlu, Tekirdağ, İstanbul | ATİA',
-                'description' => 'Restoran, kafe ve pastaneler için masa planı, mutfak yazıcısı, Caller ID paket servis ve QR menü destekli ATİA Adisyon Sistemi. Çorlu, Tekirdağ, İstanbul kurulum.',
+                'title' => 'Restoran Adisyon ve Kafe Otomasyonu — Çorlu, Tekirdağ, İstanbul | ATIA',
+                'description' => 'Restoran, kafe ve pastaneler için masa planı, mutfak yazıcısı, Caller ID paket servis ve QR menü destekli ATIA Adisyon Sistemi. Çorlu, Tekirdağ, İstanbul kurulum.',
                 'keywords' => 'adisyon programı, restoran otomasyonu, kafe adisyon sistemi, çorlu adisyon programı, tekirdağ restoran yazılımı, caller id paket servis',
                 'category' => 'BusinessApplication',
                 'faqs' => [
@@ -94,7 +94,7 @@ class Catalog
                 ],
             ],
             'uretim' => [
-                'title' => 'Üretim ve Maliyet Takip Programı (MRP) — Çorlu, Tekirdağ, İstanbul | ATİA',
+                'title' => 'Üretim ve Maliyet Takip Programı (MRP) — Çorlu, Tekirdağ, İstanbul | ATIA',
                 'description' => 'Çorlu, Çerkezköy, Tekirdağ ve İstanbul sanayi işletmeleri için ürün reçetesi (BOM), iş emri, fason ve birim maliyet takip yazılımı.',
                 'keywords' => 'üretim takip programı, mrp yazılımı, çorlu üretim yazılımı, çerkezköy fabrika otomasyonu, ürün ağacı maliyetlendirme, fason takip',
                 'category' => 'BusinessApplication',
@@ -104,7 +104,7 @@ class Catalog
                 ],
             ],
             'teknik-servis' => [
-                'title' => 'Teknik Servis Takip Programı — Çorlu, Tekirdağ, İstanbul | ATİA Yazılım',
+                'title' => 'Teknik Servis Takip Programı — Çorlu, Tekirdağ, İstanbul | ATIA Yazılım',
                 'description' => 'Bilgisayar, telefon, kombi ve endüstriyel servisler için IMEI/seri no takibi, otomatik SMS ve yedek parça faturalandırma yazılımı. Çorlu, Tekirdağ, İstanbul.',
                 'keywords' => 'teknik servis programı, servis takip yazılımı, çorlu teknik servis otomasyonu, imei seri no takip, arıza kayıt programı',
                 'category' => 'BusinessApplication',
@@ -114,7 +114,7 @@ class Catalog
                 ],
             ],
             'tekstil-yonetimi' => [
-                'title' => 'Tekstil ve Konfeksiyon Yönetim Programı — Çorlu, Tekirdağ, İstanbul | ATİA',
+                'title' => 'Tekstil ve Konfeksiyon Yönetim Programı — Çorlu, Tekirdağ, İstanbul | ATIA',
                 'description' => 'Tekirdağ, Çorlu, Ergene, Çerkezköy ve İstanbul tekstil üreticileri için renk-beden matrisi, fason atölye hakedişi ve barkodlu çeki listesi yazılımı.',
                 'keywords' => 'tekstil yönetim programı, konfeksiyon yazılımı, fason atölye takibi, çorlu tekstil yazılımı, ergene konfeksiyon programı, renk beden asorti',
                 'category' => 'BusinessApplication',
@@ -126,7 +126,7 @@ class Catalog
         ];
 
         return $map[$product['slug']] ?? [
-            'title' => $product['name'] . ' Programı — Çorlu, Tekirdağ, İstanbul | ATİA Yazılım',
+            'title' => $product['name'] . ' Programı — Çorlu, Tekirdağ, İstanbul | ATIA Yazılım',
             'description' => $product['summary'],
             'keywords' => mb_strtolower($product['name']) . ', atia yazılım, çorlu, tekirdağ, istanbul',
             'category' => 'BusinessApplication',
@@ -142,24 +142,24 @@ class Catalog
         $slug = $item['slug'];
         if ($slug === 'mali-muhur') {
             return [
-                'title' => 'Mali Mühür Başvuru ve Kurulum | Çorlu, Tekirdağ, İstanbul — ATİA',
+                'title' => 'Mali Mühür Başvuru ve Kurulum | Çorlu, Tekirdağ, İstanbul — ATIA',
                 'description' => 'Çorlu, Tekirdağ ve İstanbul firmaları için TÜBİTAK Kamu SM uyumlu Mali Mühür başvurusu, kart okuyucu kurulumu ve GİB E-Fatura aktivasyonu.',
                 'keywords' => 'mali mühür, mali mühür başvurusu, çorlu mali mühür, tekirdağ mali mühür, istanbul mali mühür kurulumu, tübitak kamu sm mali mühür, e-fatura mali mühür',
                 'faqs' => [
                     ['q' => 'Mali Mühür nedir ve kimler almak zorundadır?', 'a' => 'Mali Mühür, tüzel kişilerin (Limited, Anonim şirketler vb.) E-Fatura, E-İrsaliye ve E-Defter belgelerini yasal olarak imzalayıp onaylaması için TÜBİTAK Kamu SM tarafından üretilen kurumsal elektronik kaşedir.'],
-                    ['q' => 'Çorlu, Tekirdağ ve İstanbul\'daki firmalar için Mali Mühür kurulum desteği veriyor musunuz?', 'a' => 'Evet. Başvuru aşamasından USB kart okuyucu sürücü kurulumuna, PIN oluşturma ve GİB E-Fatura / ATİA Ön Muhasebe aktivasyonuna kadar uçtan uca teknik destek sağlıyoruz.'],
+                    ['q' => 'Çorlu, Tekirdağ ve İstanbul\'daki firmalar için Mali Mühür kurulum desteği veriyor musunuz?', 'a' => 'Evet. Başvuru aşamasından USB kart okuyucu sürücü kurulumuna, PIN oluşturma ve GİB E-Fatura / ATIA Ön Muhasebe aktivasyonuna kadar uçtan uca teknik destek sağlıyoruz.'],
                 ],
             ];
         }
 
         return [
-            'title' => $item['name'] . ' Çözümü — Çorlu, Tekirdağ, İstanbul | ATİA E-Dönüşüm',
+            'title' => $item['name'] . ' Çözümü — Çorlu, Tekirdağ, İstanbul | ATIA E-Dönüşüm',
             'description' => $item['summary'] . ' Çorlu, Tekirdağ, İstanbul ve Türkiye geneli GİB uyumlu kurulum ve aktivasyon desteği.',
             'keywords' => mb_strtolower($item['name']) . ', çorlu ' . mb_strtolower($item['name']) . ', tekirdağ ' . mb_strtolower($item['name']) . ', istanbul e-dönüşüm, gib uyumlu, atia yazılım',
             'faqs' => [
                 [
-                    'q' => $item['name'] . ' ATİA Ön Muhasebe ile entegre çalışıyor mu?',
-                    'a' => 'Evet. ' . $item['name'] . ' süreçleriniz ATİA ticari yazılımları içinde tek panelden yönetilir; ayrıca muhasebe ve cari kartlarınızla tam senkronize olur.',
+                    'q' => $item['name'] . ' ATIA Ön Muhasebe ile entegre çalışıyor mu?',
+                    'a' => 'Evet. ' . $item['name'] . ' süreçleriniz ATIA ticari yazılımları içinde tek panelden yönetilir; ayrıca muhasebe ve cari kartlarınızla tam senkronize olur.',
                 ],
                 [
                     'q' => 'Kurulum ve geçiş işlemleri ne kadar sürer?',
@@ -176,13 +176,13 @@ class Catalog
     {
         if ($solution['slug'] === 'pos-cozumleri') {
             return [
-                'title' => 'POS Çözümleri (Paygo & Hugin ÖKC) — Çorlu, Tekirdağ, İstanbul | ATİA',
+                'title' => 'POS Çözümleri (Paygo & Hugin ÖKC) — Çorlu, Tekirdağ, İstanbul | ATIA',
                 'description' => 'Paygo ve Hugin yeni nesil yazarkasa POS cihazlarıyla tam entegre tahsilat. Çorlu, Tekirdağ ve İstanbul geneli GMP3 kurulum ve saha desteği.',
                 'keywords' => 'pos çözümleri, paygo pos, hugin yazarkasa pos, yeni nesil ökc entegrasyonu, çorlu paygo, tekirdağ hugin, istanbul pos sistemleri, atia yazılım',
                 'faqs' => [
                     [
-                        'q' => 'Paygo ve Hugin yazarkasa POS cihazları ATİA Hızlı Satış ile tam uyumlu mu?',
-                        'a' => 'Evet. ATİA Hızlı Satış ve Adisyon yazılımları hem Paygo hem de Hugin (T300, FT400, VX675 uyumlu yeni nesil ÖKC modelleri) cihazlarıyla kablolu, seri ve TCP/IP GMP3 bağlantısı üzerinden sorunsuz haberleşir.',
+                        'q' => 'Paygo ve Hugin yazarkasa POS cihazları ATIA Hızlı Satış ile tam uyumlu mu?',
+                        'a' => 'Evet. ATIA Hızlı Satış ve Adisyon yazılımları hem Paygo hem de Hugin (T300, FT400, VX675 uyumlu yeni nesil ÖKC modelleri) cihazlarıyla kablolu, seri ve TCP/IP GMP3 bağlantısı üzerinden sorunsuz haberleşir.',
                     ],
                     [
                         'q' => 'Çorlu, Tekirdağ ve İstanbul\'da Paygo veya Hugin POS kurulumu yapıyor musunuz?',
@@ -193,7 +193,7 @@ class Catalog
         }
 
         return [
-            'title' => $solution['name'] . ' — Çorlu, Tekirdağ, İstanbul | ATİA',
+            'title' => $solution['name'] . ' — Çorlu, Tekirdağ, İstanbul | ATIA',
             'description' => $solution['headline'] . ' Çorlu, Tekirdağ ve İstanbul başta olmak üzere Türkiye geneli kurulum ve teknik destek.',
             'keywords' => mb_strtolower($solution['name']) . ', çorlu ' . mb_strtolower($solution['name']) . ', tekirdağ, istanbul, atia yazılım',
             'faqs' => [
@@ -202,8 +202,8 @@ class Catalog
                     'a' => 'Evet. Çorlu, Tekirdağ, Çerkezköy, Ergene ve İstanbul çevresinde yerinde kurulum, Türkiye genelinde ise kesintisiz uzaktan teknik destek sağlıyoruz.',
                 ],
                 [
-                    'q' => 'Mevcut ATİA yazılımlarıyla tam uyumlu çalışır mı?',
-                    'a' => 'Evet. Sunduğumuz tüm donanım, yedekleme, güvenlik duvarı, Paygo ve Hugin POS sistemleri ATİA yazılımlarıyla birebir test edilmiş olarak teslim edilir.',
+                    'q' => 'Mevcut ATIA yazılımlarıyla tam uyumlu çalışır mı?',
+                    'a' => 'Evet. Sunduğumuz tüm donanım, yedekleme, güvenlik duvarı, Paygo ve Hugin POS sistemleri ATIA yazılımlarıyla birebir test edilmiş olarak teslim edilir.',
                 ],
             ],
         ];
@@ -260,7 +260,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Ön Muhasebe | Günlük Finans Özeti',
+                    'window_title' => 'ATIA Ön Muhasebe | Günlük Finans Özeti',
                     'kpis' => [
                         ['label' => 'Günlük Tahsilat', 'value' => '148.420,00 ₺'],
                         ['label' => 'Açık Alacak', 'value' => '312.900,00 ₺'],
@@ -279,7 +279,7 @@ class Catalog
                         'title' => 'İnternet kesilse bile durmayan masaüstü ön muhasebe',
                         'description' => 'Bilgisayarınıza veya yerel ağınıza kurulan masaüstü uygulaması; internet bağlantısına ihtiyaç duymadan yüksek hızda çalışır. Cari, kasa, banka, çek/senet, stok, satın alma, hızlı satış ve adım adım Başlangıç Rehberi tek ekranda sunulur.',
                         'image' => 'images/on-muhasebe-masaustu.jpg',
-                        'alt' => 'ATİA Ön Muhasebe Masaüstü Uygulama Ekranı — Başlangıç Rehberi ve Çoklu Sekme',
+                        'alt' => 'ATIA Ön Muhasebe Masaüstü Uygulama Ekranı — Başlangıç Rehberi ve Çoklu Sekme',
                         'highlights' => [
                             'İnternet olmadan da kesintisiz fatura, irsaliye ve tahsilat girişi',
                             'Cari kart açılışı, stok kartı, fatura ve alacak yaşlandırma adımları tek panelde',
@@ -293,7 +293,7 @@ class Catalog
                         'title' => 'Tarayıcıdan şubesiz ve kurulumsuz bulut ön muhasebe',
                         'description' => 'İnternet bağlantısı olan bilgisayar, tablet veya telefondan ek kurulum gerektirmeden doğrudan giriş yapın. Multi-şirket değiştirme, iş listesi, e-Belge, kasa-banka, teknik servis ve üretim süreçlerini ofis dışından anlık yönetin.',
                         'image' => 'images/on-muhasebe-web.jpg',
-                        'alt' => 'ATİA Ön Muhasebe Web Sürümü — Çalışma Alanı ve Etkileşimli Eğitim Akışı',
+                        'alt' => 'ATIA Ön Muhasebe Web Sürümü — Çalışma Alanı ve Etkileşimli Eğitim Akışı',
                         'highlights' => [
                             'Ofis dışından, evden veya şubelerden internet üzerinden 7/24 güvenli erişim',
                             'Ek program kurulumu olmadan güncel tarayıcılarla anında kullanım',
@@ -333,7 +333,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Hızlı Satış | Kasa 01 (Aktif)',
+                    'window_title' => 'ATIA Hızlı Satış | Kasa 01 (Aktif)',
                     'kpis' => [
                         ['label' => 'Vardiya Cirosu', 'value' => '64.890,50 ₺'],
                         ['label' => 'Kesilen Fiş', 'value' => '218 Adet'],
@@ -376,7 +376,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Adisyon | Bahçe & Salon',
+                    'window_title' => 'ATIA Adisyon | Bahçe & Salon',
                     'kpis' => [
                         ['label' => 'Açık Masa', 'value' => '14 / 24'],
                         ['label' => 'Aktif Paket', 'value' => '5 Sipariş'],
@@ -414,7 +414,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Üretim | İş Emirleri',
+                    'window_title' => 'ATIA Üretim | İş Emirleri',
                     'kpis' => [
                         ['label' => 'Aktif İş Emri', 'value' => '18 Adet'],
                         ['label' => 'Tamamlanan', 'value' => '%82'],
@@ -452,7 +452,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Teknik Servis | Atölye Panosu',
+                    'window_title' => 'ATIA Teknik Servis | Atölye Panosu',
                     'kpis' => [
                         ['label' => 'Servisteki Cihaz', 'value' => '31 Adet'],
                         ['label' => 'Onay Bekleyen', 'value' => '6 Teklif'],
@@ -490,7 +490,7 @@ class Catalog
                     ],
                 ],
                 'preview' => [
-                    'window_title' => 'ATİA Tekstil | Model & Fason Takibi',
+                    'window_title' => 'ATIA Tekstil | Model & Fason Takibi',
                     'kpis' => [
                         ['label' => 'Aktif Model', 'value' => '24 Koleksiyon'],
                         ['label' => 'Fason Atölyede', 'value' => '4.800 Adet'],
@@ -516,7 +516,7 @@ class Catalog
                 'slug' => 'e-fatura',
                 'name' => 'E-Fatura',
                 'headline' => 'GİB standartlarında hızlı ve güvenli elektronik faturalama.',
-                'summary' => 'Kağıt, baskı ve kargo maliyetlerini ortadan kaldıran, ATİA Ön Muhasebe ile tam entegre çalışan E-Fatura çözümü.',
+                'summary' => 'Kağıt, baskı ve kargo maliyetlerini ortadan kaldıran, ATIA Ön Muhasebe ile tam entegre çalışan E-Fatura çözümü.',
                 'benefits' => ['Gelen ve giden faturaları tek panelden yönetme', 'Otomatik muhasebeleştirme ve cari eşleştirme', '10 yıl yasal geçerli güvenli arşivleme'],
             ],
             'e-arsiv-fatura' => [
@@ -658,7 +658,7 @@ class Catalog
                 'slug' => 'pos-cozumleri',
                 'name' => 'POS Çözümleri',
                 'headline' => 'Paygo ve Hugin yeni nesil yazarkasa POS cihazlarıyla tam entegre tahsilat.',
-                'summary' => 'ATİA Hızlı Satış ve Adisyon yazılımlarıyla doğrudan haberleşen Paygo ve Hugin yeni nesil ÖKC POS sistemleriyle tutar hatası olmadan tahsilat yapın.',
+                'summary' => 'ATIA Hızlı Satış ve Adisyon yazılımlarıyla doğrudan haberleşen Paygo ve Hugin yeni nesil ÖKC POS sistemleriyle tutar hatası olmadan tahsilat yapın.',
                 'features' => [
                     'Kasadan Paygo ve Hugin POS\'a otomatik tutar gönderimi',
                     'GMP3, TCP/IP ve seri port üzerinden kesintisiz kasa haberleşmesi',
@@ -669,7 +669,7 @@ class Catalog
                     [
                         'brand' => 'Paygo Ödeme Sistemleri',
                         'badge' => 'Yeni Nesil ÖKC POS',
-                        'summary' => 'ATİA Hızlı Satış ve Adisyon yazılımlarından tutarı otomatik alan, hızlı fiş çıkışı ve güçlü saha dayanıklılığı sunan ödeme terminalleri.',
+                        'summary' => 'ATIA Hızlı Satış ve Adisyon yazılımlarından tutarı otomatik alan, hızlı fiş çıkışı ve güçlü saha dayanıklılığı sunan ödeme terminalleri.',
                         'points' => [
                             'Tek dokunuşla kasadan tutar ve KDV departmanı aktarımı',
                             'Tüm banka uygulamaları, temassız ve QR ödeme uyumu',
@@ -681,7 +681,7 @@ class Catalog
                         'badge' => 'GMP3 Tam Uyum',
                         'summary' => 'Market, şarküteri, restoran ve mağazalar için Hugin T300, FT400 ve yeni nesil ÖKC modelleriyle doğrudan kasa entegrasyonu.',
                         'points' => [
-                            'ATİA barkodlu satış ve adisyon fişleriyle çift yönlü eşleşme',
+                            'ATIA barkodlu satış ve adisyon fişleriyle çift yönlü eşleşme',
                             'Otomatik e-arşiv/e-fatura bilgi fişi ve Z raporu takibi',
                             'Kurulum, GMP3 port ayarı ve uzman teknik servis desteği',
                         ],
@@ -704,7 +704,7 @@ class Catalog
             ],
             'atia-bayisi-olun' => [
                 'slug' => 'atia-bayisi-olun',
-                'title' => 'ATİA Bayisi Olun',
+                'title' => 'ATIA Bayisi Olun',
                 'subtitle' => 'Bölgenizde ticari yazılım ve e-dönüşüm çözümlerimizi sunarak işinizi büyütün.',
             ],
             'banka-hesaplarimiz' => [
@@ -730,7 +730,7 @@ class Catalog
             'indirmeler' => [
                 'slug' => 'indirmeler',
                 'title' => 'İndirmeler ve Uzak Destek',
-                'subtitle' => 'ATİA güncel kurulum dosyaları ve uzak bağlantı araçları.',
+                'subtitle' => 'ATIA güncel kurulum dosyaları ve uzak bağlantı araçları.',
             ],
             'iletisim' => [
                 'slug' => 'iletisim',
