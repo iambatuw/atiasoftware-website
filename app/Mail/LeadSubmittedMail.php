@@ -21,7 +21,7 @@ class LeadSubmittedMail extends Mailable implements ShouldQueue
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'ATİA Web | Yeni ' . $this->category,
+            subject: 'ATIA Web | Yeni ' . $this->category,
         );
     }
 
