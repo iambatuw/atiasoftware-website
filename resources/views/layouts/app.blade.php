@@ -10,7 +10,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'ATİA Yazılım | Ön Muhasebe, E-Fatura, Mali Mühür ve Hızlı Satış')</title>
+    <title>@yield('title', 'ATIA Yazılım | Ön Muhasebe, E-Fatura, Mali Mühür ve Hızlı Satış')</title>
     <meta name="description" content="@yield('meta_description', 'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli KOBİ ve işletmeler için Ön Muhasebe, Hızlı Satış POS, Restoran Adisyon, Üretim, Teknik Servis, Mali Mühür ve GİB E-Dönüşüm yazılımları.')">
     @hasSection('meta_keywords')
         <meta name="keywords" content="@yield('meta_keywords')">
@@ -18,25 +18,25 @@
         <meta name="keywords" content="ön muhasebe programı, çorlu ön muhasebe, tekirdağ ön muhasebe, istanbul ön muhasebe, mali mühür, e-fatura, hızlı satış programı, adisyon sistemi, barkod sistemi, atia yazılım">
     @endif
     <meta name="robots" content="@yield('meta_robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1')">
-    <meta name="author" content="ATİA Yazılım — Aksiyon Bilişim">
+    <meta name="author" content="ATIA Yazılım — Aksiyon Bilişim">
     <link rel="canonical" href="{{ $canonicalUrl ?? url()->current() }}">
     <link rel="alternate" hreflang="tr-TR" href="{{ $canonicalUrl ?? url()->current() }}">
     <link rel="alternate" hreflang="x-default" href="{{ $canonicalUrl ?? url()->current() }}">
     <link rel="sitemap" type="application/xml" title="Site Haritası" href="{{ route('sitemap') }}">
-    <link rel="alternate" type="text/plain" title="ATİA Yazılım LLM Özeti" href="{{ url('/llms.txt') }}">
+    <link rel="alternate" type="text/plain" title="ATIA Yazılım LLM Özeti" href="{{ url('/llms.txt') }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:locale" content="tr_TR">
-    <meta property="og:site_name" content="ATİA Yazılım">
-    <meta property="og:title" content="@yield('title', 'ATİA Yazılım | Ön Muhasebe, E-Fatura, Mali Mühür ve Hızlı Satış')">
+    <meta property="og:site_name" content="ATIA Yazılım">
+    <meta property="og:title" content="@yield('title', 'ATIA Yazılım | Ön Muhasebe, E-Fatura, Mali Mühür ve Hızlı Satış')">
     <meta property="og:description" content="@yield('meta_description', 'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli KOBİ ve işletmeler için Ön Muhasebe, Hızlı Satış POS, Restoran Adisyon, Üretim, Teknik Servis, Mali Mühür ve GİB E-Dönüşüm yazılımları.')">
     <meta property="og:url" content="{{ $canonicalUrl ?? url()->current() }}">
     <meta property="og:image" content="{{ asset('images/atia-og.png') }}">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="ATİA Yazılım | Ticari Yazılımlar, Mali Mühür ve GİB E-Dönüşüm">
+    <meta property="og:image:alt" content="ATIA Yazılım | Ticari Yazılımlar, Mali Mühür ve GİB E-Dönüşüm">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title', 'ATİA Yazılım | Ön Muhasebe, E-Fatura, Mali Mühür ve Hızlı Satış')">
+    <meta name="twitter:title" content="@yield('title', 'ATIA Yazılım | Ön Muhasebe, E-Fatura, Mali Mühür ve Hızlı Satış')">
     <meta name="twitter:description" content="@yield('meta_description', 'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli ticari yazılımlar ve GİB e-dönüşüm çözümleri.')">
     <meta name="twitter:image" content="{{ asset('images/atia-og.png') }}">
     <meta name="geo.region" content="TR-59">
@@ -60,8 +60,8 @@
                 [
                     '@type' => ['LocalBusiness', 'SoftwareCompany'],
                     '@id' => url('/') . '#business',
-                    'name' => 'ATİA Yazılım',
-                    'alternateName' => ['ATİA Yazılım (Aksiyon Bilişim)', 'Aksiyon Bilişim Çorlu', 'ATİA Soft'],
+                    'name' => 'ATIA Yazılım',
+                    'alternateName' => ['ATIA Yazılım (Aksiyon Bilişim)', 'Aksiyon Bilişim Çorlu', 'ATIA Soft'],
                     'legalName' => $company['legal_name'],
                     'foundingDate' => '2003',
                     'url' => url('/'),
@@ -110,7 +110,7 @@
                     '@type' => 'WebSite',
                     '@id' => url('/') . '#website',
                     'url' => url('/'),
-                    'name' => 'ATİA Yazılım',
+                    'name' => 'ATIA Yazılım',
                     'inLanguage' => 'tr-TR',
                     'publisher' => ['@id' => url('/') . '#business'],
                 ],
@@ -127,8 +127,8 @@
     <header id="site-header" class="sticky top-3 z-40 px-4 sm:px-6">
         <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-surface-border/90 nav-pill-glass px-4 sm:px-6 h-14 sm:h-16 shadow-lg shadow-slate-900/8">
             {{-- Marka Logosu --}}
-            <a href="{{ route('home') }}" class="flex items-center shrink-0 py-1" aria-label="ATİA Yazılım Ana Sayfa">
-                <img src="{{ asset('images/atia-logo.png') }}" alt="ATİA Yazılım" class="atia-brand-mark h-7 sm:h-8 w-auto">
+            <a href="{{ route('home') }}" class="flex items-center shrink-0 py-1" aria-label="ATIA Yazılım Ana Sayfa">
+                <img src="{{ asset('images/atia-logo.png') }}" alt="ATIA Yazılım" class="atia-brand-mark h-7 sm:h-8 w-auto">
             </a>
 
             {{-- Masaüstü Menü --}}
@@ -216,7 +216,7 @@
                     </button>
                     <div id="menu-kurumsal" class="hidden absolute left-0 top-full mt-3 w-64 rounded-2xl border border-surface-border bg-surface-card p-2 shadow-xl shadow-slate-900/10">
                         <a href="{{ route('page.hakkimizda') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">Hakkımızda</a>
-                        <a href="{{ route('page.atia-bayisi-olun') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">ATİA Bayisi Olun</a>
+                        <a href="{{ route('page.atia-bayisi-olun') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">ATIA Bayisi Olun</a>
                         <a href="{{ route('page.banka-hesaplarimiz') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">Banka Hesaplarımız</a>
                         <a href="{{ route('page.aydinlatma-metni') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">Aydınlatma Metni</a>
                         <a href="{{ route('page.kariyer') }}" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink hover:bg-atia-100/70 hover:text-atia-600">İnsan Kaynakları</a>
@@ -266,7 +266,7 @@
     <div id="mobile-drawer" class="hidden fixed inset-0 z-50 bg-surface-canvas/95 backdrop-blur-lg lg:hidden overflow-y-auto" role="dialog" aria-modal="true" aria-label="Mobil Menü">
         <div class="flex items-center justify-between border-b border-surface-border px-4 h-16">
             <a href="{{ route('home') }}" class="flex items-center gap-2">
-                <img src="{{ asset('images/atia-logo.png') }}" alt="ATİA Yazılım" class="atia-brand-mark h-8 w-auto">
+                <img src="{{ asset('images/atia-logo.png') }}" alt="ATIA Yazılım" class="atia-brand-mark h-8 w-auto">
             </a>
             <button type="button" id="mobile-menu-close" class="touch-target inline-flex items-center gap-1.5 rounded-full border border-surface-border bg-surface-card px-3.5 py-2 text-sm font-semibold text-ink cursor-pointer">
                 <span>Kapat</span>
@@ -354,7 +354,7 @@
             <div class="flex flex-col lg:flex-row justify-between gap-10">
                 <div class="space-y-3 max-w-sm">
                     <a href="{{ route('home') }}" class="inline-block">
-                        <img src="{{ asset('images/atia-logo.png') }}" alt="ATİA Yazılım" class="atia-brand-mark h-8 w-auto">
+                        <img src="{{ asset('images/atia-logo.png') }}" alt="ATIA Yazılım" class="atia-brand-mark h-8 w-auto">
                     </a>
                     <p class="text-sm text-ink-secondary leading-relaxed">
                         Ön muhasebe, hızlı satış, adisyon, üretim, teknik servis, tekstil ve GİB uyumlu e-dönüşüm yazılımları.
@@ -405,8 +405,8 @@
             </div>
 
             <div class="mt-10 flex flex-col gap-2 border-t border-surface-border pt-6 text-xs text-ink-secondary sm:flex-row sm:items-center sm:justify-between">
-                <p>ATİA Yazılım • Çorlu, Tekirdağ, İstanbul ve Türkiye Geneli Ticari Yazılım &amp; E-Dönüşüm</p>
-                <p class="tabular-nums">© {{ Catalog::copyrightYears() }} ATİA Yazılım. Tüm hakları saklıdır.</p>
+                <p>ATIA Yazılım • Çorlu, Tekirdağ, İstanbul ve Türkiye Geneli Ticari Yazılım &amp; E-Dönüşüm</p>
+                <p class="tabular-nums">© {{ Catalog::copyrightYears() }} ATIA Yazılım. Tüm hakları saklıdır.</p>
             </div>
         </div>
     </footer>
