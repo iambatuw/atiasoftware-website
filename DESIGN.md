@@ -1,4 +1,4 @@
-# ATİA Yazılım Tasarım Sistemi
+# ATIA Yazılım Tasarım Sistemi
 
 ## Renk Paleti (Gece Mavisi ve Derin Lacivert Koyu Tema)
 - **Ana Zemin:** `#08192C` (göz yormayan derin gece mavisi).
