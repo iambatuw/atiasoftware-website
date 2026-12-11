@@ -6,7 +6,7 @@
         '@graph' => [
             [
                 '@type' => 'WebPage',
-                'name' => 'Ücretsiz Demo Talep Formu — Çorlu, Tekirdağ, İstanbul | ATİA Yazılım',
+                'name' => 'Ücretsiz Demo Talep Formu — Çorlu, Tekirdağ, İstanbul | ATIA Yazılım',
                 'url' => route('demo'),
                 'about' => ['@id' => url('/') . '#business'],
             ],
@@ -21,7 +21,7 @@
     ];
 @endphp
 
-@section('title', 'Ücretsiz Demo Talebi — Ön Muhasebe & Mali Mühür | ATİA Yazılım')
+@section('title', 'Ücretsiz Demo Talebi — Ön Muhasebe & Mali Mühür | ATIA Yazılım')
 @section('meta_description', 'Çorlu, Tekirdağ, İstanbul ve Türkiye geneli Ön Muhasebe, Hızlı Satış, Adisyon, Üretim, Tekstil, Mali Mühür ve E-Fatura için canlı demo talep edin.')
 @section('meta_keywords', 'atia demo talebi, ön muhasebe demo, çorlu muhasebe programı demo, tekirdağ hızlı satış demo, istanbul e-fatura geçiş')
 
