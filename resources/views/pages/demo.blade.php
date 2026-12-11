@@ -78,29 +78,35 @@
                                 <div>
                                     <label for="full_name" class="block text-sm font-semibold text-ink">Ad Soyad *</label>
                                     <input type="text" id="full_name" name="full_name" value="{{ old('full_name') }}" required
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
+                                        aria-invalid="{{ $errors->has('full_name') ? 'true' : 'false' }}"
+                                        class="mt-1.5 block w-full rounded-xl border {{ $errors->has('full_name') ? 'border-red-500 bg-red-50/40' : 'border-surface-border bg-[#dce2e8]' }} px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
                                         placeholder="Örn. Ahmet Yılmaz">
+                                    @error('full_name')
+                                        <p class="mt-1 text-xs font-medium text-red-700" role="alert">{{ $message }}</p>
+                                    @enderror
                                 </div>
                                 <div>
                                     <label for="company" class="block text-sm font-semibold text-ink">Firma Adı</label>
                                     <input type="text" id="company" name="company" value="{{ old('company') }}"
                                         class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
                                         placeholder="Örn. Yılmaz Ticaret Ltd.">
+                                    @error('company')
+                                        <p class="mt-1 text-xs font-medium text-red-700" role="alert">{{ $message }}</p>
+                                    @enderror
                                 </div>
                             </div>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="phone" class="block text-sm font-semibold text-ink">Telefon Numarası *</label>
-                                    <input type="tel" id="phone" name="phone" value="{{ old('phone') }}" required
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none tabular-nums"
-                                        placeholder="05XX XXX XX XX">
-                                </div>
+                                <x-phone-input id="phone" label="Telefon Numarası *" />
                                 <div>
                                     <label for="email" class="block text-sm font-semibold text-ink">E-Posta</label>
                                     <input type="email" id="email" name="email" value="{{ old('email') }}"
-                                        class="mt-1.5 block w-full rounded-xl border border-surface-border bg-[#dce2e8] px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
+                                        aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
+                                        class="mt-1.5 block w-full rounded-xl border {{ $errors->has('email') ? 'border-red-500 bg-red-50/40' : 'border-surface-border bg-[#dce2e8]' }} px-4 py-3 text-sm text-ink placeholder:text-ink-secondary/85 focus:border-atia-600 focus:bg-surface-card focus:outline-none"
                                         placeholder="adiniz@firma.com">
+                                    @error('email')
+                                        <p class="mt-1 text-xs font-medium text-red-700" role="alert">{{ $message }}</p>
+                                    @enderror
                                 </div>
                             </div>
 
