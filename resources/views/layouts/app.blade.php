@@ -411,34 +411,26 @@
         </div>
     </footer>
 
-    {{-- Yüzer Hızlı İletişim Çubuğu (Mobil & Masaüstü) --}}
+    {{-- Yüzer WhatsApp Hızlı İletişim Düğmesi (Mobil & Masaüstü) --}}
     @php
-        $waDigits = preg_replace('/\D+/', '', $company['phone_href']);
-        $waUrl = 'https://wa.me/' . $waDigits . '?text=' . rawurlencode('Merhaba, ATİA Yazılım ürünleri hakkında bilgi almak istiyorum.');
+        $waUrl = 'https://wa.me/905495452111?text=' . rawurlencode('Merhaba, ATİA Yazılım ürünleri hakkında bilgi almak istiyorum.');
     @endphp
-    <div class="pointer-events-none fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40" role="region" aria-label="Hızlı İletişim">
-        <div class="pointer-events-auto flex items-center gap-1.5 rounded-full border border-surface-border bg-surface-card/95 backdrop-blur-md p-1.5 shadow-xl shadow-slate-900/12">
-            <a href="{{ $company['phone_href'] }}"
-                class="touch-target inline-flex items-center justify-center gap-2 rounded-full bg-atia-600 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-atia-700 active:scale-[0.98] transition-all"
-                aria-label="Hemen Ara: {{ $company['phone_display'] }}">
-                <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
-                </svg>
-                <span class="sm:hidden">Ara</span>
-                <span class="hidden sm:inline tabular-nums">{{ $company['phone_display'] }}</span>
-            </a>
-
-            <a href="{{ $waUrl }}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="touch-target inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-800/25 bg-emerald-700 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-emerald-800 active:scale-[0.98] transition-all"
-                aria-label="WhatsApp ile Hızlı İletişim">
-                <svg class="h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <div class="pointer-events-none fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40" role="region" aria-label="WhatsApp Hızlı İletişim">
+        <a href="{{ $waUrl }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group pointer-events-auto touch-target inline-flex items-center gap-2.5 rounded-full border border-surface-border bg-surface-card/95 backdrop-blur-md pl-1.5 pr-4 py-1.5 shadow-xl shadow-slate-900/12 hover:border-emerald-700/35 hover:-translate-y-0.5 active:scale-[0.98] transition-all"
+            aria-label="WhatsApp ile Hızlı İletişim: 0549 545 21 11">
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-white shadow-xs group-hover:bg-emerald-800 transition-colors">
+                <svg class="h-4.5 w-4.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.82 14.07c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.62-2.96-1.28-4.89-4.26-5.04-4.46-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.49.22.56.34.07.13.07.72-.17 1.4z" />
                 </svg>
-                <span>WhatsApp</span>
-            </a>
-        </div>
+            </span>
+            <span class="text-left">
+                <span class="block text-xs font-extrabold text-ink leading-tight">WhatsApp</span>
+                <span class="hidden sm:block text-[11px] font-semibold text-ink-secondary leading-tight tabular-nums">0549 545 21 11</span>
+            </span>
+        </a>
     </div>
 </body>
 </html>
