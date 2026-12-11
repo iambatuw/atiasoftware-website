@@ -93,7 +93,7 @@
                     <p class="text-xs font-bold tracking-wide text-atia-600">Desteklenen ÖKC Markaları</p>
                     <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-ink">Paygo ve Hugin Entegrasyonları</h2>
                     <p class="mt-2 text-sm sm:text-base text-ink-secondary">
-                        İşletmenizin mevcut veya yeni alacağı yazarkasa POS donanımını ATİA kasalarınızla tam uyumlu çalıştırın.
+                        İşletmenizin mevcut veya yeni alacağı yazarkasa POS donanımını ATIA kasalarınızla tam uyumlu çalıştırın.
                     </p>
                 </div>
 
