@@ -283,14 +283,15 @@
                 'eyebrow' => 'Dijital Mevzuat',
                 'title' => 'E-Fatura, E-Arşiv & Mali Mühür',
                 'visual_type' => 'edonusum_photo',
-                'chart_title' => 'Aktif GİB Modülleri',
+                'chart_title' => 'Mali Mühür & GİB Modülleri',
                 'chart_badge' => '10 Yıl Arşiv',
-                'logo' => 'images/mali-muhur-logo.png',
-                'logo_alt' => 'TÜBİTAK Kamu SM Mali Mühür Logosu',
+                'photo' => 'images/hero-mali-muhur.jpg',
+                'photo_alt' => 'TÜBİTAK Kamu SM uyumlu Mali Mühür USB token ve akıllı kart donanımı',
                 'statuses' => [
-                    ['name' => 'E-Fatura & Arşiv', 'state' => 'GİB Doğrudan Onay'],
-                    ['name' => 'E-İrsaliye', 'state' => 'QR Kodlu & Beratlı'],
-                    ['name' => 'E-Mutabakat', 'state' => 'BA/BS Toplu Onay'],
+                    ['name' => 'Mali Mühür', 'state' => 'Token Aktif', 'active' => true],
+                    ['name' => 'E-Fatura', 'state' => 'GİB Onaylı', 'active' => true],
+                    ['name' => 'E-İrsaliye', 'state' => 'QR & Berat', 'active' => true],
+                    ['name' => 'E-Mutabakat', 'state' => 'BA/BS Hazır', 'active' => false],
                 ],
                 'feed_title' => 'Belge Durumları',
                 'rows' => [
@@ -452,21 +453,17 @@
                                                         @endforeach
                                                     </div>
                                                 @elseif($slide['visual_type'] === 'edonusum_photo')
-                                                    <div class="hero-visual-item rounded-xl border border-atia-300 bg-atia-100/60 p-2.5 flex items-center gap-3">
-                                                        <img src="{{ asset($slide['logo']) }}" alt="{{ $slide['logo_alt'] }}" class="h-12 w-12 rounded-lg bg-white p-1 border border-surface-border object-contain shrink-0" loading="lazy" decoding="async" />
-                                                        <div class="min-w-0">
-                                                            <div class="text-xs font-extrabold text-ink">Mali Mühür & E-İmza</div>
-                                                            <div class="mt-0.5 text-[11px] font-semibold text-atia-700">TÜBİTAK Kamu SM • Token Aktif</div>
-                                                        </div>
+                                                    <div class="hero-visual-item rounded-xl border border-surface-border bg-surface-soft overflow-hidden">
+                                                        <img src="{{ asset($slide['photo']) }}" alt="{{ $slide['photo_alt'] }}" class="h-24 w-full object-cover" loading="lazy" decoding="async" />
                                                     </div>
-                                                    <div class="space-y-2 mt-2.5">
+                                                    <div class="grid grid-cols-2 gap-2 mt-2.5">
                                                         @foreach($slide['statuses'] as $st)
-                                                            <div class="hero-visual-item rounded-lg border border-surface-border bg-surface-soft px-3 py-1.5 flex items-center justify-between gap-2">
-                                                                <span class="text-xs font-bold text-ink">{{ $st['name'] }}</span>
-                                                                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-atia-700">
-                                                                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-atia-500"></span>
-                                                                    <span>{{ $st['state'] }}</span>
-                                                                </span>
+                                                            <div class="hero-visual-item rounded-lg border px-2.5 py-1.5 {{ !empty($st['active']) ? 'border-atia-300 bg-atia-100/70' : 'border-surface-border bg-surface-soft' }}">
+                                                                <div class="flex items-center justify-between gap-1.5">
+                                                                    <span class="text-xs font-bold text-ink">{{ $st['name'] }}</span>
+                                                                    <span class="h-1.5 w-1.5 shrink-0 rounded-full {{ !empty($st['active']) ? 'bg-atia-500' : 'bg-surface-border' }}"></span>
+                                                                </div>
+                                                                <div class="mt-0.5 text-[11px] font-medium {{ !empty($st['active']) ? 'text-atia-700' : 'text-ink-secondary' }}">{{ $st['state'] }}</div>
                                                             </div>
                                                         @endforeach
                                                     </div>
