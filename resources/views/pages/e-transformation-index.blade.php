@@ -4,7 +4,7 @@
     $eFaqs = [
         ['q' => 'Mali Mühür ve E-İmza başvurusu ile kurulum desteği veriyor musunuz?', 'a' => 'Evet. Çorlu, Tekirdağ, İstanbul ve Türkiye geneli firmalara Mali Mühür ve E-İmza başvuru rehberliği, USB sürücü kurulumu ve GİB E-Fatura aktivasyonu sağlıyoruz.'],
         ['q' => 'E-Fatura, E-Arşiv ve E-İrsaliye belgeleri ne kadar süre arşivlenir?', 'a' => 'Düzenlenen ve alınan tüm E-Fatura, E-Arşiv ve E-İrsaliye belgeleri GİB standartlarına uygun olarak 10 yıl boyunca güvenli dijital arşivde saklanır.'],
-        ['q' => 'ATİA Ön Muhasebe dışında harici bir portal kullanmam gerekir mi?', 'a' => 'Hayır. E-Fatura, E-Arşiv, E-İrsaliye, E-Mutabakat ve diğer e-dönüşüm işlemlerinizi doğrudan ATİA Ön Muhasebe içinden yönetebilirsiniz.'],
+        ['q' => 'ATIA Ön Muhasebe dışında harici bir portal kullanmam gerekir mi?', 'a' => 'Hayır. E-Fatura, E-Arşiv, E-İrsaliye, E-Mutabakat ve diğer e-dönüşüm işlemlerinizi doğrudan ATIA Ön Muhasebe içinden yönetebilirsiniz.'],
     ];
 
     $itemListElements = [];
@@ -23,7 +23,7 @@
         '@graph' => [
             [
                 '@type' => 'ItemList',
-                'name' => 'ATİA E-Dönüşüm ve Mali Mühür Çözümleri',
+                'name' => 'ATIA E-Dönüşüm ve Mali Mühür Çözümleri',
                 'itemListElement' => $itemListElements,
             ],
             [
@@ -53,7 +53,7 @@
             <div class="max-w-3xl">
                 <h1 class="display-hero text-ink">E-Dönüşüm Çözümleri</h1>
                 <p class="mt-4 text-base sm:text-lg text-ink-secondary leading-relaxed">
-                    GİB mevzuatına tam uyumlu E-Fatura, E-Arşiv, E-İrsaliye, E-Defter, Mali Mühür, KEP ve E-İmza hizmetlerini Çorlu, Tekirdağ, İstanbul ve tüm Türkiye'de ATİA yazılımlarıyla tek panelden yönetin.
+                    GİB mevzuatına tam uyumlu E-Fatura, E-Arşiv, E-İrsaliye, E-Defter, Mali Mühür, KEP ve E-İmza hizmetlerini Çorlu, Tekirdağ, İstanbul ve tüm Türkiye'de ATIA yazılımlarıyla tek panelden yönetin.
                 </p>
                 <div class="mt-7 flex flex-wrap gap-3">
                     <a href="{{ route('demo') }}?urun=e-fatura" class="touch-target inline-flex items-center justify-center rounded-full bg-atia-600 px-6 py-3 text-sm font-semibold text-white hover:bg-atia-700 transition-colors">
