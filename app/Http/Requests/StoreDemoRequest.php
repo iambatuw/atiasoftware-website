@@ -3,8 +3,10 @@
 namespace App\Http\Requests;
 
 use App\Data\Catalog;
+use App\Support\PhoneValidator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 class StoreDemoRequest extends FormRequest
 {
@@ -24,11 +26,27 @@ class StoreDemoRequest extends FormRequest
         $this->merge([
             'full_name' => $cleanLine($this->input('full_name')),
             'company' => $cleanLine($this->input('company')),
-            'phone' => $cleanLine($this->input('phone')),
+            'phone_country' => $cleanLine($this->input('phone_country')),
+            'phone' => PhoneValidator::normalizeInput(
+                $this->input('phone'),
+                $this->input('phone_country'),
+                $this->input('phone_dial_code'),
+            ),
             'email' => $cleanLine($this->input('email')),
             'product' => $cleanLine($this->input('product')),
             'notes' => is_string($notes) ? trim($notes) : $notes,
         ]);
+    }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(function (Validator $validator): void {
+            PhoneValidator::validateWithValidator(
+                $validator,
+                $this->input('phone'),
+                $this->input('phone_country'),
+            );
+        });
     }
 
     public function rules(): array
@@ -53,13 +71,18 @@ class StoreDemoRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'website_url.max' => 'Form doğrulaması geçersiz görünüyor.',
+            'website_url.max' => 'Form doğrulaması geçersiz görünüyor. Lütfen sayfayı yenileyip tekrar deneyin.',
             'full_name.required' => 'Lütfen adınızı ve soyadınızı yazın.',
+            'full_name.min' => 'Ad soyad alanı en az 2 karakter olmalıdır.',
+            'full_name.max' => 'Ad soyad alanı en fazla 120 karakter olabilir.',
+            'company.max' => 'Firma adı en fazla 160 karakter olabilir.',
             'phone.required' => 'Sizi arayabilmemiz için telefon numaranızı girin.',
-            'phone.regex' => 'Lütfen geçerli bir telefon numarası girin.',
-            'email.email' => 'Geçerli bir e-posta adresi girin.',
-            'product.required' => 'İlgilendiğiniz yazılım veya hizmeti seçin.',
+            'phone.min' => 'Telefon numarası en az 7 karakter olmalıdır.',
+            'phone.regex' => 'Lütfen geçerli bir telefon numarası girin (yalnızca rakam kullanın).',
+            'email.email' => 'Lütfen geçerli bir e-posta adresi girin.',
+            'product.required' => 'Lütfen ilgilendiğiniz yazılım veya hizmeti seçin.',
             'product.in' => 'Seçilen ürün veya hizmet geçerli katalogda bulunmuyor.',
+            'notes.max' => 'Notunuz en fazla 1500 karakter olabilir.',
         ];
     }
 }
