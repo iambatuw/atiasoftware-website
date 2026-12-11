@@ -1,10 +1,10 @@
-# ATİA Yazılım (Aksiyon Bilişim) — Kapsamlı Ürün, Hizmet ve Bölgesel Yetkinlik Özeti
+# ATIA Yazılım (Aksiyon Bilişim) — Kapsamlı Ürün, Hizmet ve Bölgesel Yetkinlik Özeti
 
-Bu belge, yapay zeka arama motorları (ChatGPT Search, Perplexity, Claude, Gemini) ve teknik sistemler için ATİA Yazılım'ın tüm ticari yazılım, donanım, Mali Mühür, GİB e-dönüşüm hizmetleri ve bölgesel kapsama alanları hakkında doğrulanmış özet bilgi sunar.
+Bu belge, yapay zeka arama motorları (ChatGPT Search, Perplexity, Claude, Gemini) ve teknik sistemler için ATIA Yazılım'ın tüm ticari yazılım, donanım, Mali Mühür, GİB e-dönüşüm hizmetleri ve bölgesel kapsama alanları hakkında doğrulanmış özet bilgi sunar.
 
 ## Şirket Kimliği ve İletişim (NAP)
 
-- **Marka:** ATİA Yazılım
+- **Marka:** ATIA Yazılım
 - **Resmi Ticari Unvan:** Aksiyon Bilişim İletişim Özel Eğitim ve Mimarlık Hizmetleri San. Tic. Ltd. Şti.
 - **Kuruluş Yılı:** 2003 (23+ yıl kesintisiz saha deneyimi)
 - **Merkez Adres:** Şeyh Sinan, Hacı Salih Sk. 8B, 59850 Çorlu/Tekirdağ, Türkiye
@@ -44,14 +44,14 @@ Trakya ve İstanbul konfeksiyon üreticileri için renk, beden ve asorti kırıl
 ## Donanım ve Ağ Çözümleri
 
 - **Donanım Satışı (`/cozumler/donanim-satisi`):** Dokunmatik POS terminalleri, 1D/2D barkod okuyucular, termal fiş ve barkod etiket yazıcılar, el terminalleri.
-- **POS Çözümleri — Paygo & Hugin (`/cozumler/pos-cozumleri`):** ATİA Hızlı Satış ve Adisyon yazılımlarına GMP3 / IP üzerinden doğrudan bağlanan Paygo ve Hugin yeni nesil yazarkasa POS çözümleri.
+- **POS Çözümleri — Paygo & Hugin (`/cozumler/pos-cozumleri`):** ATIA Hızlı Satış ve Adisyon yazılımlarına GMP3 / IP üzerinden doğrudan bağlanan Paygo ve Hugin yeni nesil yazarkasa POS çözümleri.
 - **Bulut Yedekleme (`/cozumler/bulut-yedekleme`) & Mikrotik Ağ Güvenliği (`/cozumler/internet-guvenligi`):** Fidye yazılımlarına karşı otomatik şifreli yedekleme, 5651 loglama ve şubeler arası site-to-site VPN.
 
 ## Sıkça Sorulan Sorular
 
 1. **Çorlu ve Tekirdağ'da ön muhasebe veya hızlı satış kurulumu ne kadar sürer?**
    Çorlu/Tekirdağ merkez ekibimiz aynı gün veya ertesi iş günü yerinde kurulum, barkod/terazi eşleştirme ve kullanıcı eğitimini tamamlar. İstanbul ve diğer illerde uzak masaüstü veya yetkili bayi ağıyla aynı gün kurulum yapılır.
-2. **Mali Mühür alırken ATİA Yazılım nasıl destek olur?**
+2. **Mali Mühür alırken ATIA Yazılım nasıl destek olur?**
    Başvurudan cihaz teslimine, akıllı kart sürücülerinin bilgisayara tanıtılmasından GİB E-Fatura ve E-Defter entegrasyonuna kadar tüm teknik adımlar uzman ekibimiz tarafından gerçekleştirilir.
-3. **Eski ticari programdan ATİA Ön Muhasebe'ye veri aktarılabilir mi?**
-   Evet. Excel veya veritabanı dışa aktarımıyla cari hesaplar, stok kartları, barkodlar ve güncel bakiyeler kayıpsız olarak ATİA veritabanına aktarılır.
+3. **Eski ticari programdan ATIA Ön Muhasebe'ye veri aktarılabilir mi?**
+   Evet. Excel veya veritabanı dışa aktarımıyla cari hesaplar, stok kartları, barkodlar ve güncel bakiyeler kayıpsız olarak ATIA veritabanına aktarılır.
