@@ -305,9 +305,9 @@
     <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
         <div class="pointer-events-none absolute inset-x-0 -top-24 h-[520px] bg-[radial-gradient(ellipse_65%_50%_at_30%_0%,rgba(34,141,205,0.09),transparent_70%)]" aria-hidden="true"></div>
         <div class="relative mx-auto max-w-7xl px-4 sm:px-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                 {{-- Sol Sütun: Başlık, Açıklama ve Aksiyonlar --}}
-                <div class="lg:col-span-5 text-left">
+                <div class="lg:col-span-5 text-left lg:pt-8">
                     <h1 class="display-hero font-extrabold text-ink hero-stagger">
                         İşletmenizin tüm ritmi tek platformda.
                     </h1>
@@ -380,25 +380,27 @@
 
                                         <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-5 border-t border-surface-border pt-4">
                                             {{-- Modüle Özel Görselleştirme --}}
-                                            <div class="sm:col-span-7 sm:pr-4 sm:border-r border-surface-border">
+                                            <div class="sm:col-span-7 sm:pr-4 sm:border-r border-surface-border sm:min-h-[268px] flex flex-col justify-between">
                                                 <div class="flex items-center justify-between mb-3">
                                                     <span class="text-xs font-semibold text-ink">{{ $slide['chart_title'] }}</span>
                                                     <span class="rounded-full bg-atia-100 px-2.5 py-0.5 text-xs font-semibold text-atia-700">{{ $slide['chart_badge'] }}</span>
                                                 </div>
 
                                                 @if($slide['visual_type'] === 'bars')
-                                                    <div class="h-28 flex items-end justify-between gap-2 pt-2" aria-hidden="true">
-                                                        @php
-                                                            $barColors = ['bg-surface-border/75', 'bg-surface-border', 'bg-atia-200', 'bg-atia-300', 'bg-atia-500', 'bg-atia-400', 'bg-atia-600'];
-                                                        @endphp
-                                                        @foreach($slide['bars'] as $bIdx => $barHeight)
-                                                            <div class="hero-bar origin-bottom w-full rounded-t-lg {{ $barColors[$bIdx] ?? 'bg-atia-500' }} {{ $barHeight }}"></div>
-                                                        @endforeach
-                                                    </div>
-                                                    <div class="mt-2 flex justify-between text-[11px] font-semibold text-ink-secondary">
-                                                        @foreach($slide['days'] as $dayLabel)
-                                                            <span>{{ $dayLabel }}</span>
-                                                        @endforeach
+                                                    <div class="flex-1 flex flex-col justify-end">
+                                                        <div class="h-44 flex items-end justify-between gap-2 pt-2" aria-hidden="true">
+                                                            @php
+                                                                $barColors = ['bg-surface-border/75', 'bg-surface-border', 'bg-atia-200', 'bg-atia-300', 'bg-atia-500', 'bg-atia-400', 'bg-atia-600'];
+                                                            @endphp
+                                                            @foreach($slide['bars'] as $bIdx => $barHeight)
+                                                                <div class="hero-bar origin-bottom w-full rounded-t-lg {{ $barColors[$bIdx] ?? 'bg-atia-500' }} {{ $barHeight }}"></div>
+                                                            @endforeach
+                                                        </div>
+                                                        <div class="mt-3 flex justify-between text-[11px] font-semibold text-ink-secondary">
+                                                            @foreach($slide['days'] as $dayLabel)
+                                                                <span>{{ $dayLabel }}</span>
+                                                            @endforeach
+                                                        </div>
                                                     </div>
                                                 @elseif($slide['visual_type'] === 'photo_showcase')
                                                     <div class="hero-visual-item rounded-xl border border-surface-border bg-surface-soft overflow-hidden shadow-2xs">
