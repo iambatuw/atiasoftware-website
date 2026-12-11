@@ -413,7 +413,7 @@
 
     {{-- Yüzer WhatsApp Hızlı İletişim Düğmesi (Mobil & Masaüstü) --}}
     @php
-        $waUrl = 'https://wa.me/905495452111?text=' . rawurlencode('Merhaba, ATİA Yazılım ürünleri hakkında bilgi almak istiyorum.');
+        $waUrl = 'https://wa.me/905495452111?text=' . rawurlencode('Merhaba, ATIA Yazılım ürünleri hakkında bilgi almak istiyorum.');
     @endphp
     <div class="pointer-events-none fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40" role="region" aria-label="WhatsApp Hızlı İletişim">
         <a href="{{ $waUrl }}"
@@ -432,5 +432,6 @@
             </span>
         </a>
     </div>
+    <!-- #batuhan -->
 </body>
 </html>
