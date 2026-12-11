@@ -103,7 +103,7 @@ class PageController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        Mail::to(Catalog::COMPANY['email'])->queue(new LeadSubmittedMail('Demo Talebi', [
+        $this->dispatchLeadMail('Demo Talebi', [
             'Kayıt No' => (string) $demo->id,
             'Ad Soyad' => $demo->full_name,
             'Firma' => $demo->company,
@@ -111,7 +111,7 @@ class PageController extends Controller
             'E-Posta' => $demo->email,
             'Modül' => $demo->product,
             'Not' => $demo->notes,
-        ]));
+        ]);
 
         return back()->with('demo_success', 'Demo talebiniz alındı. Ekibimiz mesai saatleri içinde ' . e($validated['phone']) . ' numarasından sizinle iletişime geçecektir.');
     }
@@ -129,16 +129,28 @@ class PageController extends Controller
             'ip_address' => $request->ip(),
         ]);
 
-        Mail::to(Catalog::COMPANY['email'])->queue(new LeadSubmittedMail('İletişim Mesajı', [
+        $this->dispatchLeadMail('İletişim Mesajı', [
             'Kayıt No' => (string) $contact->id,
             'Ad Soyad' => $contact->full_name,
             'Telefon' => $contact->phone,
             'E-Posta' => $contact->email,
             'Konu' => $contact->subject,
             'Mesaj' => $contact->message,
-        ]));
+        ]);
 
         return back()->with('contact_success', 'Mesajınız tarafımıza ulaştı. En kısa sürede dönüş yapılacaktır.');
+    }
+
+    /**
+     * Talep e-postasını şirket adresine iletir; aktarım hatasında veritabanı kaydını korur.
+     */
+    private function dispatchLeadMail(string $category, array $payload): void
+    {
+        try {
+            Mail::to(Catalog::COMPANY['email'])->queue(new LeadSubmittedMail($category, $payload));
+        } catch (\Throwable $exception) {
+            report($exception);
+        }
     }
 
     public function sitemap(): Response
